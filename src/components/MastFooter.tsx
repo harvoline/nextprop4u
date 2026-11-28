@@ -52,7 +52,7 @@ export function MastFooter({
             Perkhidmatan perundingan hartanah profesional di bawah naungan agensi Maxxan Realty Sdn Bhd.
           </p>
           <p className="text-xs text-[var(--color-muted)]">
-            Hak Cipta Â© 2026 Muhammad Norafif, NextProp4U.
+            Hak Cipta © 2026 Muhammad Norafif, NextProp4U.
           </p>
           {credits.length > 0 && (
             <p className="mast-credits" data-credits="true">

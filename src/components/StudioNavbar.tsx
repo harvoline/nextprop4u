@@ -11,6 +11,8 @@ import {
   ChevronDown,
   Sparkles,
   ArrowRight,
+  Building2,
+  KeyRound,
 } from "lucide-react";
 
 interface StudioNavbarProps {
@@ -28,6 +30,15 @@ const CALCULATORS = [
     bgIcon: "bg-emerald-50",
   },
   {
+    name: "Anggaran Kos Beli Rumah",
+    desc: "Upfront cash, deposit & closing costs",
+    href: "/kalkulator/kos-beli-rumah",
+    badge: "Tunai",
+    icon: Building2,
+    iconColor: "text-indigo-700",
+    bgIcon: "bg-indigo-50",
+  },
+  {
     name: "Duti Setem (MOT) & Guaman SPA",
     desc: "Kiraan MOT LHDN & fi peguam SRO 2023",
     href: "/kalkulator/duti-setem-legal-fee",
@@ -35,6 +46,15 @@ const CALCULATORS = [
     icon: FileText,
     iconColor: "text-blue-700",
     bgIcon: "bg-blue-50",
+  },
+  {
+    name: "Deposit Sewa & Move-in Cost",
+    desc: "Formula 2+1+0.5 & kos boleh tuntut balik",
+    href: "/kalkulator/deposit-sewa-rumah",
+    badge: "Sewa",
+    icon: KeyRound,
+    iconColor: "text-violet-700",
+    bgIcon: "bg-violet-50",
   },
   {
     name: "Rental Yield & Aliran Tunai",
@@ -171,7 +191,7 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
               >
                 <span>Kalkulator</span>
                 <span className="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-1.5 py-0.5 rounded tracking-wide">
-                  4 Alat
+                  6 Alat
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 text-[var(--color-muted)] ${

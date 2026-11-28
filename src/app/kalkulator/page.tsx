@@ -11,16 +11,14 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  Percent,
-  Clock,
-  Building,
-  ExternalLink,
+  KeyRound,
+  Building2,
 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Kalkulator Hartanah Malaysia 2026 | NextProp4U - Muhammad Norafif",
   description:
-    "Koleksi kalkulator hartanah percuma Malaysia: Semak kelayakan pinjaman rumah & DSR, duti setem (MOT), kos guaman SPA (SRO 2023), rental yield, dan duti setem tenancy agreement LHDN.",
+    "Koleksi 6 kalkulator hartanah percuma Malaysia: Semak kelayakan pinjaman rumah & DSR, jumlah kos beli rumah (closing costs), duti setem (MOT & SRO 2023), deposit sewa rumah 2+1+0.5, rental yield, dan duti setem tenancy agreement LHDN.",
   alternates: {
     canonical: "https://nextprop4u.com/kalkulator",
   },
@@ -29,6 +27,8 @@ export const metadata: Metadata = {
     "kalkulator pinjaman perumahan",
     "kalkulator duti setem",
     "kalkulator mot",
+    "kalkulator kos beli rumah",
+    "kalkulator deposit sewa rumah",
     "kos guaman beli rumah",
     "kalkulator rental yield",
     "kalkulator tenancy agreement lhdn",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kalkulator Hartanah Malaysia 2026 | NextProp4U",
     description:
-      "Kira ansuran pinjaman perumahan, duti setem MOT, kos guaman SPA, pulangan sewa, dan duti setem LHDN secara percuma.",
+      "Kira ansuran pinjaman perumahan, jumlah kos beli rumah, deposit sewa 2+1+0.5, duti setem MOT, kos guaman SPA, pulangan sewa, dan duti setem LHDN secara percuma.",
     url: "https://nextprop4u.com/kalkulator",
     type: "website",
   },
@@ -64,6 +64,23 @@ const CALCULATOR_DIRECTORY = [
     ],
   },
   {
+    id: "kos-beli-rumah",
+    title: "Kalkulator Anggaran Jumlah Kos Beli Rumah",
+    shortTitle: "Kos Beli Rumah (Closing)",
+    slug: "/kalkulator/kos-beli-rumah",
+    badge: "Modal Tunai",
+    badgeColor: "bg-indigo-100 text-indigo-800",
+    icon: Building2,
+    iconColor: "text-indigo-600",
+    desc: "Kira jumlah modal tunai sebenar (Upfront Cash) yang wajib disediakan: wang pendahuluan (deposit), duti setem MOT, yuran peguam SPA & pinjaman (SRO 2023), valuation fee, dan perbelanjaan teknikal peguam.",
+    highlights: [
+      "Pecahan deposit 10% (Booking 3.18% + baki SPA)",
+      "Skala duti setem MOT bertingkat & pinjaman 0.5%",
+      "Kiraan SRO 2023 + 8% SST untuk peguam SPA & pinjaman",
+      "Kiraan yuran penilaian LPPEH & perbandingan Subsale vs Undercon",
+    ],
+  },
+  {
     id: "duti-setem-legal-fee",
     title: "Kalkulator Duti Setem (MOT) & Kos Guaman SPA",
     shortTitle: "Duti Setem & Guaman",
@@ -78,6 +95,23 @@ const CALCULATOR_DIRECTORY = [
       "Skala fi guaman rasmi SRO 2023 (1.25% - 0.5%)",
       "Duti setem pinjaman 0.5% & anggaran disbursement",
       "Pengecualian 100% untuk Pembeli Rumah Pertama (< RM500k)",
+    ],
+  },
+  {
+    id: "deposit-sewa-rumah",
+    title: "Kalkulator Deposit Sewa Rumah & Move-in Cost",
+    shortTitle: "Deposit Sewa",
+    slug: "/kalkulator/deposit-sewa-rumah",
+    badge: "Penyewaan",
+    badgeColor: "bg-violet-100 text-violet-800",
+    icon: KeyRound,
+    iconColor: "text-violet-600",
+    desc: "Kira jumlah modal tunai masuk rumah sewa mengikut formula standard 2+1+0.5, deposit utiliti api/air, kad akses, dan bayaran duti setem perjanjian sewa LHDN serta pecahan kos boleh dituntut semula.",
+    highlights: [
+      "Formula pasaran 2+1+0.5 (Standard) & 1+1+0.5 (Bajet)",
+      "Pecahan kos boleh tuntut balik (Refundable) vs hangus",
+      "Termasuk deposit kad akses & kunci kediaman",
+      "Anggaran stamping LHDN & yuran pengurusan perjanjian",
     ],
   },
   {
@@ -158,35 +192,35 @@ export default function CalculatorIndexPage() {
               Koleksi Kalkulator Hartanah Malaysia
             </h1>
             <p className="lead text-[var(--color-ink-2)] text-base sm:text-lg max-w-2xl">
-              Alat pengiraan tepat untuk pembeli, penjual, pelabur dan pemilik hartanah di Setapak, Kuala Lumpur dan Selangor. Berpandukan garis panduan terkini Bank Negara Malaysia, LHDN, dan SRO 2023.
+              Alat pengiraan tepat untuk pembeli, penjual, penyewa dan pelabur hartanah di Setapak, Kuala Lumpur dan Selangor. Berpandukan garis panduan terkini Bank Negara Malaysia, LHDN, dan SRO 2023.
             </p>
           </div>
 
           {/* Calculator Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16" data-reveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" data-reveal>
             {CALCULATOR_DIRECTORY.map((item) => (
               <div
                 key={item.id}
-                className="sheet p-6 sm:p-8 flex flex-col justify-between border border-[var(--color-rule)]/70 hover:border-emerald-600/60 transition-all duration-200 group"
+                className="sheet p-6 sm:p-7 flex flex-col justify-between border border-[var(--color-rule)]/70 hover:border-emerald-600/60 transition-all duration-200 group"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="p-3 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/60 group-hover:scale-105 transition-transform">
-                      <item.icon className={`w-6 h-6 ${item.iconColor}`} />
+                    <div className="p-2.5 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/60 group-hover:scale-105 transition-transform">
+                      <item.icon className={`w-5 h-5 ${item.iconColor}`} />
                     </div>
-                    <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${item.badgeColor}`}>
+                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${item.badgeColor}`}>
                       {item.badge}
                     </span>
                   </div>
 
-                  <h2 className="font-display text-xl font-medium text-[var(--color-ink)] group-hover:text-emerald-700 transition-colors mb-2">
+                  <h2 className="font-display text-lg font-medium text-[var(--color-ink)] group-hover:text-emerald-700 transition-colors mb-2">
                     {item.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-[var(--color-ink-2)] leading-relaxed mb-6">
+                  <p className="text-xs text-[var(--color-ink-2)] leading-relaxed mb-4">
                     {item.desc}
                   </p>
 
-                  <ul className="space-y-2 mb-6 text-xs text-[var(--color-muted)] pl-0 list-none">
+                  <ul className="space-y-1.5 mb-6 text-xs text-[var(--color-muted)] pl-0 list-none">
                     {item.highlights.map((h, i) => (
                       <li key={i} className="flex items-start gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />

@@ -24,7 +24,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.90,
     },
     {
+      url: `${baseUrl}/kalkulator/kos-beli-rumah`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.90,
+    },
+    {
       url: `${baseUrl}/kalkulator/duti-setem-legal-fee`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.90,
+    },
+    {
+      url: `${baseUrl}/kalkulator/deposit-sewa-rumah`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.90,

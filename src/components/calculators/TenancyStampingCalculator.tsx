@@ -204,7 +204,7 @@ export function TenancyStampingCalculator() {
           {/* Detailed Calculations breakdown */}
           <div className="space-y-3 pt-1 text-xs text-[var(--color-ink-2)]">
             <div className="flex justify-between py-1.5 border-b border-[var(--color-rule)]/50">
-              <span>Jumlah Sewa Setahun ({formatRm(calc.monthlyRent)} Ã 12 bln):</span>
+              <span>Jumlah Sewa Setahun ({formatRm(calc.monthlyRent)} × 12 bln):</span>
               <strong className="text-[var(--color-ink)] tabular-nums">{formatRm(calc.annualRent)}</strong>
             </div>
             <div className="flex justify-between py-1.5 border-b border-[var(--color-rule)]/50">
@@ -217,7 +217,7 @@ export function TenancyStampingCalculator() {
             </div>
             <div className="flex justify-between py-1.5 border-b border-[var(--color-rule)]/50">
               <span>Bilangan Unit Gandaan RM250:</span>
-              <span className="tabular-nums">{calc.unitsOf250} unit Ã RM{calc.ratePerUnit}</span>
+              <span className="tabular-nums">{calc.unitsOf250} unit × RM{calc.ratePerUnit}</span>
             </div>
             <div className="flex justify-between py-1.5 border-b border-[var(--color-rule)]/50">
               <span>Duti Setem Dokumen Asal:</span>

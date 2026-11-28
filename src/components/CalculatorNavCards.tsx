@@ -6,6 +6,8 @@ import {
   Receipt,
   ArrowRight,
   ShieldCheck,
+  Building2,
+  KeyRound,
 } from "lucide-react";
 
 export interface CalculatorItem {
@@ -15,7 +17,7 @@ export interface CalculatorItem {
   slug: string;
   badge: string;
   desc: string;
-  icon: "calculator" | "file-text" | "trending-up" | "receipt";
+  icon: "calculator" | "file-text" | "trending-up" | "receipt" | "building" | "key";
   color: string;
 }
 
@@ -31,6 +33,16 @@ export const ALL_CALCULATORS: CalculatorItem[] = [
     color: "#16a34a",
   },
   {
+    id: "kos-beli-rumah",
+    title: "Kalkulator Anggaran Jumlah Kos Beli Rumah",
+    shortTitle: "Kos Beli Rumah (Closing)",
+    slug: "/kalkulator/kos-beli-rumah",
+    badge: "Modal Tunai",
+    desc: "Kira modal tunai bersih (Upfront Cash): Downpayment, duti setem MOT, kos guaman SRO 2023, valuation & perbelanjaan peguam.",
+    icon: "building",
+    color: "#6366f1",
+  },
+  {
     id: "duti-setem",
     title: "Kalkulator Duti Setem (MOT) & Kos Guaman SPA",
     shortTitle: "Duti Setem & Guaman",
@@ -39,6 +51,16 @@ export const ALL_CALCULATORS: CalculatorItem[] = [
     desc: "Kira anggaran duti setem pindah milik (MOT), kos peguam SPA & pinjaman, serta semak syarat pengecualian rumah pertama.",
     icon: "file-text",
     color: "#2563eb",
+  },
+  {
+    id: "deposit-sewa",
+    title: "Kalkulator Deposit Sewa Rumah & Move-in Cost",
+    shortTitle: "Deposit Sewa Rumah",
+    slug: "/kalkulator/deposit-sewa-rumah",
+    badge: "Penyewaan",
+    desc: "Kira anggaran deposit sewa (Formula 2+1+0.5, kad akses, utiliti) dan pecahan kos boleh dituntut semula.",
+    icon: "key",
+    color: "#8b5cf6",
   },
   {
     id: "rental-yield",
@@ -97,7 +119,7 @@ export function CalculatorNavCards({
             href="/kalkulator"
             className="text-xs font-medium text-[var(--color-ink)] hover:text-emerald-700 inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-end pb-1"
           >
-            Lihat Semua 4 Kalkulator
+            Lihat Semua 6 Kalkulator
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         )}
@@ -130,7 +152,7 @@ export function CalculatorNavCards({
 
             <div className="mt-4 pt-3 border-t border-[var(--color-rule)]/60 flex items-center justify-between text-xs text-[var(--color-muted)]">
               <span>Percuma &amp; Tanpa Daftar</span>
-              <span className="font-medium text-[var(--color-ink)]">Kira Sekarang â</span>
+              <span className="font-medium text-[var(--color-ink)]">Kira Sekarang →</span>
             </div>
           </Link>
         ))}

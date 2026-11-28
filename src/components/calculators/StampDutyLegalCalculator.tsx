@@ -242,7 +242,7 @@ export function StampDutyLegalCalculator() {
                   Pembeli Rumah Pertama (Pengecualian Duti Setem)
                 </strong>
                 <span className="text-[11px] text-[var(--color-muted)] block mt-0.5 leading-snug">
-                  Pengecualian 100% duti setem MOT &amp; pinjaman untuk rumah berharga â¤ RM500,000.
+                  Pengecualian 100% duti setem MOT &amp; pinjaman untuk rumah berharga ≤ RM500,000.
                 </span>
               </div>
             </label>
@@ -303,7 +303,7 @@ export function StampDutyLegalCalculator() {
               </div>
               <div className="space-y-1.5 text-[var(--color-ink-2)]">
                 <div className="flex justify-between">
-                  <span>â¢ Duti Setem MOT (Surat Cara Pindah Milik):</span>
+                  <span>• Duti Setem MOT (Surat Cara Pindah Milik):</span>
                   <span className="tabular-nums font-medium">
                     {calc.motDuty === 0 && isFirstHome && calc.price <= 500000 ? (
                       <span className="text-emerald-700 font-semibold">RM 0 (Pengecualian)</span>
@@ -314,7 +314,7 @@ export function StampDutyLegalCalculator() {
                 </div>
                 {includeLoanDocs && (
                   <div className="flex justify-between">
-                    <span>â¢ Duti Setem Surat Perjanjian Pinjaman (0.5%):</span>
+                    <span>• Duti Setem Surat Perjanjian Pinjaman (0.5%):</span>
                     <span className="tabular-nums font-medium">
                       {calc.loanDuty === 0 && isFirstHome && calc.price <= 500000 ? (
                         <span className="text-emerald-700 font-semibold">RM 0 (Pengecualian)</span>
@@ -335,14 +335,14 @@ export function StampDutyLegalCalculator() {
               </div>
               <div className="space-y-1.5 text-[var(--color-ink-2)]">
                 <div className="flex justify-between">
-                  <span>â¢ Fi Guaman Perjanjian Jual Beli (SPA) + 8% SST:</span>
+                  <span>• Fi Guaman Perjanjian Jual Beli (SPA) + 8% SST:</span>
                   <span className="tabular-nums font-medium">
                     {formatRm(calc.spaLegalFee + calc.spaSst)}
                   </span>
                 </div>
                 {includeLoanDocs && (
                   <div className="flex justify-between">
-                    <span>â¢ Fi Guaman Dokumentasi Pinjaman Bank + 8% SST:</span>
+                    <span>• Fi Guaman Dokumentasi Pinjaman Bank + 8% SST:</span>
                     <span className="tabular-nums font-medium">
                       {formatRm(calc.loanLegalFee + calc.loanSst)}
                     </span>
