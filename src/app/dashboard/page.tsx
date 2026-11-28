@@ -195,20 +195,20 @@ export default function DashboardPage() {
       url: "https://www.facebook.com/groups/1498367340428302/",
     },
     {
-      name: "MERU KLANG RESIDENTS OFFICIAL®️",
+      name: "PENDUDUK RAWANG & BANDAR COUNTRY HOMES",
       platform: "Facebook Group",
-      region: "Klang, Meru, Bukit Raja & Kapar",
-      members: "92,000",
-      focus: "Penyewa mencari landed bebas banjir dan rumah sewa berpatutan",
-      url: "https://www.facebook.com/groups/414832269485120/",
+      region: "Rawang, Kota Emerald, Saujana Rawang & Kundang",
+      members: "68,000",
+      focus: "Landed terrace, rumah sewa keluarga & pembeli koridor Rawang",
+      url: "https://www.facebook.com/groups/rawanghartanah/",
     },
     {
-      name: "WARGA SHAH ALAM & SEKSYEN RESIDENTS",
+      name: "WARGA PUCHONG, CYBERJAYA & SERI KEMBANGAN",
       platform: "Facebook Group",
-      region: "Shah Alam (Seksyen 7, 9, 20, 22)",
-      members: "140,000",
-      focus: "Apartment & landed mampu milik berdekatan UiTM & hospital",
-      url: "https://www.facebook.com/groups/wargashahalam/",
+      region: "Puchong, Cyberjaya, Putrajaya & Seri Kembangan",
+      members: "110,000",
+      focus: "Kondominium & landed berdekatan hub teknologi & pengangkutan awam",
+      url: "https://www.facebook.com/groups/cyberjayaproperty/",
     },
   ];
 
@@ -467,7 +467,7 @@ export default function DashboardPage() {
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)]" />
                 <input
                   type="text"
-                  placeholder="Cari mengikut nama klien, lokasi (contoh: Setapak, Meru, Klang), atau jenis rumah..."
+                  placeholder="Cari mengikut nama klien, lokasi (contoh: Setapak, Wangsa Maju, Rawang), atau jenis rumah..."
                   value={leadSearch}
                   onChange={(e) => {
                     setLeadSearch(e.target.value);
@@ -621,6 +621,21 @@ export default function DashboardPage() {
                                     {m.details}
                                   </p>
                                 )}
+                                {m.source_url && (
+                                  <div className="pt-2 flex items-center justify-between border-t border-amber-200/60 text-[11px]">
+                                    <span className="text-amber-900/80 font-mono text-[10px]">
+                                      {m.match_source === "owner_direct" ? "Pemilik Langsung" : "Saluran Telegram Co-Broke"}
+                                    </span>
+                                    <a
+                                      href={m.source_url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1 text-[var(--color-accent)] hover:underline font-semibold bg-white/90 px-2 py-0.5 rounded border border-amber-300"
+                                    >
+                                      <span>{m.source_url.includes("t.me") ? "Buka Telegram Post ↗" : "Buka Listing Asal ↗"}</span>
+                                    </a>
+                                  </div>
+                                )}
                               </div>
                             ))}
                           </div>
@@ -734,7 +749,7 @@ export default function DashboardPage() {
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)]" />
                 <input
                   type="text"
-                  placeholder="Cari unit Telegram (contoh: Shah Alam, Bukit Raja, Klang, Suri Puteri, Bangi, RM390k)..."
+                  placeholder="Cari unit Telegram (contoh: Setapak, Wangsa Maju, Rawang, Cyberjaya, Bangi, RM390k)..."
                   value={invSearch}
                   onChange={(e) => {
                     setInvSearch(e.target.value);
@@ -861,11 +876,35 @@ export default function DashboardPage() {
                           )}
                         </button>
 
-                        <div className="flex items-center gap-2 ml-auto">
+                        <div className="flex items-center gap-2 ml-auto flex-wrap">
+                          {item.source_url && (
+                            <a
+                              href={item.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn--quiet btn--sm flex items-center gap-1 text-blue-700 hover:text-blue-900 border-blue-200"
+                              title="Buka terus post asal di aplikasi Telegram"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span>Buka di Telegram</span>
+                            </a>
+                          )}
+                          {item.photo_url && (
+                            <a
+                              href={item.photo_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn--quiet btn--sm flex items-center gap-1 text-emerald-700 hover:text-emerald-900 border-emerald-200"
+                              title="Buka album foto hartanah"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span>Album Foto</span>
+                            </a>
+                          )}
                           <button
                             onClick={() =>
                               copyToClipboard(
-                                `${item.title}\n${item.location_line}\nHarga: ${item.asking_price}\n\n${item.source_excerpt || ""}`,
+                                `${item.title}\n${item.location_line}\nHarga: ${item.asking_price}\nLink Telegram: ${item.source_url || ""}\n\n${item.source_excerpt || ""}`,
                                 `inv_${item.id}`
                               )
                             }
