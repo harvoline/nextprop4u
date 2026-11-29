@@ -163,12 +163,12 @@ export default function DashboardPage() {
   // Curated Resident Groups & Telegram Channels
   const residentGroups = [
     {
-      name: "Telegram Maxxan Subsale & Rental Co-Broke",
+      name: "Telegram Muslim Group Negotiator (MGN) Co-Agency Network",
       platform: "Telegram Channel",
       region: "Kuala Lumpur, Selangor & Klang Valley",
       members: "2,400+ Ejen & Perunding",
       focus: "Stok terkini, Co-broke, dan carian unit terus dari ejen Maxxan",
-      url: "https://t.me/sharelistingmaxxan",
+      url: "https://t.me/c/1005804131/1",
     },
     {
       name: "WARGA SETAPAK & DANAU KOTA RESIDENTS",
