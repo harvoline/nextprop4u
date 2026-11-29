@@ -89,6 +89,36 @@ export default function TenancyAgreementPage() {
         "url": "https://nextprop4u.com"
       }
     }
+  ,
+    {
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Berapakah pengecualian asas duti setem sewa rumah LHDN?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Lembaga Hasil Dalam Negeri (LHDN) memberi pengecualian asas RM2,400 pertama daripada jumlah sewaan tahunan. Duti setem hanya dikenakan ke atas baki sewa tahunan yang melebihi RM2,400."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Berapakah bayaran duti setem bagi salinan pendua perjanjian sewa?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Setiap salinan pendua (duplicate copy) surat perjanjian sewa yang dimatikan setem dikenakan bayaran tetap RM10 bagi setiap salinan."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Mengapa surat perjanjian sewa wajib dimatikan setem di LHDN?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mengikut Seksyen 52 Akta Setem 1949, dokumen perjanjian yang tidak disetemkan tidak boleh diterima sebagai bahan bukti sah di mahkamah Malaysia sekiranya berlaku pertikaian atau tunggakan bayaran antara penyewa dan pemilik rumah."
+            }
+        }
+    ]
+}
   ]
 }),
         }}
@@ -109,6 +139,23 @@ export default function TenancyAgreementPage() {
             <span>/</span>
             <span className="text-[var(--color-ink)] font-medium">Tenancy Agreement LHDN</span>
           </nav>
+
+
+          {/* Quick Jump In-Page Sitelinks */}
+          <div className="flex flex-wrap gap-2 mb-8 text-xs" aria-label="Navigasi Halaman">
+            <a href="#kalkulator" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Alat Kiraan Setem ↓
+            </a>
+            <a href="#formula-lhdn" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Formula Rasmi LHDN ↓
+            </a>
+            <a href="#kepentingan-stamps" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Kepentingan Stamping ↓
+            </a>
+            <a href="#soalan-lazim" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Soalan Lazim (FAQ) ↓
+            </a>
+          </div>
 
           {/* Header */}
           <div className="max-w-3xl mb-10" data-reveal>
@@ -198,6 +245,41 @@ export default function TenancyAgreementPage() {
               </ul>
             </div>
           </div>
+
+
+          {/* FAQ Accordion Section for Rich Snippets */}
+          <section id="soalan-lazim" className="sheet p-6 sm:p-8 border border-[var(--color-rule)]/70 mb-16 scroll-mt-24" data-reveal>
+            <h2 className="font-display text-xl font-medium text-[var(--color-ink)] mb-6 flex items-center gap-2">
+              <Receipt className="w-5 h-5 text-purple-700" />
+              Soalan Lazim Duti Setem Perjanjian Sewa LHDN (FAQ)
+            </h2>
+            <div className="space-y-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Berapakah pengecualian asas duti setem sewa rumah LHDN?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Lembaga Hasil Dalam Negeri (LHDN) memberi pengecualian asas RM2,400 pertama daripada jumlah sewaan tahunan. Duti setem hanya dikenakan ke atas baki sewa tahunan yang melebihi RM2,400.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Berapakah bayaran duti setem bagi salinan pendua perjanjian sewa?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Setiap salinan pendua (duplicate copy) surat perjanjian sewa yang dimatikan setem dikenakan bayaran tetap RM10 bagi setiap salinan.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Mengapa surat perjanjian sewa wajib dimatikan setem di LHDN?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Mengikut Seksyen 52 Akta Setem 1949, dokumen perjanjian yang tidak disetemkan tidak boleh diterima sebagai bahan bukti sah di mahkamah Malaysia sekiranya berlaku pertikaian atau tunggakan bayaran antara penyewa dan pemilik rumah.
+                </p>
+              </div>
+            </div>
+          </section>
 
           {/* Interlinked Related Calculators */}
           <div data-reveal>

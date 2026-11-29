@@ -89,6 +89,36 @@ export default function RentalYieldPage() {
         "url": "https://nextprop4u.com"
       }
     }
+  ,
+    {
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Apakah perbezaan antara Gross Rental Yield dan Net Rental Yield?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Gross Rental Yield dikira dengan membahagikan jumlah sewa kasar tahunan dengan harga belian rumah. Net Rental Yield pula menolak semua kos pemilikan tahunan seperti caj penyelenggaraan (maintenance), cukai pintu/tanah, dan insurans sebelum dibahagikan dengan jumlah kos pelaburan hartanah."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Berapakah kadar pulangan sewa (rental yield) yang dianggap baik di Lembah Klang?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Secara purata, Gross Rental Yield sekitar 4% hingga 5% adalah normal bagi kondominium kediaman, manakala kadar 6% ke atas dianggap sangat baik, terutamanya di kawasan tumpuan pelajar atau transit LRT seperti Setapak dan Wangsa Maju."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Bagaimanakah cara mengira aliran tunai bersih (cash flow) sewaan bulanan?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Aliran Tunai Bersih = Kadar Sewa Bulanan - (Ansuran Pinjaman Bank + Yuran Penyelenggaraan Kondominium + Sinking Fund + Purata Bulanan Cukai Pintu/Tanah)."
+            }
+        }
+    ]
+}
   ]
 }),
         }}
@@ -109,6 +139,20 @@ export default function RentalYieldPage() {
             <span>/</span>
             <span className="text-[var(--color-ink)] font-medium">Rental Yield &amp; Aliran Tunai</span>
           </nav>
+
+
+          {/* Quick Jump In-Page Sitelinks */}
+          <div className="flex flex-wrap gap-2 mb-8 text-xs" aria-label="Navigasi Halaman">
+            <a href="#kalkulator" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-amber-600 text-[var(--color-ink)] transition-colors">
+              Alat Kiraan Yield ↓
+            </a>
+            <a href="#formula-yield" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-amber-600 text-[var(--color-ink)] transition-colors">
+              Formula Pulangan Sewa ↓
+            </a>
+            <a href="#soalan-lazim" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-amber-600 text-[var(--color-ink)] transition-colors">
+              Soalan Lazim (FAQ) ↓
+            </a>
+          </div>
 
           {/* Header */}
           <div className="max-w-3xl mb-10" data-reveal>
@@ -187,6 +231,41 @@ export default function RentalYieldPage() {
               </ul>
             </div>
           </div>
+
+
+          {/* FAQ Accordion Section for Rich Snippets */}
+          <section id="soalan-lazim" className="sheet p-6 sm:p-8 border border-[var(--color-rule)]/70 mb-16 scroll-mt-24" data-reveal>
+            <h2 className="font-display text-xl font-medium text-[var(--color-ink)] mb-6 flex items-center gap-2">
+              <TrendingUp className="w-5 h-5 text-amber-700" />
+              Soalan Lazim Pulangan Sewa &amp; Rental Yield (FAQ)
+            </h2>
+            <div className="space-y-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Apakah perbezaan antara Gross Rental Yield dan Net Rental Yield?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Gross Rental Yield dikira dengan membahagikan jumlah sewa kasar tahunan dengan harga belian rumah. Net Rental Yield pula menolak semua kos pemilikan tahunan seperti caj penyelenggaraan (maintenance), cukai pintu/tanah, dan insurans sebelum dibahagikan dengan jumlah kos pelaburan hartanah.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Berapakah kadar pulangan sewa (rental yield) yang dianggap baik di Lembah Klang?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Secara purata, Gross Rental Yield sekitar <strong>4% hingga 5%</strong> adalah normal bagi kondominium kediaman, manakala kadar <strong>6% ke atas</strong> dianggap sangat baik, terutamanya di kawasan tumpuan pelajar atau transit LRT seperti Setapak dan Wangsa Maju.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Bagaimanakah cara mengira aliran tunai bersih (cash flow) sewaan bulanan?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Aliran Tunai Bersih = Kadar Sewa Bulanan - (Ansuran Pinjaman Bank + Yuran Penyelenggaraan Kondominium + Sinking Fund + Purata Bulanan Cukai Pintu/Tanah).
+                </p>
+              </div>
+            </div>
+          </section>
 
           {/* Interlinked Related Calculators */}
           <div data-reveal>

@@ -89,6 +89,36 @@ export default function StampDutyLegalPage() {
         "url": "https://nextprop4u.com"
       }
     }
+  ,
+    {
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Bagaimanakah jadual kadar bertingkat duti setem MOT dikira?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Duti setem MOT dikira bertingkat: 1% bagi RM100,000 pertama, 2% bagi RM100,001 hingga RM500,000, 3% bagi RM500,001 hingga RM1,000,000, dan 4% bagi jumlah yang melebihi RM1,000,000."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Berapakah fi guaman SPA di bawah skala Solicitors' Remuneration Order (SRO 2023)?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mengikut SRO 2023, kadar peguam untuk RM500,000 pertama adalah 1.25% (minima RM500), RM500,000 berikutnya (sehingga RM1 juta) adalah 1.00%, dan RM2 juta berikutnya adalah 0.75%, tertakluk kepada cukai perkhidmatan SST 8%."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Adakah pembeli rumah pertama dikecualikan daripada duti setem MOT dan pinjaman?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, pembeli rumah pertama warga Malaysia menikmati pengecualian penuh 100% duti setem MOT dan perjanjian pinjaman bagi pembelian rumah kediaman bernilai RM500,000 ke bawah."
+            }
+        }
+    ]
+}
   ]
 }),
         }}
@@ -109,6 +139,23 @@ export default function StampDutyLegalPage() {
             <span>/</span>
             <span className="text-[var(--color-ink)] font-medium">Duti Setem &amp; Kos Guaman</span>
           </nav>
+
+
+          {/* Quick Jump In-Page Sitelinks */}
+          <div className="flex flex-wrap gap-2 mb-8 text-xs" aria-label="Navigasi Halaman">
+            <a href="#kalkulator" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-blue-600 text-[var(--color-ink)] transition-colors">
+              Alat Kiraan MOT &amp; SPA ↓
+            </a>
+            <a href="#skala-mot" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-blue-600 text-[var(--color-ink)] transition-colors">
+              Skala Bertingkat MOT ↓
+            </a>
+            <a href="#skala-sro" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-blue-600 text-[var(--color-ink)] transition-colors">
+              Skala Guaman SRO 2023 ↓
+            </a>
+            <a href="#soalan-lazim" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-blue-600 text-[var(--color-ink)] transition-colors">
+              Soalan Lazim (FAQ) ↓
+            </a>
+          </div>
 
           {/* Header */}
           <div className="max-w-3xl mb-10" data-reveal>
@@ -221,6 +268,41 @@ export default function StampDutyLegalPage() {
               </p>
             </div>
           </div>
+
+
+          {/* FAQ Accordion Section for Rich Snippets */}
+          <section id="soalan-lazim" className="sheet p-6 sm:p-8 border border-[var(--color-rule)]/70 mb-16 scroll-mt-24" data-reveal>
+            <h2 className="font-display text-xl font-medium text-[var(--color-ink)] mb-6 flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-blue-700" />
+              Soalan Lazim Duti Setem MOT &amp; Fi Guaman SPA (FAQ)
+            </h2>
+            <div className="space-y-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Bagaimanakah jadual kadar bertingkat duti setem MOT dikira?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Duti setem MOT dikira bertingkat: <strong>1%</strong> bagi RM100,000 pertama, <strong>2%</strong> bagi RM100,001 hingga RM500,000, <strong>3%</strong> bagi RM500,001 hingga RM1,000,000, dan <strong>4%</strong> bagi jumlah yang melebihi RM1,000,000.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Berapakah fi guaman SPA di bawah skala Solicitors&apos; Remuneration Order (SRO 2023)?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Mengikut SRO 2023, kadar peguam untuk RM500,000 pertama adalah <strong>1.25%</strong> (minima RM500), RM500,000 berikutnya (sehingga RM1 juta) adalah <strong>1.00%</strong>, dan RM2 juta berikutnya adalah <strong>0.75%</strong>, tertakluk kepada cukai perkhidmatan SST 8%.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Adakah pembeli rumah pertama dikecualikan daripada duti setem MOT dan pinjaman?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Ya, pembeli rumah pertama warga Malaysia menikmati <strong>pengecualian penuh 100%</strong> duti setem MOT dan perjanjian pinjaman bagi pembelian rumah kediaman bernilai RM500,000 ke bawah.
+                </p>
+              </div>
+            </div>
+          </section>
 
           {/* Interlinked Related Calculators */}
           <div data-reveal>

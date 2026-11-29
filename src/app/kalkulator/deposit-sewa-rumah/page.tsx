@@ -89,6 +89,36 @@ export default function RentalDepositPage() {
         "url": "https://nextprop4u.com"
       }
     }
+  ,
+    {
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Apakah maksud formula deposit sewa rumah 2+1+0.5 di Malaysia?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Formula 2+1+0.5 bermaksud 2 bulan cagaran keselamatan (security deposit), 1 bulan sewa pendahuluan bulan pertama (advance rental), dan 0.5 bulan deposit utiliti api/air."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Bolehkah deposit sekuriti dan deposit utiliti dituntut semula sepenuhnya?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, deposit keselamatan (2 bulan) dan deposit utiliti (0.5 bulan) serta deposit kad akses adalah refundable sepenuhnya apabila tempoh sewa tamat, tertakluk kepada tiada kerosakan harta benda dan semua bil tertunggak telah dijelaskan."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Berapakah bayaran duti setem LHDN untuk perjanjian sewa rumah?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Duti setem dikira berdasarkan formula rasmi LHDN: (Jumlah sewa setahun tolak RM2,400) dibahagi RM250 dan didarab dengan kadar RM1 (1 tahun), RM2 (2 tahun), atau RM4 (melebihi 3 tahun), ditambah RM10 untuk setiap salinan pendua."
+            }
+        }
+    ]
+}
   ]
 }),
         }}
@@ -109,6 +139,23 @@ export default function RentalDepositPage() {
             <span>/</span>
             <span className="text-[var(--color-ink)] font-medium">Deposit Sewa Rumah</span>
           </nav>
+
+
+          {/* Quick Jump In-Page Sitelinks */}
+          <div className="flex flex-wrap gap-2 mb-8 text-xs" aria-label="Navigasi Halaman">
+            <a href="#kalkulator" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Alat Kiraan ↓
+            </a>
+            <a href="#formula-deposit" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Formula 2+1+0.5 ↓
+            </a>
+            <a href="#tips-refund" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Tips Tuntut Deposit ↓
+            </a>
+            <a href="#soalan-lazim" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Soalan Lazim (FAQ) ↓
+            </a>
+          </div>
 
           {/* Header */}
           <div className="max-w-3xl mb-10" data-reveal>
@@ -204,6 +251,41 @@ export default function RentalDepositPage() {
               </ul>
             </div>
           </div>
+
+
+          {/* FAQ Accordion Section for Rich Snippets */}
+          <section id="soalan-lazim" className="sheet p-6 sm:p-8 border border-[var(--color-rule)]/70 mb-16 scroll-mt-24" data-reveal>
+            <h2 className="font-display text-xl font-medium text-[var(--color-ink)] mb-6 flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-purple-700" />
+              Soalan Lazim Mengenai Deposit Sewa Rumah (FAQ)
+            </h2>
+            <div className="space-y-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Apakah maksud formula deposit sewa rumah 2+1+0.5 di Malaysia?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Formula 2+1+0.5 bermaksud <strong>2 bulan cagaran keselamatan</strong> (security deposit), <strong>1 bulan sewa pendahuluan</strong> bulan pertama (advance rental), dan <strong>0.5 bulan deposit utiliti</strong> api/air.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Bolehkah deposit sekuriti dan deposit utiliti dituntut semula sepenuhnya?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Ya, deposit keselamatan (2 bulan) dan deposit utiliti (0.5 bulan) serta deposit kad akses adalah <strong>refundable sepenuhnya</strong> apabila tempoh sewa tamat, tertakluk kepada tiada kerosakan harta benda dan semua bil tertunggak telah dijelaskan.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Berapakah bayaran duti setem LHDN untuk perjanjian sewa rumah?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Duti setem dikira berdasarkan formula rasmi LHDN: (Jumlah sewa setahun tolak RM2,400) dibahagi RM250 dan didarab dengan kadar RM1 (1 tahun), RM2 (2 tahun), atau RM4 (melebihi 3 tahun), ditambah RM10 untuk setiap salinan pendua.
+                </p>
+              </div>
+            </div>
+          </section>
 
           {/* Interlinked Related Calculators */}
           <div data-reveal>

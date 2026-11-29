@@ -89,6 +89,36 @@ export default function MortgageDsrPage() {
         "url": "https://nextprop4u.com"
       }
     }
+  ,
+    {
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Berapa had DSR maksimum yang bank di Malaysia benarkan?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Kebanyakan bank di Malaysia membenarkan had Debt Service Ratio (DSR) antara 60% hingga 70% bagi pemohon bergaji RM3,000 ke atas, dan 50% hingga 60% bagi pemohon bergaji bawah RM3,000."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Berapa anggaran gaji bersih minimum untuk membeli rumah RM500,000?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bagi rumah RM500,000 dengan pinjaman 90% (RM450k) pada kadar faedah 4.2% selama 35 tahun, ansuran bulanan adalah sekitar RM2,050. Anggaran gaji bersih minimum yang diperlukan tanpa komitmen lain adalah sekitar RM3,200 hingga RM3,500 sebulan."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Adakah PTPTN dan baki kad kredit menjejaskan kelayakan pinjaman rumah?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, semua komitmen hutang yang disenaraikan dalam CCRIS Bank Negara Malaysia termasuk ansuran PTPTN, kad kredit (5% daripada baki belum jelas), dan pinjaman peribadi akan diambil kira dalam pengiraan nisbah DSR."
+            }
+        }
+    ]
+}
   ]
 }),
         }}
@@ -109,6 +139,23 @@ export default function MortgageDsrPage() {
             <span>/</span>
             <span className="text-[var(--color-ink)] font-medium">Pinjaman &amp; DSR</span>
           </nav>
+
+
+          {/* Quick Jump In-Page Sitelinks */}
+          <div className="flex flex-wrap gap-2 mb-8 text-xs" aria-label="Navigasi Halaman">
+            <a href="#kalkulator" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-emerald-600 text-[var(--color-ink)] transition-colors">
+              Alat Kiraan DSR ↓
+            </a>
+            <a href="#formula-dsr" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-emerald-600 text-[var(--color-ink)] transition-colors">
+              Formula DSR Bank ↓
+            </a>
+            <a href="#had-dsr" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-emerald-600 text-[var(--color-ink)] transition-colors">
+              Had Kelayakan Gaji ↓
+            </a>
+            <a href="#soalan-lazim" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-emerald-600 text-[var(--color-ink)] transition-colors">
+              Soalan Lazim (FAQ) ↓
+            </a>
+          </div>
 
           {/* Header */}
           <div className="max-w-3xl mb-10" data-reveal>
@@ -182,6 +229,41 @@ export default function MortgageDsrPage() {
               </ul>
             </div>
           </div>
+
+
+          {/* FAQ Accordion Section for Rich Snippets */}
+          <section id="soalan-lazim" className="sheet p-6 sm:p-8 border border-[var(--color-rule)]/70 mb-16 scroll-mt-24" data-reveal>
+            <h2 className="font-display text-xl font-medium text-[var(--color-ink)] mb-6 flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-emerald-700" />
+              Soalan Lazim Pinjaman Perumahan &amp; DSR (FAQ)
+            </h2>
+            <div className="space-y-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Berapa had DSR maksimum yang bank di Malaysia benarkan?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Kebanyakan bank di Malaysia membenarkan had Debt Service Ratio (DSR) antara <strong>60% hingga 70%</strong> bagi pemohon bergaji RM3,000 ke atas, dan <strong>50% hingga 60%</strong> bagi pemohon bergaji bawah RM3,000.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Berapa anggaran gaji bersih minimum untuk membeli rumah RM500,000?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Bagi rumah RM500,000 dengan pinjaman 90% (RM450k) pada kadar faedah 4.2% selama 35 tahun, ansuran bulanan adalah sekitar RM2,050. Anggaran gaji bersih minimum yang diperlukan tanpa komitmen lain adalah sekitar <strong>RM3,200 hingga RM3,500 sebulan</strong>.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Adakah PTPTN dan baki kad kredit menjejaskan kelayakan pinjaman rumah?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Ya, semua komitmen hutang yang disenaraikan dalam CCRIS Bank Negara Malaysia termasuk ansuran PTPTN, kad kredit (5% daripada baki belum jelas), dan pinjaman peribadi akan diambil kira dalam pengiraan nisbah DSR.
+                </p>
+              </div>
+            </div>
+          </section>
 
           {/* Interlinked Related Calculators */}
           <div data-reveal>

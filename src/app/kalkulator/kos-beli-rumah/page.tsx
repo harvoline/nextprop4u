@@ -89,6 +89,36 @@ export default function HomeBuyingCostPage() {
         "url": "https://nextprop4u.com"
       }
     }
+  ,
+    {
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Berapa peratus wang tunai yang perlu disediakan untuk beli rumah subsale?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Untuk rumah subsale (secondhand), pembeli lazimnya perlu menyediakan sekitar 13% hingga 15% tunai daripada harga rumah: 10% untuk wang pendahuluan (deposit) dan 3% hingga 5% untuk kos closing (duti setem MOT, fi peguam SPA & pinjaman SRO 2023, yuran penilai bank, dan disbursement)."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Adakah pembeli rumah pertama mendapat pengecualian duti setem 100%?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya, di bawah inisiatif kerajaan Malaysia, pembeli rumah pertama menikmati pengecualian 100% duti setem pindah milik (MOT) dan perjanjian pinjaman bagi hartanah kediaman berharga RM500,000 ke bawah."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Apakah beza kos tunai membeli rumah subsale berbanding projek baru (undercon)?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Membeli projek baru pemaju lazimnya memerlukan modal tunai permulaan jauh lebih rendah (serendah RM1,000 - RM5,000) kerana pemaju sering menyerap kos guaman SPA & pinjaman (Free Legal Fees) serta menawarkan rebat deposit. Bagi subsale, pembeli wajib menanggung sendiri 10% deposit tunai, kos guaman, dan valuation fee."
+            }
+        }
+    ]
+}
   ]
 }),
         }}
@@ -109,6 +139,23 @@ export default function HomeBuyingCostPage() {
             <span>/</span>
             <span className="text-[var(--color-ink)] font-medium">Kos Beli Rumah (Closing Costs)</span>
           </nav>
+
+
+          {/* Quick Jump In-Page Sitelinks */}
+          <div className="flex flex-wrap gap-2 mb-8 text-xs" aria-label="Navigasi Halaman">
+            <a href="#kalkulator" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Alat Kiraan ↓
+            </a>
+            <a href="#komponen-kos" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              5 Komponen Kos ↓
+            </a>
+            <a href="#subsale-vs-projek" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Subsale vs Undercon ↓
+            </a>
+            <a href="#soalan-lazim" className="px-3 py-1.5 rounded-full bg-[var(--color-paper-2)] border border-[var(--color-rule)] hover:border-purple-600 text-[var(--color-ink)] transition-colors">
+              Soalan Lazim (FAQ) ↓
+            </a>
+          </div>
 
           {/* Header */}
           <div className="max-w-3xl mb-10" data-reveal>
@@ -212,6 +259,41 @@ export default function HomeBuyingCostPage() {
               </ul>
             </div>
           </div>
+
+
+          {/* FAQ Accordion Section for Rich Snippets */}
+          <section id="soalan-lazim" className="sheet p-6 sm:p-8 border border-[var(--color-rule)]/70 mb-16 scroll-mt-24" data-reveal>
+            <h2 className="font-display text-xl font-medium text-[var(--color-ink)] mb-6 flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-purple-700" />
+              Soalan Lazim Mengenai Kos Beli Rumah (FAQ)
+            </h2>
+            <div className="space-y-4 text-xs sm:text-sm">
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Berapa peratus wang tunai yang perlu disediakan untuk beli rumah subsale?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Untuk rumah subsale (secondhand), pembeli lazimnya perlu menyediakan sekitar <strong>13% hingga 15% tunai</strong> daripada harga rumah: 10% untuk wang pendahuluan (deposit) dan 3% hingga 5% untuk kos closing (duti setem MOT, fi peguam SPA &amp; pinjaman SRO 2023, yuran penilai bank, dan disbursement).
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Adakah pembeli rumah pertama mendapat pengecualian duti setem 100%?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Ya, di bawah inisiatif kerajaan Malaysia, pembeli rumah pertama menikmati <strong>pengecualian 100% duti setem</strong> pindah milik (MOT) dan perjanjian pinjaman bagi hartanah kediaman berharga RM500,000 ke bawah.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70">
+                <strong className="text-[var(--color-ink)] text-sm block mb-1">
+                  Apakah beza kos tunai membeli rumah subsale berbanding projek baru (undercon)?
+                </strong>
+                <p className="text-[var(--color-ink-2)] m-0 leading-relaxed">
+                  Membeli projek baru pemaju lazimnya memerlukan modal tunai permulaan jauh lebih rendah (serendah RM1,000 - RM5,000) kerana pemaju sering menyerap kos guaman SPA &amp; pinjaman (Free Legal Fees) serta menawarkan rebat deposit. Bagi subsale, pembeli wajib menanggung sendiri 10% deposit tunai, kos guaman, dan valuation fee.
+                </p>
+              </div>
+            </div>
+          </section>
 
           {/* Interlinked Related Calculators */}
           <div data-reveal>
