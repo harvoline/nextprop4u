@@ -41,6 +41,58 @@ export default function RentalYieldPage() {
   return (
     <div id="top">
       <RevealObserver />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman Utama",
+          "item": "https://nextprop4u.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulator",
+          "item": "https://nextprop4u.com/kalkulator"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Rental Yield & Aliran Tunai",
+          "item": "https://nextprop4u.com/kalkulator/rental-yield"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator Pulangan Sewa (Rental Yield & Aliran Tunai) Malaysia",
+      "url": "https://nextprop4u.com/kalkulator/rental-yield",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MYR"
+      },
+      "description": "Kira peratusan pulangan sewa kasar (Gross), pulangan bersih (Net), dan baki aliran tunai bulanan selepas tolak kos penyelenggaraan.",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Norafif",
+        "url": "https://nextprop4u.com"
+      }
+    }
+  ]
+}),
+        }}
+      />
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
 
       <main id="main" className="studio-section--paper studio-section min-h-screen">

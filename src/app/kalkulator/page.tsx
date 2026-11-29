@@ -159,6 +159,40 @@ export default function CalculatorIndexPage() {
   return (
     <div id="top">
       <RevealObserver />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://nextprop4u.com/kalkulator/#webpage",
+      "url": "https://nextprop4u.com/kalkulator",
+      "name": "Koleksi Kalkulator Hartanah Malaysia 2026 | NextProp4U",
+      "description": "Koleksi 6 kalkulator hartanah percuma Malaysia: Pinjaman & DSR, Kos Beli Rumah, Duti Setem MOT & SRO 2023, Deposit Sewa 2+1+0.5, Rental Yield, dan Tenancy Agreement LHDN.",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Laman Utama",
+            "item": "https://nextprop4u.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Kalkulator Hartanah",
+            "item": "https://nextprop4u.com/kalkulator"
+          }
+        ]
+      }
+    }
+  ]
+}),
+        }}
+      />
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
 
       <main id="main" className="studio-section--paper studio-section min-h-screen">

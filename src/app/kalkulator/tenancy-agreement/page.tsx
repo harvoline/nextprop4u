@@ -41,6 +41,58 @@ export default function TenancyAgreementPage() {
   return (
     <div id="top">
       <RevealObserver />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman Utama",
+          "item": "https://nextprop4u.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulator",
+          "item": "https://nextprop4u.com/kalkulator"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Duti Setem Perjanjian Sewa LHDN",
+          "item": "https://nextprop4u.com/kalkulator/tenancy-agreement"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator Duti Setem Perjanjian Sewa LHDN Malaysia",
+      "url": "https://nextprop4u.com/kalkulator/tenancy-agreement",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MYR"
+      },
+      "description": "Kira duti setem perjanjian sewa rumah mengikut formula rasmi Lembaga Hasil Dalam Negeri (LHDN) untuk tempoh 1 tahun, 2 tahun, atau 3 tahun ke atas.",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Norafif",
+        "url": "https://nextprop4u.com"
+      }
+    }
+  ]
+}),
+        }}
+      />
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
 
       <main id="main" className="studio-section--paper studio-section min-h-screen">

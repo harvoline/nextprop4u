@@ -41,6 +41,58 @@ export default function HomeBuyingCostPage() {
   return (
     <div id="top">
       <RevealObserver />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman Utama",
+          "item": "https://nextprop4u.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulator",
+          "item": "https://nextprop4u.com/kalkulator"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kos Beli Rumah (Closing Costs)",
+          "item": "https://nextprop4u.com/kalkulator/kos-beli-rumah"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator Anggaran Jumlah Kos Beli Rumah Malaysia",
+      "url": "https://nextprop4u.com/kalkulator/kos-beli-rumah",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MYR"
+      },
+      "description": "Kira modal tunai bersih yang wajib anda sediakan di tangan sebelum membeli rumah—merangkumi wang pendahuluan (deposit), duti setem pindah milik (MOT), yuran guaman SPA & pinjaman (SRO 2023), penilaian bank, dan fi pendaftaran.",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Norafif",
+        "url": "https://nextprop4u.com"
+      }
+    }
+  ]
+}),
+        }}
+      />
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
 
       <main id="main" className="studio-section--paper studio-section min-h-screen">

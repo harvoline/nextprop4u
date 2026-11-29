@@ -41,6 +41,58 @@ export default function StampDutyLegalPage() {
   return (
     <div id="top">
       <RevealObserver />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman Utama",
+          "item": "https://nextprop4u.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulator",
+          "item": "https://nextprop4u.com/kalkulator"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Duti Setem & Kos Guaman SPA",
+          "item": "https://nextprop4u.com/kalkulator/duti-setem-legal-fee"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator Duti Setem (MOT) & Kos Guaman SPA SRO 2023",
+      "url": "https://nextprop4u.com/kalkulator/duti-setem-legal-fee",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MYR"
+      },
+      "description": "Kira anggaran duti setem pindah milik (MOT), kos peguam SPA & pinjaman (SRO 2023), serta semak syarat pengecualian rumah pertama.",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Norafif",
+        "url": "https://nextprop4u.com"
+      }
+    }
+  ]
+}),
+        }}
+      />
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
 
       <main id="main" className="studio-section--paper studio-section min-h-screen">

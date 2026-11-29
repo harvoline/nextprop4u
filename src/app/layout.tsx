@@ -103,6 +103,56 @@ export default function RootLayout({
                   "inLanguage": "ms-MY",
                 },
                 {
+          "@type": "ItemList",
+          "@id": "https://nextprop4u.com/#calculators-nav",
+          "name": "Koleksi Kalkulator Hartanah Malaysia",
+          "description": "Koleksi alat kalkulator kewangan dan undang-undang hartanah percuma di Malaysia oleh NextProp4U.",
+          "itemListElement": [
+                    {
+                              "@type": "SiteNavigationElement",
+                              "position": 1,
+                              "name": "Kalkulator Pinjaman Perumahan & DSR",
+                              "url": "https://nextprop4u.com/kalkulator/pinjaman-perumahan",
+                              "description": "Kira ansuran bulanan bank dan had nisbah komitmen hutang (DSR)."
+                    },
+                    {
+                              "@type": "SiteNavigationElement",
+                              "position": 2,
+                              "name": "Kalkulator Anggaran Kos Beli Rumah",
+                              "url": "https://nextprop4u.com/kalkulator/kos-beli-rumah",
+                              "description": "Kira anggaran jumlah modal tunai sebenar: downpayment, duti setem MOT, kos guaman SRO 2023, dan yuran penilaian."
+                    },
+                    {
+                              "@type": "SiteNavigationElement",
+                              "position": 3,
+                              "name": "Kalkulator Duti Setem (MOT) & Kos Guaman SPA",
+                              "url": "https://nextprop4u.com/kalkulator/duti-setem-legal-fee",
+                              "description": "Kira duti setem MOT bertingkat dan skala fi guaman SRO 2023."
+                    },
+                    {
+                              "@type": "SiteNavigationElement",
+                              "position": 4,
+                              "name": "Kalkulator Deposit Sewa Rumah",
+                              "url": "https://nextprop4u.com/kalkulator/deposit-sewa-rumah",
+                              "description": "Kira anggaran deposit masuk rumah sewa 2+1+0.5, kad akses, utiliti, dan duti setem."
+                    },
+                    {
+                              "@type": "SiteNavigationElement",
+                              "position": 5,
+                              "name": "Kalkulator Pulangan Sewa (Rental Yield)",
+                              "url": "https://nextprop4u.com/kalkulator/rental-yield",
+                              "description": "Kira Gross Rental Yield, Net Rental Yield, dan baki aliran tunai bulanan."
+                    },
+                    {
+                              "@type": "SiteNavigationElement",
+                              "position": 6,
+                              "name": "Kalkulator Duti Setem Tenancy LHDN",
+                              "url": "https://nextprop4u.com/kalkulator/tenancy-agreement",
+                              "description": "Kira duti setem rasmi LHDN untuk mematikan surat perjanjian sewa rumah."
+                    }
+          ]
+},
+                {
                   "@type": ["RealEstateAgent", "LocalBusiness"],
                   "@id": "https://nextprop4u.com/#business",
                   "name": "NextProp4U - Muhammad Norafif (Maxxan Realty)",

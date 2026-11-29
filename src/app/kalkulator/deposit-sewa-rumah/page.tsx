@@ -41,6 +41,58 @@ export default function RentalDepositPage() {
   return (
     <div id="top">
       <RevealObserver />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laman Utama",
+          "item": "https://nextprop4u.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalkulator",
+          "item": "https://nextprop4u.com/kalkulator"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deposit Sewa Rumah",
+          "item": "https://nextprop4u.com/kalkulator/deposit-sewa-rumah"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator Deposit Sewa Rumah Malaysia (Formula 2+1+0.5)",
+      "url": "https://nextprop4u.com/kalkulator/deposit-sewa-rumah",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "MYR"
+      },
+      "description": "Kira anggaran jumlah deposit sewa rumah (Formula 2+1+0.5, deposit utiliti, kad akses, duti setem LHDN) dan pecahan kos boleh dituntut semula secara percuma.",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammad Norafif",
+        "url": "https://nextprop4u.com"
+      }
+    }
+  ]
+}),
+        }}
+      />
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
 
       <main id="main" className="studio-section--paper studio-section min-h-screen">
