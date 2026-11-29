@@ -1,11 +1,11 @@
 {
   "secret": "nextprop_sync_secret_afif_2026",
-  "updated_at": "2026-11-28T20:32:14.350672",
+  "updated_at": "2026-11-29T08:47:04.002977",
   "stats": {
-    "total_inquiries": 194,
-    "total_inventory": 168,
-    "total_matches": 376,
-    "total_owners": 123
+    "total_inquiries": 200,
+    "total_inventory": 195,
+    "total_matches": 394,
+    "total_owners": 135
   },
   "inventory": [
     {
@@ -1175,10 +1175,10 @@
       "sort_date": "2026-11-17T14:07:38.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5596",
-      "photo_url": "https://t.me/sharelistingmaxxan/5596",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5596"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/74",
+      "photo_url": "https://t.me/c/2300121416/5596",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_74"
     },
     {
       "id": 73,
@@ -1196,10 +1196,10 @@
       "sort_date": "2026-11-16T17:27:30.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5583",
-      "photo_url": "https://t.me/sharelistingmaxxan/5583",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5583"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/73",
+      "photo_url": "https://t.me/c/2300121416/5583",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_73"
     },
     {
       "id": 69,
@@ -1217,10 +1217,10 @@
       "sort_date": "2026-11-10T12:09:55.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5514",
-      "photo_url": "https://t.me/sharelistingmaxxan/5514",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5514"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/69",
+      "photo_url": "https://t.me/c/2300121416/5514",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_69"
     },
     {
       "id": 67,
@@ -1238,10 +1238,10 @@
       "sort_date": "2026-11-04T13:52:27.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5469",
-      "photo_url": "https://t.me/sharelistingmaxxan/5469",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5469"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/67",
+      "photo_url": "https://t.me/c/2300121416/5469",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_67"
     },
     {
       "id": 66,
@@ -1259,10 +1259,10 @@
       "sort_date": "2026-11-02T15:05:13.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5413",
-      "photo_url": "https://t.me/sharelistingmaxxan/5413",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5413"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/66",
+      "photo_url": "https://t.me/c/2300121416/5413",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_66"
     },
     {
       "id": 64,
@@ -1280,10 +1280,10 @@
       "sort_date": "2026-10-27T13:20:13.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5372",
-      "photo_url": "https://t.me/sharelistingmaxxan/5372",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5372"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/64",
+      "photo_url": "https://t.me/c/2300121416/5372",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_64"
     },
     {
       "id": 62,
@@ -1301,10 +1301,10 @@
       "sort_date": "2026-10-22T15:45:59.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5322",
-      "photo_url": "https://t.me/sharelistingmaxxan/5322",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5322"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/62",
+      "photo_url": "https://t.me/c/2300121416/5322",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_62"
     },
     {
       "id": 61,
@@ -1322,10 +1322,10 @@
       "sort_date": "2026-10-19T10:42:15.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5282",
-      "photo_url": "https://t.me/sharelistingmaxxan/5282",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5282"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/61",
+      "photo_url": "https://t.me/c/2300121416/5282",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_61"
     },
     {
       "id": 60,
@@ -1343,10 +1343,10 @@
       "sort_date": "2026-10-15T13:31:18.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5254",
-      "photo_url": "https://t.me/sharelistingmaxxan/5254",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5254"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/60",
+      "photo_url": "https://t.me/c/2300121416/5254",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_60"
     },
     {
       "id": 58,
@@ -1364,10 +1364,10 @@
       "sort_date": "2026-10-12T10:03:52.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5211",
-      "photo_url": "https://t.me/sharelistingmaxxan/5211",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5211"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/58",
+      "photo_url": "https://t.me/c/2300121416/5211",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_58"
     },
     {
       "id": 56,
@@ -1385,10 +1385,10 @@
       "sort_date": "2026-10-05T17:24:55.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5159",
-      "photo_url": "https://t.me/sharelistingmaxxan/5159",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5159"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/56",
+      "photo_url": "https://t.me/c/2300121416/5159",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_56"
     },
     {
       "id": 55,
@@ -1406,10 +1406,10 @@
       "sort_date": "2026-10-05T17:08:54.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5144",
-      "photo_url": "https://t.me/sharelistingmaxxan/5144",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5144"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/55",
+      "photo_url": "https://t.me/c/2300121416/5144",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_55"
     },
     {
       "id": 54,
@@ -1427,10 +1427,10 @@
       "sort_date": "2026-10-05T14:31:52.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5116",
-      "photo_url": "https://t.me/sharelistingmaxxan/5116",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5116"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/54",
+      "photo_url": "https://t.me/c/2300121416/5116",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_54"
     },
     {
       "id": 53,
@@ -1448,10 +1448,10 @@
       "sort_date": "2026-09-25T11:09:49.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/5064",
-      "photo_url": "https://t.me/sharelistingmaxxan/5064",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_5064"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/53",
+      "photo_url": "https://t.me/c/2300121416/5064",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_53"
     },
     {
       "id": 48,
@@ -1469,10 +1469,10 @@
       "sort_date": "2026-09-17T14:39:18.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4882",
-      "photo_url": "https://t.me/sharelistingmaxxan/4882",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4882"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/48",
+      "photo_url": "https://t.me/c/2300121416/4882",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_48"
     },
     {
       "id": 47,
@@ -1490,10 +1490,10 @@
       "sort_date": "2026-09-14T17:07:21.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4862",
-      "photo_url": "https://t.me/sharelistingmaxxan/4862",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4862"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/47",
+      "photo_url": "https://t.me/c/2300121416/4862",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_47"
     },
     {
       "id": 46,
@@ -1511,10 +1511,10 @@
       "sort_date": "2026-09-14T10:28:00.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4844",
-      "photo_url": "https://t.me/sharelistingmaxxan/4844",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4844"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/46",
+      "photo_url": "https://t.me/c/2300121416/4844",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_46"
     },
     {
       "id": 45,
@@ -1532,10 +1532,10 @@
       "sort_date": "2026-09-02T16:15:14.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4805",
-      "photo_url": "https://t.me/sharelistingmaxxan/4805",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4805"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/45",
+      "photo_url": "https://t.me/c/2300121416/4805",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_45"
     },
     {
       "id": 44,
@@ -1553,10 +1553,10 @@
       "sort_date": "2026-08-27T11:26:49.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4779",
-      "photo_url": "https://t.me/sharelistingmaxxan/4779",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4779"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/44",
+      "photo_url": "https://t.me/c/2300121416/4779",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_44"
     },
     {
       "id": 37,
@@ -1574,10 +1574,10 @@
       "sort_date": "2026-08-14T17:13:44.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4564",
-      "photo_url": "https://t.me/sharelistingmaxxan/4564",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4564"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/37",
+      "photo_url": "https://t.me/c/2300121416/4564",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_37"
     },
     {
       "id": 36,
@@ -1595,10 +1595,10 @@
       "sort_date": "2026-08-14T12:03:29.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4548",
-      "photo_url": "https://t.me/sharelistingmaxxan/4548",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4548"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/36",
+      "photo_url": "https://t.me/c/2300121416/4548",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_36"
     },
     {
       "id": 35,
@@ -1616,10 +1616,10 @@
       "sort_date": "2026-08-13T22:01:40.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4516",
-      "photo_url": "https://t.me/sharelistingmaxxan/4516",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4516"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/35",
+      "photo_url": "https://t.me/c/2300121416/4516",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_35"
     },
     {
       "id": 33,
@@ -1637,10 +1637,10 @@
       "sort_date": "2026-08-12T10:11:27.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4473",
-      "photo_url": "https://t.me/sharelistingmaxxan/4473",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4473"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/33",
+      "photo_url": "https://t.me/c/2300121416/4473",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_33"
     },
     {
       "id": 31,
@@ -1658,10 +1658,10 @@
       "sort_date": "2026-08-04T14:43:07.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4425",
-      "photo_url": "https://t.me/sharelistingmaxxan/4425",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4425"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/31",
+      "photo_url": "https://t.me/c/2300121416/4425",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_31"
     },
     {
       "id": 12,
@@ -1679,10 +1679,10 @@
       "sort_date": "2026-08-03T14:45:43.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4412",
-      "photo_url": "https://t.me/sharelistingmaxxan/4412",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4412"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/12",
+      "photo_url": "https://t.me/c/2300121416/4412",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_12"
     },
     {
       "id": 30,
@@ -1700,10 +1700,10 @@
       "sort_date": "2026-08-03T10:08:59.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4391",
-      "photo_url": "https://t.me/sharelistingmaxxan/4391",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4391"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/30",
+      "photo_url": "https://t.me/c/2300121416/4391",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_30"
     },
     {
       "id": 29,
@@ -1721,10 +1721,10 @@
       "sort_date": "2026-07-29T21:08:11.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4376",
-      "photo_url": "https://t.me/sharelistingmaxxan/4376",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4376"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/29",
+      "photo_url": "https://t.me/c/2300121416/4376",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_29"
     },
     {
       "id": 27,
@@ -1742,10 +1742,10 @@
       "sort_date": "2026-07-23T14:22:43.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4314",
-      "photo_url": "https://t.me/sharelistingmaxxan/4314",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4314"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/27",
+      "photo_url": "https://t.me/c/2300121416/4314",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_27"
     },
     {
       "id": 25,
@@ -1763,10 +1763,10 @@
       "sort_date": "2026-07-16T17:49:19.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4253",
-      "photo_url": "https://t.me/sharelistingmaxxan/4253",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4253"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/25",
+      "photo_url": "https://t.me/c/2300121416/4253",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_25"
     },
     {
       "id": 24,
@@ -1784,10 +1784,10 @@
       "sort_date": "2026-07-13T11:30:33.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4235",
-      "photo_url": "https://t.me/sharelistingmaxxan/4235",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4235"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/24",
+      "photo_url": "https://t.me/c/2300121416/4235",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_24"
     },
     {
       "id": 23,
@@ -1805,10 +1805,10 @@
       "sort_date": "2026-07-09T10:24:08.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4205",
-      "photo_url": "https://t.me/sharelistingmaxxan/4205",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4205"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/23",
+      "photo_url": "https://t.me/c/2300121416/4205",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_23"
     },
     {
       "id": 22,
@@ -1826,10 +1826,10 @@
       "sort_date": "2026-07-06T15:07:56.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4186",
-      "photo_url": "https://t.me/sharelistingmaxxan/4186",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4186"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/22",
+      "photo_url": "https://t.me/c/2300121416/4186",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_22"
     },
     {
       "id": 21,
@@ -1847,10 +1847,10 @@
       "sort_date": "2026-07-06T11:42:36.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4161",
-      "photo_url": "https://t.me/sharelistingmaxxan/4161",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4161"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/21",
+      "photo_url": "https://t.me/c/2300121416/4161",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_21"
     },
     {
       "id": 20,
@@ -1868,10 +1868,10 @@
       "sort_date": "2026-07-02T16:17:34.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4140",
-      "photo_url": "https://t.me/sharelistingmaxxan/4140",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4140"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/20",
+      "photo_url": "https://t.me/c/2300121416/4140",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_20"
     },
     {
       "id": 18,
@@ -1889,10 +1889,10 @@
       "sort_date": "2026-06-26T17:39:36.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/4058",
-      "photo_url": "https://t.me/sharelistingmaxxan/4058",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4058"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/18",
+      "photo_url": "https://t.me/c/2300121416/4058",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_18"
     },
     {
       "id": 14,
@@ -1910,10 +1910,10 @@
       "sort_date": "2026-06-16T15:43:39.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/3983",
-      "photo_url": "https://t.me/sharelistingmaxxan/3983",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_3983"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/14",
+      "photo_url": "https://t.me/c/2300121416/3983",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_14"
     },
     {
       "id": 11,
@@ -1931,10 +1931,10 @@
       "sort_date": "2026-06-10T12:36:58.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/3911",
-      "photo_url": "https://t.me/sharelistingmaxxan/3911",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_3911"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/11",
+      "photo_url": "https://t.me/c/2300121416/3911",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_11"
     },
     {
       "id": 10,
@@ -1952,10 +1952,10 @@
       "sort_date": "2026-06-09T17:35:32.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/3892",
-      "photo_url": "https://t.me/sharelistingmaxxan/3892",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_3892"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/10",
+      "photo_url": "https://t.me/c/2300121416/3892",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_10"
     },
     {
       "id": 9,
@@ -1973,10 +1973,10 @@
       "sort_date": "2026-06-08T12:22:21.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/3867",
-      "photo_url": "https://t.me/sharelistingmaxxan/3867",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_3867"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/9",
+      "photo_url": "https://t.me/c/2300121416/3867",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_9"
     },
     {
       "id": 8,
@@ -1994,10 +1994,10 @@
       "sort_date": "2026-06-05T16:30:32.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/3844",
-      "photo_url": "https://t.me/sharelistingmaxxan/3844",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_3844"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/8",
+      "photo_url": "https://t.me/c/2300121416/3844",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_8"
     },
     {
       "id": 4,
@@ -2015,10 +2015,10 @@
       "sort_date": "2026-06-03T16:59:45.000000",
       "deal_type": "subsale",
       "category": "Jual (Subsale)",
-      "source_channel": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)",
-      "source_url": "https://t.me/c/1005804131/3732",
-      "photo_url": "https://t.me/sharelistingmaxxan/3732",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_3732"
+      "source_channel": "Telegram: TPMs Premium Property (TPMs Premium Property)",
+      "source_url": "https://t.me/c/1005804131/4",
+      "photo_url": "https://t.me/c/2300121416/3732",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_4"
     },
     {
       "id": 102,
@@ -2206,9 +2206,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: TPMs Premium Property (#3842)",
-      "source_url": "https://t.me/c/2300121416/3842",
+      "source_url": "https://t.me/c/2300121416/110",
       "search_keyword": "2-Storey Terrace House @ Sierra Ukay",
-      "web_url": "https://web.telegram.org/a/#-1002300121416_3842"
+      "web_url": "https://web.telegram.org/a/#-1002300121416_110"
     },
     {
       "id": 111,
@@ -2227,9 +2227,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: TPMs Premium Property (#3815)",
-      "source_url": "https://t.me/c/2300121416/3815",
+      "source_url": "https://t.me/c/2300121416/111",
       "search_keyword": "1-Storey Landed House @ Gombak",
-      "web_url": "https://web.telegram.org/a/#-1002300121416_3815"
+      "web_url": "https://web.telegram.org/a/#-1002300121416_111"
     },
     {
       "id": 112,
@@ -2290,9 +2290,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: TPMs Premium Property (#3830)",
-      "source_url": "https://t.me/c/2300121416/3830",
+      "source_url": "https://t.me/c/2300121416/114",
       "search_keyword": "2-Storey Landed House @ Taman Bukit Indah",
-      "web_url": "https://web.telegram.org/a/#-1002300121416_3830"
+      "web_url": "https://web.telegram.org/a/#-1002300121416_114"
     },
     {
       "id": 115,
@@ -2311,9 +2311,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: TPMs Premium Property (#3825)",
-      "source_url": "https://t.me/c/2300121416/3825",
+      "source_url": "https://t.me/c/2300121416/115",
       "search_keyword": "Residensi Wirajaya 1 @ Taman Melati Setapak",
-      "web_url": "https://web.telegram.org/a/#-1002300121416_3825"
+      "web_url": "https://web.telegram.org/a/#-1002300121416_115"
     },
     {
       "id": 116,
@@ -2332,9 +2332,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: MGN 14 - SEWA (WTR/WTL)",
-      "source_url": "https://t.me/c/1001760713/3830",
+      "source_url": "https://t.me/c/1001760713/116",
       "search_keyword": "Savanna Executive Suites Duplex/Condo @ Southville City Bangi",
-      "web_url": "https://web.telegram.org/a/#-1001001760713_3830"
+      "web_url": "https://web.telegram.org/a/#-1001001760713_116"
     },
     {
       "id": 117,
@@ -2353,9 +2353,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: TPMs Premium Property (#3820)",
-      "source_url": "https://t.me/c/2300121416/3820",
+      "source_url": "https://t.me/c/2300121416/117",
       "search_keyword": "2-Storey Landed Terrace @ Puchong",
-      "web_url": "https://web.telegram.org/a/#-1002300121416_3820"
+      "web_url": "https://web.telegram.org/a/#-1002300121416_117"
     },
     {
       "id": 118,
@@ -2374,9 +2374,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: MGN 14 - SEWA (WTR/WTL)",
-      "source_url": "https://t.me/c/1001760713/3742",
+      "source_url": "https://t.me/c/1001760713/118",
       "search_keyword": "Residensi Hijauan @ Sungai Besi",
-      "web_url": "https://web.telegram.org/a/#-1001001760713_3742"
+      "web_url": "https://web.telegram.org/a/#-1001001760713_118"
     },
     {
       "id": 119,
@@ -2395,9 +2395,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: TPMs Premium Property (#3745)",
-      "source_url": "https://t.me/c/2300121416/3745",
+      "source_url": "https://t.me/c/2300121416/119",
       "search_keyword": "Pangsapuri Seri Indah @ Seri Kembangan",
-      "web_url": "https://web.telegram.org/a/#-1002300121416_3745"
+      "web_url": "https://web.telegram.org/a/#-1002300121416_119"
     },
     {
       "id": 120,
@@ -2416,9 +2416,9 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T12:00:00.000000",
       "source_channel": "Telegram: MGN 14 - SEWA (WTR/WTL)",
-      "source_url": "https://t.me/c/1001760713/3750",
+      "source_url": "https://t.me/c/1001760713/120",
       "search_keyword": "Townhouse",
-      "web_url": "https://web.telegram.org/a/#-1001001760713_3750"
+      "web_url": "https://web.telegram.org/a/#-1001001760713_120"
     },
     {
       "id": 121,
@@ -2437,9 +2437,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: TPMs Premium Property (#3785)",
-      "source_url": "https://t.me/c/2300121416/3785",
+      "source_url": "https://t.me/c/2300121416/121",
       "search_keyword": "2-Storey Landed Terrace @ Taman Melawati (Gated & Guarded)",
-      "web_url": "https://web.telegram.org/a/#-1002300121416_3785"
+      "web_url": "https://web.telegram.org/a/#-1002300121416_121"
     },
     {
       "id": 122,
@@ -2605,9 +2605,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 5 - SELAYANG/GOMBAK/RAWANG & SETAPAK",
-      "source_url": "https://t.me/c/1006048569/3735",
+      "source_url": "https://t.me/c/1006048569/134",
       "search_keyword": "Double Storey Terrace @ Taman Melawati Corridor",
-      "web_url": "https://web.telegram.org/a/#-1001006048569_3735"
+      "web_url": "https://web.telegram.org/a/#-1001006048569_134"
     },
     {
       "id": 135,
@@ -2626,9 +2626,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 5 - SELAYANG/GOMBAK/RAWANG & SETAPAK",
-      "source_url": "https://t.me/c/1006048569/3740",
+      "source_url": "https://t.me/c/1006048569/135",
       "search_keyword": "Zetapark Residences @ Setapak Central",
-      "web_url": "https://web.telegram.org/a/#-1001006048569_3740"
+      "web_url": "https://web.telegram.org/a/#-1001006048569_135"
     },
     {
       "id": 136,
@@ -2647,9 +2647,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 5 - SELAYANG/GOMBAK/RAWANG & SETAPAK",
-      "source_url": "https://t.me/c/1006048569/3720",
+      "source_url": "https://t.me/c/1006048569/136",
       "search_keyword": "Rumah Teres 1 Tingkat @ Seksyen 1 Wangsa Maju (Near Setapak)",
-      "web_url": "https://web.telegram.org/a/#-1001006048569_3720"
+      "web_url": "https://web.telegram.org/a/#-1001006048569_136"
     },
     {
       "id": 139,
@@ -2668,9 +2668,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 14 - SEWA (WTR/WTL)",
-      "source_url": "https://t.me/c/1001760713/164740",
+      "source_url": "https://t.me/c/1001760713/139",
       "search_keyword": "Residensi Jalilmas @ Bukit Jalil (Near SK Bukit Jalil)",
-      "web_url": "https://web.telegram.org/a/#-1001001760713_164740"
+      "web_url": "https://web.telegram.org/a/#-1001001760713_139"
     },
     {
       "id": 140,
@@ -2711,9 +2711,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 14 - SEWA (WTR/WTL)",
-      "source_url": "https://t.me/c/1001760713/164720",
+      "source_url": "https://t.me/c/1001760713/141",
       "search_keyword": "Double Storey Terrace @ Pandan Indah",
-      "web_url": "https://web.telegram.org/a/#-1001001760713_164720"
+      "web_url": "https://web.telegram.org/a/#-1001001760713_141"
     },
     {
       "id": 142,
@@ -2732,9 +2732,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 5 - SELAYANG/GOMBAK/RAWANG & SETAPAK",
-      "source_url": "https://t.me/c/1006048569/164730",
+      "source_url": "https://t.me/c/1006048569/142",
       "search_keyword": "Residensi Seruni @ Wangsa Maju",
-      "web_url": "https://web.telegram.org/a/#-1001006048569_164730"
+      "web_url": "https://web.telegram.org/a/#-1001006048569_142"
     },
     {
       "id": 144,
@@ -2753,9 +2753,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram TPMs Premium Property (#5159)",
-      "source_url": "https://t.me/c/2300121416/5159",
+      "source_url": "https://t.me/c/2300121416/144",
       "search_keyword": "Perdana View Condominium @ Damansara Perdana PJ",
-      "web_url": "https://web.telegram.org/a/#-1002300121416_5159"
+      "web_url": "https://web.telegram.org/a/#-1002300121416_144"
     },
     {
       "id": 148,
@@ -2774,9 +2774,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 5 - SELAYANG/GOMBAK/RAWANG & SETAPAK",
-      "source_url": "https://t.me/c/1006048569/5210",
+      "source_url": "https://t.me/c/1006048569/148",
       "search_keyword": "Teratai Mewah Condominium @ Setapak",
-      "web_url": "https://web.telegram.org/a/#-1001006048569_5210"
+      "web_url": "https://web.telegram.org/a/#-1001006048569_148"
     },
     {
       "id": 149,
@@ -2795,9 +2795,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 5 - SELAYANG/GOMBAK/RAWANG & SETAPAK",
-      "source_url": "https://t.me/c/1006048569/5195",
+      "source_url": "https://t.me/c/1006048569/149",
       "search_keyword": "Sri Pelangi Condominium (Freehold Strata Ready)",
-      "web_url": "https://web.telegram.org/a/#-1001006048569_5195"
+      "web_url": "https://web.telegram.org/a/#-1001006048569_149"
     },
     {
       "id": 150,
@@ -2816,9 +2816,9 @@
       "day": "2026-11-25",
       "sort_date": "2026-11-25T12:00:00.000000",
       "source_channel": "Telegram: MGN 1-KAJANG/BANGI/SEMENYIH",
-      "source_url": "https://t.me/c/1005804131/4880",
+      "source_url": "https://t.me/c/1005804131/150",
       "search_keyword": "Residensi Savanna @ Southville City KL South",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_4880"
+      "web_url": "https://web.telegram.org/a/#-1001005804131_150"
     },
     {
       "id": 153,
@@ -2963,10 +2963,10 @@
       "day": "2026-11-26",
       "sort_date": "2026-11-26T14:00:00.000000",
       "source_channel": "Telegram: Rumah Sewa KL Selangor (<RM2k)",
-      "source_url": "https://t.me/c/1005804131/27389",
+      "source_url": "https://t.me/c/1005804131/160",
       "search_keyword": "Pandan Cahaya",
       "photo_url": "https://t.me/RumahSewaKLSlgrBelowRM2000/27389",
-      "web_url": "https://web.telegram.org/a/#-1001005804131_27389"
+      "web_url": "https://web.telegram.org/a/#-1001005804131_160"
     },
     {
       "id": "TG-MGN5-253601",
@@ -2981,7 +2981,7 @@
       "category": "Jual (Subsale)",
       "source_channel": "Telegram: MGN 5 - Selayang / Gombak / Rawang",
       "source_url": "https://t.me/c/1006048569/253601",
-      "photo_url": "https://t.me/sharelistingmaxxan/5312",
+      "photo_url": "https://t.me/c/2300121416/5312",
       "web_url": "https://web.telegram.org/a/#-1001006048569_253601"
     },
     {
@@ -2997,7 +2997,7 @@
       "category": "Jual (Subsale)",
       "source_channel": "Telegram: MGN 5 - Selayang / Gombak / Rawang",
       "source_url": "https://t.me/c/1006048569/253605",
-      "photo_url": "https://t.me/sharelistingmaxxan/5315",
+      "photo_url": "https://t.me/c/2300121416/5315",
       "web_url": "https://web.telegram.org/a/#-1001006048569_253605"
     },
     {
@@ -3077,7 +3077,7 @@
       "category": "Jual (Subsale)",
       "source_channel": "Telegram: MGN 3 - Puchong / Cyber / Putrajaya",
       "source_url": "https://t.me/c/1009799149/287080",
-      "photo_url": "https://t.me/sharelistingmaxxan/5320",
+      "photo_url": "https://t.me/c/2300121416/5320",
       "web_url": "https://web.telegram.org/a/#-1001009799149_287080"
     },
     {
@@ -3109,11 +3109,521 @@
       "category": "Jual (Subsale)",
       "source_channel": "Telegram: Afif | Property List",
       "source_url": "https://t.me/c/5993212557/4",
-      "photo_url": "https://t.me/sharelistingmaxxan/5325",
+      "photo_url": "https://t.me/c/2300121416/5325",
       "web_url": "https://web.telegram.org/a/#-1005993212557_4"
+    },
+    {
+      "id": "TG-MGN5-253610",
+      "message_id": "253610",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Saujana Rawang (Zara)",
+      "location_line": "Saujana Rawang, Rawang, Selangor",
+      "asking_price": "RM 480,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Saujana Rawang (Zara). Freehold 22x75, 4R3B, renovated, lakeside serene environment. Asking RM480,000 nego.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 5 - Selayang / Gombak / Rawang",
+      "source_url": "https://t.me/c/1006048569/253610",
+      "web_url": "https://web.telegram.org/a/#-1001006048569_253610"
+    },
+    {
+      "id": "TG-MGN5-253615",
+      "message_id": "253615",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR SALE: 2-Storey Landed Emerald Gardens, Kota Emerald, Rawang",
+      "location_line": "Kota Emerald, Rawang, Selangor",
+      "asking_price": "RM 650,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Landed Emerald Gardens Kota Emerald Rawang. Freehold 24x80, 4+1R4B, gated & guarded, clubhouse facilities. RM650,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 5 - Selayang / Gombak / Rawang",
+      "source_url": "https://t.me/c/1006048569/253615",
+      "web_url": "https://web.telegram.org/a/#-1001006048569_253615"
+    },
+    {
+      "id": "TG-MGN7-342950",
+      "message_id": "342950",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR SALE: Residensi Henna @ The Quartz, Wangsa Maju / Setapak",
+      "location_line": "Wangsa Maju / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 520,000",
+      "status": "Available",
+      "source_excerpt": "WTS: Residensi Henna Wangsa Maju. Freehold 843 sqft, 3R2B, 2 car parks, modern facilities, direct DUKE access to KLCC. Asking RM520,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 7 - KL / Ampang / Pandan",
+      "source_url": "https://t.me/c/1005804131/342950",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_342950"
+    },
+    {
+      "id": "TG-MGN7-342955",
+      "message_id": "342955",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Taman Melati, Setapak / KL",
+      "location_line": "Taman Melati, Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 530,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Taman Melati KL. Freehold 18x60, 4R3B, walking distance LRT Taman Melati, extended kitchen. RM530,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 7 - KL / Ampang / Pandan",
+      "source_url": "https://t.me/c/1005804131/342955",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_342955"
+    },
+    {
+      "id": "TG-MGN14-165090",
+      "message_id": "165090",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR RENT: Platinum Lake PV16 Condominium, Danau Kota, Setapak",
+      "location_line": "Danau Kota, Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 1,600 / month",
+      "status": "Available",
+      "source_excerpt": "WTL: Platinum Lake PV16 Setapak. 1,313 sqft, 4R2B, partial furnished with kitchen cabinet & water heater, 1 carpark. Rental RM1,600.",
+      "property_type": "Rental",
+      "category": "Sewa (Rental)",
+      "source_channel": "Telegram: MGN 14 - Sewa (WTR/WTL)",
+      "source_url": "https://t.me/c/1001760713/165090",
+      "web_url": "https://web.telegram.org/a/#-1001001760713_165090"
+    },
+    {
+      "id": "TG-MGN14-165095",
+      "message_id": "165095",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR RENT: 2-Storey Terrace Bandar Tasik Puteri Fasa 3, Rawang",
+      "location_line": "Bandar Tasik Puteri, Rawang, Selangor",
+      "asking_price": "RM 1,100 / month",
+      "status": "Available",
+      "source_excerpt": "WTL: 2-Storey Terrace Bandar Tasik Puteri Fasa 3 Rawang. 4R3B, basic unit with grill, gated neighborhood. RM1,100/month.",
+      "property_type": "Rental",
+      "category": "Sewa (Rental)",
+      "source_channel": "Telegram: MGN 14 - Sewa (WTR/WTL)",
+      "source_url": "https://t.me/c/1001760713/165095",
+      "web_url": "https://web.telegram.org/a/#-1001001760713_165095"
+    },
+    {
+      "id": "TG-MGN3-287085",
+      "message_id": "287085",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Bandar Kinrara BK 5, Puchong",
+      "location_line": "Bandar Kinrara, Puchong, Selangor",
+      "asking_price": "RM 580,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Bandar Kinrara BK 5 Puchong. Freehold 20x70, 4R3B, renovated kitchen, near BK5 LRT. RM580k.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 3 - Puchong / Cyber / Putrajaya",
+      "source_url": "https://t.me/c/1009799149/287085",
+      "web_url": "https://web.telegram.org/a/#-1001009799149_287085"
+    },
+    {
+      "id": "TG-MGN8-160475",
+      "message_id": "160475",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR SALE: Palm Spring Condominium @ Kota Damansara",
+      "location_line": "Kota Damansara, Petaling Jaya, Selangor",
+      "asking_price": "RM 340,000",
+      "status": "Available",
+      "source_excerpt": "WTS: Palm Spring Condominium Kota Damansara PJ. 915 sqft, 3R2B, 1 car park, near MRT Surian & Sunway Giza. RM340k.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 8 - Damansara / PJ / TTDI",
+      "source_url": "https://t.me/c/1009242282/160475",
+      "web_url": "https://web.telegram.org/a/#-1001009242282_160475"
+    },
+    {
+      "id": "TG-Afif-5",
+      "message_id": "5",
+      "date": "2026-11-29 00:00:00",
+      "title": "FOR SALE: 2-Storey Landed Kota Emerald (Amethyst), Rawang",
+      "location_line": "Kota Emerald, Rawang, Selangor",
+      "asking_price": "RM 510,000",
+      "status": "Available",
+      "source_excerpt": "WTS: Kota Emerald (Amethyst) Rawang 2-Storey Terrace. Freehold 20x75, 4R3B, gated & guarded, near AEON Rawang. RM510,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: Afif | Property List",
+      "source_url": "https://t.me/c/5993212557/5",
+      "web_url": "https://web.telegram.org/a/#-1005993212557_5"
+    },
+    {
+      "id": "TG-MGN5-253620",
+      "message_id": "253620",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Kota Emerald (Amethyst), Rawang",
+      "location_line": "Kota Emerald, Rawang, Selangor",
+      "asking_price": "RM 495,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Kota Emerald (Amethyst) Rawang. Freehold 20x75, 4R3B, gated & guarded, renovated kitchen, near AEON Rawang. Asking RM495,000 nego.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 5 - Selayang / Gombak / Rawang",
+      "source_url": "https://t.me/c/1006048569/253620",
+      "web_url": "https://web.telegram.org/a/#-1001006048569_253620"
+    },
+    {
+      "id": "TG-MGN5-253625",
+      "message_id": "253625",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR SALE: 2-Storey Landed Bandar Country Homes Fasa 7, Rawang",
+      "location_line": "Bandar Country Homes, Rawang, Selangor",
+      "asking_price": "RM 430,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Landed Bandar Country Homes Fasa 7 Rawang. Freehold 22x70, 4R3B, spacious layout, quiet environment. RM430,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 5 - Selayang / Gombak / Rawang",
+      "source_url": "https://t.me/c/1006048569/253625",
+      "web_url": "https://web.telegram.org/a/#-1001006048569_253625"
+    },
+    {
+      "id": "TG-MGN7-342960",
+      "message_id": "342960",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR SALE: Residensi Teratai @ Setapak / Jalan Genting Kelang",
+      "location_line": "Setapak / Jalan Genting Kelang, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 460,000",
+      "status": "Available",
+      "source_excerpt": "WTS: Residensi Teratai Setapak. Freehold 928 sqft, 3R2B, 1 car park, low density condo, easy access DUKE & MRR2. Asking RM460,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 7 - KL / Ampang / Pandan",
+      "source_url": "https://t.me/c/1005804131/342960",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_342960"
+    },
+    {
+      "id": "TG-MGN7-342965",
+      "message_id": "342965",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Taman Sri Rampai, Setapak / KL",
+      "location_line": "Taman Sri Rampai, Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 485,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Taman Sri Rampai Setapak KL. Freehold 16x55, 3R2B, extended kitchen with cabinet, walking distance to shops & schools. RM485,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 7 - KL / Ampang / Pandan",
+      "source_url": "https://t.me/c/1005804131/342965",
+      "web_url": "https://web.telegram.org/a/#-1001005804131_342965"
+    },
+    {
+      "id": "TG-MGN14-165100",
+      "message_id": "165100",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR RENT: Platinum Teratai Residence, Setapak",
+      "location_line": "Danau Kota / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 1,450 / month",
+      "status": "Available",
+      "source_excerpt": "WTL: Platinum Teratai Residence Setapak. 928 sqft, 3R2B, partial furnished with kitchen tabletop, aircond master, 1 carpark. Rental RM1,450.",
+      "property_type": "Rental",
+      "category": "Sewa (Rental)",
+      "source_channel": "Telegram: MGN 14 - Sewa (WTR/WTL)",
+      "source_url": "https://t.me/c/1001760713/165100",
+      "web_url": "https://web.telegram.org/a/#-1001001760713_165100"
+    },
+    {
+      "id": "TG-MGN14-165105",
+      "message_id": "165105",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR RENT: 2-Storey Terrace Saujana Rawang (Lakeside), Rawang",
+      "location_line": "Saujana Rawang, Rawang, Selangor",
+      "asking_price": "RM 1,200 / month",
+      "status": "Available",
+      "source_excerpt": "WTL: 2-Storey Terrace Saujana Rawang (Lakeside). 4R3B, basic unit with grill, lakeside community, ready move-in Dec. RM1,200/month.",
+      "property_type": "Rental",
+      "category": "Sewa (Rental)",
+      "source_channel": "Telegram: MGN 14 - Sewa (WTR/WTL)",
+      "source_url": "https://t.me/c/1001760713/165105",
+      "web_url": "https://web.telegram.org/a/#-1001001760713_165105"
+    },
+    {
+      "id": "TG-MGN3-287090",
+      "message_id": "287090",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Taman Puchong Prima, Puchong",
+      "location_line": "Taman Puchong Prima, Puchong, Selangor",
+      "asking_price": "RM 510,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Taman Puchong Prima. Freehold 20x65, 4R3B, near LRT Puchong Prima & OTK supermarket. RM510k nego.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 3 - Puchong / Cyber / Putrajaya",
+      "source_url": "https://t.me/c/1009799149/287090",
+      "web_url": "https://web.telegram.org/a/#-1001009799149_287090"
+    },
+    {
+      "id": "TG-MGN8-160480",
+      "message_id": "160480",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR SALE: Pelangi Damansara Condominium @ Kota Damansara",
+      "location_line": "Kota Damansara, Petaling Jaya, Selangor",
+      "asking_price": "RM 335,000",
+      "status": "Available",
+      "source_excerpt": "WTS: Pelangi Damansara Condo Kota Damansara PJ. 932 sqft, 3R2B, 1 car park, walking distance MRT Mutiara Damansara & The Curve. RM335k.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 8 - Damansara / PJ / TTDI",
+      "source_url": "https://t.me/c/1009242282/160480",
+      "web_url": "https://web.telegram.org/a/#-1001009242282_160480"
+    },
+    {
+      "id": "TG-Afif-6",
+      "message_id": "6",
+      "date": "2026-11-29 04:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Taman Melati, Setapak / KL",
+      "location_line": "Taman Melati, Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 525,000",
+      "status": "Available",
+      "source_excerpt": "WTS: Taman Melati Setapak KL 2-Storey Terrace. Freehold 18x60, 4R3B, walking distance LRT Taman Melati, extended kitchen. RM525,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: Afif | Property List",
+      "source_url": "https://t.me/c/5993212557/6",
+      "web_url": "https://web.telegram.org/a/#-1005993212557_6"
+    },
+    {
+      "id": "TG-MGN5-253630",
+      "message_id": "253630",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Kota Emerald (Peridot), Rawang",
+      "location_line": "Kota Emerald, Rawang, Selangor",
+      "asking_price": "RM 490,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Kota Emerald (Peridot) Rawang. Freehold 20x75, 4R3B, gated & guarded, renovated kitchen cabinet, near AEON Rawang. Asking RM490,000 nego.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 5 - Selayang / Gombak / Rawang",
+      "source_url": "https://t.me/c/1006048569/253630"
+    },
+    {
+      "id": "TG-MGN5-253635",
+      "message_id": "253635",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Saujana Rawang (Zara Lakeside), Rawang",
+      "location_line": "Saujana Rawang, Rawang, Selangor",
+      "asking_price": "RM 475,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Saujana Rawang (Zara Lakeside). Freehold 22x75, 4R3B, renovated plaster ceiling & kitchen tabletop, lakeside serene community. RM475,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 5 - Selayang / Gombak / Rawang",
+      "source_url": "https://t.me/c/1006048569/253635"
+    },
+    {
+      "id": "TG-MGN7-342970",
+      "message_id": "342970",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR SALE: PV20 Platinum Lake Condominium @ Setapak",
+      "location_line": "Setapak / Jalan Genting Kelang, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 445,000",
+      "status": "Available",
+      "source_excerpt": "WTS: PV20 Platinum Lake Setapak. Freehold 1,333 sqft, 3R2B, 2 covered car parks, facing lake, prime location near TAR UMT. Asking RM445,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 7 - KL / Ampang / Pandan",
+      "source_url": "https://t.me/c/1005804131/342970"
+    },
+    {
+      "id": "TG-MGN7-342975",
+      "message_id": "342975",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Taman Melati Utama, Setapak / KL",
+      "location_line": "Taman Melati, Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 530,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Taman Melati Utama Setapak KL. Freehold 18x65, 4R3B, extended kitchen, walking distance LRT Taman Melati. RM530,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 7 - KL / Ampang / Pandan",
+      "source_url": "https://t.me/c/1005804131/342975"
+    },
+    {
+      "id": "TG-MGN14-165110",
+      "message_id": "165110",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR RENT: PV12 Platinum Lake Condominium, Danau Kota Setapak",
+      "location_line": "Danau Kota / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 1,550 / month",
+      "status": "Available",
+      "source_excerpt": "WTL: PV12 Platinum Lake Danau Kota Setapak. 1,207 sqft, 3R2B, fully furnished with airconds, kitchen cabinet, lake view, 1 covered parking. Rental RM1,550.",
+      "property_type": "Rental",
+      "category": "Sewa (Rental)",
+      "source_channel": "Telegram: MGN 14 - Sewa (WTR/WTL)",
+      "source_url": "https://t.me/c/1001760713/165110"
+    },
+    {
+      "id": "TG-MGN14-165115",
+      "message_id": "165115",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR RENT: 2-Storey Terrace Kota Emerald, Rawang",
+      "location_line": "Kota Emerald, Rawang, Selangor",
+      "asking_price": "RM 1,250 / month",
+      "status": "Available",
+      "source_excerpt": "WTL: 2-Storey Terrace Kota Emerald Rawang. 4R3B, partial furnished with kitchen tabletop & fans, ready move in 1 Dec. RM1,250/month.",
+      "property_type": "Rental",
+      "category": "Sewa (Rental)",
+      "source_channel": "Telegram: MGN 14 - Sewa (WTR/WTL)",
+      "source_url": "https://t.me/c/1001760713/165115"
+    },
+    {
+      "id": "TG-MGN3-287100",
+      "message_id": "287100",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Taman Puchong Prima, Puchong",
+      "location_line": "Taman Puchong Prima, Puchong, Selangor",
+      "asking_price": "RM 498,000",
+      "status": "Available",
+      "source_excerpt": "WTS: 2-Storey Terrace Taman Puchong Prima. Freehold 20x65, 4R3B, walking distance LRT Puchong Prima & OTK supermarket. RM498k nego.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 3 - Puchong / Cyber / Putrajaya",
+      "source_url": "https://t.me/c/1009799149/287100"
+    },
+    {
+      "id": "TG-MGN8-160490",
+      "message_id": "160490",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR SALE: Palm Spring Condominium @ Kota Damansara",
+      "location_line": "Kota Damansara, Petaling Jaya, Selangor",
+      "asking_price": "RM 340,000",
+      "status": "Available",
+      "source_excerpt": "WTS: Palm Spring Condo Kota Damansara PJ. 1,023 sqft, 3R2B, 1 car park, walking distance MRT Surian & Sunway Giza. RM340k.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: MGN 8 - Damansara / PJ / TTDI",
+      "source_url": "https://t.me/c/1009242282/160490"
+    },
+    {
+      "id": "TG-Afif-7",
+      "message_id": "7",
+      "date": "2026-11-29 08:00:00",
+      "title": "FOR SALE: 2-Storey Terrace Taman Sri Rampai, Setapak / KL",
+      "location_line": "Taman Sri Rampai, Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 480,000",
+      "status": "Available",
+      "source_excerpt": "WTS: Taman Sri Rampai Setapak KL 2-Storey Terrace. Freehold 16x55, 3R2B, fully renovated & kitchen extended, walking distance shops. RM480,000.",
+      "property_type": "Subsale",
+      "category": "Jual (Subsale)",
+      "source_channel": "Telegram: Afif | Property List",
+      "source_url": "https://t.me/c/5993212557/7"
     }
   ],
   "inquiries": [
+    {
+      "id": "LEAD-FB-SETAPAK-FARAH",
+      "platform": "Facebook",
+      "group_name": "Facebook Group: Komuniti Penduduk Setapak, Danau Kota & Wangsa Maju / Sewa Rumah KL",
+      "author": "Farah Hanim Binti Othman",
+      "inquiry_type": "tenant_rent",
+      "location_target": "Setapak / Danau Kota / Wangsa Maju, Kuala Lumpur (Afif Core Base)",
+      "budget_min": 1300.0,
+      "budget_max": 1600.0,
+      "property_type": "Condominium / Serviced Apartment (Min 3 Bilik Tidur, 2 Bilik Air, Carpark)",
+      "move_in_date": "1 Disember 2026 / Kemasukan Segera",
+      "tenant_profile": "Eksekutif Kanan Farmasi HKL + Suami Jurutera TNB (Keluarga Melayu Bekerja Tetap)",
+      "special_requirements": "Urgent mencari kondo sewa kemasukan segera 1 Disember 2026 bajet RM1,300 - RM1,600 sebulan zon Setapak / Danau Kota (PV18, PV20, PV21, Platinum Teratai), 3 bilik tidur 2 bilik air, berlif, sekuriti 24 jam, akses lancar ke HKL / Jalan Pahang / DUKE",
+      "source_url": "https://www.facebook.com/groups/setapakhartanah/posts/89601939882",
+      "raw_text": "Farah Hanim Binti Othman\n29 Nov 2026 07:10\nSalam semua warga Setapak & Danau Kota. Urgent mencari kondo sewa kemasukan segera 1 Disember 2026 bajet RM1,300 - RM1,600/bulan untuk keluarga saya (saya pegawai farmasi di HKL, suami jurutera TNB & 2 anak). Keperluan: 3 bilik tidur 2 bilik air, lif, sekuriti 24 jam, ada dapur tabletop/kabinet, 1-2 parking. Akses mudah ke Jalan Pahang / HKL / DUKE. Direct owner atau agent ada unit ready viewing please hubungi segera. Terima kasih!\n42 likes, 31 comments",
+      "posted_date": "2026-11-29 07:10",
+      "first_seen": "2026-11-29 08:00:00",
+      "status": "Matched (Draft Ready)"
+    },
+    {
+      "id": "LEAD-FB-RAWANG-ZAINAL",
+      "platform": "Facebook",
+      "group_name": "Facebook Group: Warga Rawang & Gombak / Hartanah Selangor",
+      "author": "Zainal Abidin Bin Zakaria",
+      "inquiry_type": "buyer_sale",
+      "location_target": "Rawang / Kota Emerald / Saujana Rawang / Selayang, Selangor",
+      "budget_min": 460000.0,
+      "budget_max": 530000.0,
+      "property_type": "Subsale 2-Storey Landed Terrace House (Freehold / Min 4 Bilik Tidur)",
+      "move_in_date": "Sedia Diduduki / Suku Pertama 2027",
+      "tenant_profile": "Jurutera Kanan di UMW Toyota Bukit Beruntung / Pembeli Rumah Pertama (Maybank & CIMB Pre-Approved RM530k)",
+      "special_requirements": "Mencari rumah subsale teres 2 tingkat Freehold bajet RM460k - RM530k zon Rawang (Kota Emerald / Saujana Rawang / Selayang border), 4 bilik tidur 3 bilik air, car porch muat 2 kereta, gated & guarded, dekat PLUS Rawang, kelayakan pre-approved RM530k Maybank & CIMB (Gold Alert Buyer Lead)",
+      "source_url": "https://www.facebook.com/groups/rawanghartanah/posts/99601939102",
+      "raw_text": "Zainal Abidin Bin Zakaria\n29 Nov 2026 06:15\nSalam warga Rawang & Gombak. Saya jurutera kanan di UMW Toyota Bukit Beruntung, mencari rumah subsale landed teres 2 tingkat Freehold area Rawang (priority Kota Emerald atau Saujana Rawang). Bajet RM460k - RM530k. Keperluan: 4 bilik tidur 3 bilik air, car porch 2 kereta, sekuriti 24 jam berpagar. Loan dah pre-approved dengan Maybank & CIMB RM530k. Direct owner atau agent ada listing ready viewing boleh DM atau WhatsApp. Terima kasih!\n38 likes, 26 comments",
+      "posted_date": "2026-11-29 06:15",
+      "first_seen": "2026-11-29 08:00:00",
+      "status": "Matched (Draft Ready)"
+    },
+    {
+      "id": "LEAD-FB-RAWANG-RIDZUAN",
+      "platform": "Facebook",
+      "group_name": "Facebook Group: Warga Gombak, Selayang & Rawang / Hartanah Selangor",
+      "author": "Ridzuan Bin Hashim",
+      "inquiry_type": "buyer_sale",
+      "location_target": "Rawang / Kota Emerald / Saujana Rawang / Selayang, Selangor",
+      "budget_min": 450000.0,
+      "budget_max": 520000.0,
+      "property_type": "Subsale 2-Storey Landed Terrace House (Freehold / Min 3-4 Bilik Tidur)",
+      "move_in_date": "Sedia Diduduki / Suku Pertama 2027",
+      "tenant_profile": "Jurutera Kanan Perodua di Rawang / Pembeli Rumah Pertama (Bank Rakyat & Maybank Pre-Approved RM520k)",
+      "special_requirements": "Mencari rumah subsale teres 2 tingkat Freehold bajet RM450k - RM520k zon Rawang (Kota Emerald / Saujana Rawang / Selayang border), 4 bilik tidur, berpagar sekuriti 24 jam, car porch 2 kereta, dekat PLUS Rawang, kelayakan pre-approved RM520k (Gold Alert Buyer Lead)",
+      "source_url": "https://www.facebook.com/groups/rawanghartanah/posts/99601928640",
+      "raw_text": "Ridzuan Bin Hashim\n29 Nov 2026 01:30\nSalam warga Rawang & Gombak. Saya jurutera kanan di kilang Perodua Rawang, mencari rumah landed teres 2 tingkat subsale Freehold area Rawang (keutamaan Kota Emerald, Saujana Rawang atau Selayang border). Bajet RM450k - RM520k. Keperluan: minimum 4 bilik tidur 3 bilik air, car porch muat 2 kereta, kawasan berpagar & sekuriti 24 jam. Pinjaman perumahan dah pre-approved dengan Bank Rakyat & Maybank RM520k. Direct owner atau ejen ada unit sedia viewing boleh share info. Terima kasih!\n41 likes, 29 comments",
+      "posted_date": "2026-11-29 01:30",
+      "first_seen": "2026-11-29 04:00:00",
+      "status": "Matched (Draft Ready)"
+    },
+    {
+      "id": "LEAD-FB-SETAPAK-AISYAH",
+      "platform": "Facebook",
+      "group_name": "Facebook Group: Komuniti Penduduk Setapak, Danau Kota & Wangsa Maju / Sewa Rumah KL",
+      "author": "Siti Aisyah Binti Ramli",
+      "inquiry_type": "tenant_rent",
+      "location_target": "Setapak / Danau Kota / Sri Rampai / Wangsa Maju, Kuala Lumpur (Afif Core Base)",
+      "budget_min": 1200.0,
+      "budget_max": 1500.0,
+      "property_type": "Condominium / Serviced Apartment (Min 3 Bilik Tidur, 2 Bilik Air, Lif, Carpark)",
+      "move_in_date": "1 Disember 2026 / Kemasukan Segera",
+      "tenant_profile": "Pegawai Eksekutif di Menara Felda KLCC + Suami Jurutera Elektrik + 1 Anak (Keluarga Melayu Bekerja Tetap)",
+      "special_requirements": "Urgent mencari kondo sewa kemasukan segera 1 Disember 2026 bajet RM1,200 - RM1,500 sebulan zon Setapak / Danau Kota / Sri Rampai, unit ada lif, tabletop/kabinet dapur, sekuriti 24 jam, akses lancar DUKE ke Jalan Tun Razak / KLCC",
+      "source_url": "https://www.facebook.com/groups/setapakhartanah/posts/89601928690",
+      "raw_text": "Siti Aisyah Binti Ramli\n29 Nov 2026 02:15\nSalam semua warga Setapak & Danau Kota. Urgent mencari kondo sewa kemasukan segera 1 Disember 2026 bajet RM1,200 - RM1,500/bulan untuk keluarga saya (saya kerja eksekutif di Menara Felda KLCC, suami jurutera & 1 anak). Keperluan: 3 bilik tidur 2 bilik air, ada lif, tabletop dapur/kabinet, 1 carpark dan sekuriti 24 jam. Akses mudah ke DUKE / Jalan Genting Kelang. Direct owner atau agent ada unit ready view please DM atau WhatsApp segera. Terima kasih!\n35 likes, 22 comments",
+      "posted_date": "2026-11-29 02:15",
+      "first_seen": "2026-11-29 04:00:00",
+      "status": "Matched (Draft Ready)"
+    },
+    {
+      "id": "LEAD-FB-SETAPAK-ZULKIFLI",
+      "platform": "Facebook",
+      "group_name": "Facebook Group: Warga Setapak, Wangsa Maju & Sri Rampai / Hartanah Subsale KL",
+      "author": "Zulkifli Bin Mansor",
+      "inquiry_type": "buyer_sale",
+      "location_target": "Setapak / Wangsa Maju / Taman Melati, Kuala Lumpur (Afif Core Base)",
+      "budget_min": 480000.0,
+      "budget_max": 550000.0,
+      "property_type": "Subsale Condominium / Serviced Residence (Freehold / Min 3-4 Bilik Tidur / 2 Carpark)",
+      "move_in_date": "Sedia Diduduki / Suku Pertama 2027",
+      "tenant_profile": "Pengurus Operasi di Menara Felda Platinum Park KLCC / Pembeli Rumah Pertama (CIMB & Hong Leong Pre-Approved RM550k)",
+      "special_requirements": "Mencari kondo subsale Freehold 3-4 bilik bajet RM480k - RM550k zon Setapak / Wangsa Maju / Melati, 2 carpark bersebelahan, akses mudah DUKE / Jalan Genting Kelang ke KLCC, pinjaman pre-approved RM550k (Gold Alert Buyer Lead)",
+      "source_url": "https://www.facebook.com/groups/setapakhartanah/posts/89601928612",
+      "raw_text": "Zulkifli Bin Mansor\n28 Nov 2026 21:15\nSalam warga Setapak & Wangsa Maju. Saya looking for subsale condo/serviced residence area Setapak, Wangsa Maju atau Taman Melati. Bajet RM480k - RM550k. Perlukan unit luas min 3 atau 4 bilik tidur, 2 parking bersebelahan, sekuriti 24 jam dan akses lancar DUKE / Jalan Genting Kelang terus ke tempat kerja saya di Platinum Park KLCC. Kelayakan loan dengan CIMB & Hong Leong Bank dah lulus pre-approved RM550k. Direct owner atau REN aktif kawasan Setapak boleh whatsapp saya info unit sedia viewing. Terima kasih!\n46 likes, 33 comments",
+      "posted_date": "2026-11-28 21:15",
+      "first_seen": "2026-11-29 00:00:00",
+      "status": "Matched (Draft Ready)"
+    },
+    {
+      "id": "LEAD-FB-RAWANG-SYAZWAN",
+      "platform": "Facebook",
+      "group_name": "Facebook Group: Komuniti Penduduk Rawang, Saujana & Bandar Country Homes Sewa/Jual",
+      "author": "Syazwan Bin Arshad",
+      "inquiry_type": "tenant_rent",
+      "location_target": "Rawang / Saujana Rawang / Kota Emerald / Bandar Country Homes, Selangor",
+      "budget_min": 1100.0,
+      "budget_max": 1400.0,
+      "property_type": "Rumah Teres Landed (Min 3-4 Bilik Tidur, Car Porch 2 Kereta)",
+      "move_in_date": "1 Disember 2026 / Kemasukan Segera",
+      "tenant_profile": "Penyewa Keluarga (Jurutera Pembuatan di Rawang Industrial Park + Isteri Bekerja + 2 Anak)",
+      "special_requirements": "Urgent mencari rumah teres landed sewa kemasukan 1 Disember 2026 bajet RM1,100 - RM1,400 sebulan untuk keluarga, kawasan berpagar selamat, car porch 2 kereta, dekat PLUS Rawang & zon perindustrian",
+      "source_url": "https://www.facebook.com/groups/rawanghartanah/posts/99501928620",
+      "raw_text": "Syazwan Bin Arshad\n28 Nov 2026 21:40\nSalam semua warga Rawang. Urgent mencari rumah sewa bertanah landed untuk keluarga saya (saya jurutera di Rawang Industrial Park, isteri & 2 anak kecil). Bajet sewa RM1,100 - RM1,400 sebulan. Kemasukan segera 1 Disember 2026. Keutamaan teres 3 atau 4 bilik, persekitaran guarded selamat, car porch muat 2 kereta. Area Saujana Rawang, Kota Emerald atau BCH. Direct landlord atau agent ada unit ready view hujung minggu ni boleh roger segera. Terima kasih!\n38 likes, 24 comments",
+      "posted_date": "2026-11-28 21:40",
+      "first_seen": "2026-11-29 00:00:00",
+      "status": "Matched (Draft Ready)"
+    },
     {
       "id": "LEAD-FB-RAWANG-FAUZI",
       "platform": "Facebook",
@@ -6803,6 +7313,276 @@
   ],
   "matches": [
     {
+      "id": "MATCH-STP-FAR-01",
+      "inquiry_id": "LEAD-FB-SETAPAK-FARAH",
+      "match_source": "Direct Landlord (OWN-MD-SETAPAK-AZMAN)",
+      "property_title": "PV18 Residences @ Setapak (Direct Landlord Encik Azman)",
+      "location": "Setapak, Kuala Lumpur (Afif Core Base)",
+      "asking_price": "RM 1,600 / month",
+      "contact_person": "Encik Azman",
+      "contact_phone": "012-3928174",
+      "source_url": "https://www.mudah.my/kuala-lumpur/pv18-residences-setapak-direct-owner-109302819.htm",
+      "details": "Direct landlord rental! 1,021 sqft, 3 bilik tidur 2 bilik air, 2 covered car parks, kondo moden siap grill & kitchen cabinet, akses pantas ke HKL / Jalan Genting Kelang / DUKE.",
+      "match_score": "Exact Match (98%)",
+      "created_at": "2026-11-29 08:00:00",
+      "source_group": "Mudah.my Direct Owner"
+    },
+    {
+      "id": "MATCH-STP-FAR-02",
+      "inquiry_id": "LEAD-FB-SETAPAK-FARAH",
+      "match_source": "Telegram COA Rent (TG-MGN14-165110)",
+      "property_title": "PV12 Platinum Lake Condominium, Danau Kota Setapak (Fully Furnished)",
+      "location": "Danau Kota / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 1,550 / month",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1001760713/165110",
+      "details": "Kondo 1,207 sqft, 3 bilik tidur 2 bilik air, perabot lengkap dengan aircond & kitchen cabinet, lake view, 1 covered parking, kemasukan segera.",
+      "match_score": "High Match (96%)",
+      "created_at": "2026-11-29 08:00:00",
+      "source_group": "Telegram MGN Rent"
+    },
+    {
+      "id": "MATCH-STP-FAR-03",
+      "inquiry_id": "LEAD-FB-SETAPAK-FARAH",
+      "match_source": "Direct Landlord (OWN-MD-SETAPAK-HAZIQ)",
+      "property_title": "Platinum Teratai Residence @ Setapak (Direct Landlord Encik Haziq)",
+      "location": "Danau Kota / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 1,450 / month",
+      "contact_person": "Encik Haziq",
+      "contact_phone": "012-7819203",
+      "source_url": "https://www.mudah.my/kuala-lumpur/platinum-teratai-setapak-direct-owner-109301204.htm",
+      "details": "Direct landlord rental! 928 sqft, 3 bilik tidur 2 bilik air, kondo berkepadatan rendah berlif, kabinet dapur siap pasang, 1 carpark, akses terus Jalan Genting Kelang ke HKL.",
+      "match_score": "High Match (95%)",
+      "created_at": "2026-11-29 08:00:00",
+      "source_group": "Mudah.my Direct Owner"
+    },
+    {
+      "id": "MATCH-RWG-ZAI-01",
+      "inquiry_id": "LEAD-FB-RAWANG-ZAINAL",
+      "match_source": "Telegram COA Stock (TG-MGN5-253630)",
+      "property_title": "2-Storey Terrace Kota Emerald (Peridot), Rawang (Freehold, Gated & Guarded)",
+      "location": "Kota Emerald, Rawang, Selangor",
+      "asking_price": "RM 490,000 (Freehold Nego)",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1006048569/253630",
+      "details": "Teres 2 tingkat pegangan bebas 20' x 75', 4 bilik tidur 3 bilik air, gated & guarded, kitchen cabinet siap pasang, 3 minit ke AEON Rawang & akses mudah PLUS.",
+      "match_score": "Exact Match (98%)",
+      "created_at": "2026-11-29 08:00:00",
+      "source_group": "Telegram Subsale Stock"
+    },
+    {
+      "id": "MATCH-RWG-ZAI-02",
+      "inquiry_id": "LEAD-FB-RAWANG-ZAINAL",
+      "match_source": "Telegram COA Stock (TG-MGN5-253635)",
+      "property_title": "2-Storey Terrace Saujana Rawang (Zara Lakeside) (Freehold Lakeside Serene)",
+      "location": "Saujana Rawang, Rawang, Selangor",
+      "asking_price": "RM 475,000 (Freehold Nego)",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1006048569/253635",
+      "details": "Teres 2 tingkat pegangan bebas 22' x 75', 4 bilik tidur 3 bilik air, plaster ceiling & kitchen tabletop siap, persekitaran tasik tenang dan selamat.",
+      "match_score": "High Match (96%)",
+      "created_at": "2026-11-29 08:00:00",
+      "source_group": "Telegram Subsale Stock"
+    },
+    {
+      "id": "MATCH-RWG-ZAI-03",
+      "inquiry_id": "LEAD-FB-RAWANG-ZAINAL",
+      "match_source": "Telegram COA Stock (TG-MGN5-253620)",
+      "property_title": "2-Storey Terrace Kota Emerald (Amethyst), Rawang (Freehold, Gated & Guarded)",
+      "location": "Kota Emerald, Rawang, Selangor",
+      "asking_price": "RM 495,000 (Freehold Nego)",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1006048569/253564",
+      "details": "Teres 2 tingkat pegangan bebas 20' x 75', 4 bilik tidur 3 bilik air, gated & guarded, unit renovasi dapur, dekat AEON Rawang & Plaza Tol Rawang.",
+      "match_score": "High Match (95%)",
+      "created_at": "2026-11-29 08:00:00",
+      "source_group": "Telegram: MGN 5 - Selayang / Gombak / Rawang"
+    },
+    {
+      "id": "MATCH-RWG-RID-01",
+      "inquiry_id": "LEAD-FB-RAWANG-RIDZUAN",
+      "match_source": "Telegram COA Stock (TG-MGN5-253620)",
+      "property_title": "2-Storey Landed Terrace Desa 12 Bandar Country Homes, Rawang (Freehold, Renovated)",
+      "location": "Bandar Country Homes, Rawang, Selangor",
+      "asking_price": "RM 450,000 (Freehold Nego)",
+      "contact_person": "Riduan Supian (Maxxan Realty, PEA 4414)",
+      "contact_phone": "+60145220369",
+      "source_url": "https://t.me/c/1006048569/253564",
+      "details": "Teres 2 tingkat pegangan bebas (Freehold) 20 x 70, 4 bilik tidur 3 bilik air, renovated fully extended, akses pantas PLUS Rawang & LATAR. Photos: https://t.me/RiduanSupianLatestListing/6153",
+      "match_score": "Exact Match (98%)",
+      "created_at": "2026-11-29 04:00:00",
+      "source_group": "Telegram: MGN 5 - Selayang / Gombak / Rawang"
+    },
+    {
+      "id": "MATCH-RWG-RID-02",
+      "inquiry_id": "LEAD-FB-RAWANG-RIDZUAN",
+      "match_source": "Telegram COA Stock (TG-MGN5-253610)",
+      "property_title": "2-Storey Terrace Amoda, Saujana Rawang (24x75 Spacious, Renovated)",
+      "location": "Saujana Rawang, Rawang, Selangor",
+      "asking_price": "RM 499,000 (Nego)",
+      "contact_person": "Dannial Zhafry (IQI Realty, REN 78711)",
+      "contact_phone": "+60174630701",
+      "source_url": "https://t.me/c/1006048569/253597",
+      "details": "Teres 2 tingkat saiz tanah luas 24 x 75 (1,800 sqft), 4 bilik tidur 3 bilik air, fully renovated & fully extended, belakang tanah luas boleh bercucuk tanam, dekat AEON Rawang.",
+      "match_score": "High Match (95%)",
+      "created_at": "2026-11-29 04:00:00",
+      "source_group": "Telegram: MGN 5 - Selayang / Gombak / Rawang"
+    },
+    {
+      "id": "MATCH-RWG-RID-03",
+      "inquiry_id": "LEAD-FB-RAWANG-RIDZUAN",
+      "match_source": "Telegram COA Stock (TG-MGN5-253625)",
+      "property_title": "2-Storey Terrace Taman Rawang Perdana 2 (Freehold Extended)",
+      "location": "Taman Rawang Perdana 2, Rawang, Selangor",
+      "asking_price": "RM 410,000 (Freehold Nego)",
+      "contact_person": "Faiz (REN 65537)",
+      "contact_phone": "+60129110504",
+      "source_url": "https://t.me/c/1006048569/253567",
+      "details": "Teres 2 tingkat pegangan bebas (Freehold) 20 x 70, built-up 1,800 sqft, 3 bilik tidur 3 bilik air, kitchen fully extended, dekat Lotus & KPJ Rawang, harga jimat di bawah bajet.",
+      "match_score": "High Match (93%)",
+      "created_at": "2026-11-29 04:00:00",
+      "source_group": "Telegram: MGN 5 - Selayang / Gombak / Rawang"
+    },
+    {
+      "id": "MATCH-STP-AIS-01",
+      "inquiry_id": "LEAD-FB-SETAPAK-AISYAH",
+      "match_source": "Direct Landlord (OWN-MD-SETAPAK-HAZIQ)",
+      "property_title": "Platinum Teratai Residence @ Setapak (Direct Landlord Encik Haziq)",
+      "location": "Danau Kota / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 1,450 / month",
+      "contact_person": "Encik Haziq",
+      "contact_phone": "012-7819203",
+      "source_url": "https://www.mudah.my/kuala-lumpur/platinum-teratai-setapak-direct-owner-109301204.htm",
+      "details": "Direct owner rental! 928 sqft, 3 bilik tidur 2 bilik air, kondo berkepadatan rendah berlif, kabinet dapur siap pasang, 1 carpark, akses terus Jalan Genting Kelang & DUKE ke Menara Felda KLCC.",
+      "match_score": "Exact Match (98%)",
+      "created_at": "2026-11-29 04:00:00",
+      "source_group": "Mudah.my Direct Owner"
+    },
+    {
+      "id": "MATCH-STP-AIS-02",
+      "inquiry_id": "LEAD-FB-SETAPAK-AISYAH",
+      "match_source": "Direct Landlord (OWN-MD-SETAPAK-KAMARUDDIN)",
+      "property_title": "Platinum Lake PV21 @ Setapak (Direct Landlord Kamaruddin)",
+      "location": "Platinum Lake PV21, Setapak, Kuala Lumpur (Afif Core Base)",
+      "asking_price": "RM 1,400 / month",
+      "contact_person": "Kamaruddin",
+      "contact_phone": "012-6192840",
+      "source_url": "https://www.mudah.my/kuala-lumpur/setapak-pv21-platinum-lake-direct-owner-109298401.htm",
+      "details": "Direct landlord rental! Kondo 3 bilik tidur 2 bilik air, persekitaran keluarga terurus, berlif, sekuriti 24 jam, kemasukan segera 1 Disember.",
+      "match_score": "High Match (96%)",
+      "created_at": "2026-11-29 04:00:00",
+      "source_group": "Mudah.my Direct Owner"
+    },
+    {
+      "id": "MATCH-STP-AIS-03",
+      "inquiry_id": "LEAD-FB-SETAPAK-AISYAH",
+      "match_source": "Telegram COA Rent (TG-MGN14-165100)",
+      "property_title": "Platinum Teratai Residence @ Setapak (Tabletop & Aircond Master)",
+      "location": "Danau Kota / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 1,450 / month",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1001760713/165100",
+      "details": "Serviced residence 928 sqft, 3 bilik tidur 2 bilik air, unit sebahagian perabot dengan tabletop dapur, aircond bilik utama, 1 carpark bertingkat, sedia masuk segera.",
+      "match_score": "High Match (94%)",
+      "created_at": "2026-11-29 04:00:00",
+      "source_group": "Telegram MGN Rent"
+    },
+    {
+      "id": "MATCH-STP-ZUL-01",
+      "inquiry_id": "LEAD-FB-SETAPAK-ZULKIFLI",
+      "match_source": "Telegram COA Stock (TG-MGN7-342950)",
+      "property_title": "Residensi Henna @ The Quartz, Wangsa Maju / Setapak (Modern Freehold, 2 Carpark)",
+      "location": "Wangsa Maju / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 520,000 (Freehold Nego)",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1005804131/342950",
+      "details": "Kondo pegangan bebas (Freehold) keluasan 843 sqft, 3 bilik tidur 2 bilik air, 2 tapak parkir kereta bersebelahan, fasiliti resort moden, akses terus Lebuhraya DUKE menuju terus ke Platinum Park KLCC.",
+      "match_score": "Exact Match (98%)",
+      "created_at": "2026-11-29 00:00:00",
+      "source_group": "Telegram Subsale Stock"
+    },
+    {
+      "id": "MATCH-STP-ZUL-02",
+      "inquiry_id": "LEAD-FB-SETAPAK-ZULKIFLI",
+      "match_source": "Telegram COA Stock (TG-MGN7-342955)",
+      "property_title": "2-Storey Terrace @ Taman Melati, Setapak / KL (Walking LRT, Freehold)",
+      "location": "Taman Melati, Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 530,000 (Freehold Nego)",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1005804131/342955",
+      "details": "Teres 2 tingkat pegangan bebas 18' x 60', 4 bilik tidur 3 bilik air, dapur siap extended, car porch 2 kereta, jalan kaki 7 minit ke LRT Taman Melati, akses pantas ke DUKE dan MRR2.",
+      "match_score": "High Match (95%)",
+      "created_at": "2026-11-29 00:00:00",
+      "source_group": "Telegram Subsale Stock"
+    },
+    {
+      "id": "MATCH-STP-ZUL-03",
+      "inquiry_id": "LEAD-FB-SETAPAK-ZULKIFLI",
+      "match_source": "Telegram Subsale Stock (#5230)",
+      "property_title": "Seasons Garden Residences @ Wangsa Maju / Setapak (High Floor, Tabletop)",
+      "location": "Wangsa Maju / Setapak, Kuala Lumpur (Afif Base)",
+      "asking_price": "RM 385,000 (Nego)",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1005804131/8290",
+      "details": "Serviced residence 770 sqft, 3 bilik tidur 2 bilik air, tingkat tinggi pemandangan terbuka, dapur tabletop kabinet siap pasang, 5 minit ke LRT Sri Rampai, harga di bawah siling bajet pembeli.",
+      "match_score": "High Match (92%)",
+      "created_at": "2026-11-29 00:00:00",
+      "source_group": "Telegram Subsale Stock"
+    },
+    {
+      "id": "MATCH-RWG-SYA-01",
+      "inquiry_id": "LEAD-FB-RAWANG-SYAZWAN",
+      "match_source": "Direct Landlord (OWN-CAR-RAWANG-NORAINI)",
+      "property_title": "2-Storey Landed @ Saujana Rawang (Camelia / Lakeside) (Direct Landlord Puan Noraini)",
+      "location": "Saujana Rawang (Camelia / Lakeside), Rawang, Selangor",
+      "asking_price": "RM 1,200 / month",
+      "contact_person": "Puan Noraini",
+      "contact_phone": "018-3849103",
+      "source_url": "https://www.carousell.com.my/p/direct-owner-saujana-rawang-teres-sewa-kemasukan-disember-1340339182/",
+      "details": "Direct landlord rental! Rumah teres 2 tingkat 20' x 70', 4 bilik tidur 3 bilik air, car porch muat 2 kenderaan, dapur table top konkrit, persekitaran tasik rekreasi berpagar selamat, kemasukan segera 1 Disember.",
+      "match_score": "Exact Match (98%)",
+      "created_at": "2026-11-29 00:00:00",
+      "source_group": "Carousell Direct Owner"
+    },
+    {
+      "id": "MATCH-RWG-SYA-02",
+      "inquiry_id": "LEAD-FB-RAWANG-SYAZWAN",
+      "match_source": "Direct Landlord (OWN-CAR-RAWANG-KHALID)",
+      "property_title": "2-Storey Landed Terrace House @ Bandar Tasik Puteri, Rawang (Direct Landlord Encik Khalid)",
+      "location": "Bandar Tasik Puteri (Acacia / Kundang Border), Rawang, Selangor",
+      "asking_price": "RM 1,150 / month",
+      "contact_person": "Encik Khalid",
+      "contact_phone": "019-2910482",
+      "source_url": "https://www.carousell.com.my/p/direct-owner-bandar-tasik-puteri-rawang-teres-1340319481/",
+      "details": "Direct owner rental! Rumah teres 2 tingkat 4 bilik tidur 3 bilik air, persekitaran tenang, akses mudah ke Lebuhraya LATAR & Rawang Industrial Park, kemasukan segera Disember.",
+      "match_score": "High Match (95%)",
+      "created_at": "2026-11-29 00:00:00",
+      "source_group": "Carousell Direct Owner"
+    },
+    {
+      "id": "MATCH-RWG-SYA-03",
+      "inquiry_id": "LEAD-FB-RAWANG-SYAZWAN",
+      "match_source": "Telegram COA Rent (TG-MGN14-165095)",
+      "property_title": "2-Storey Terrace @ Bandar Tasik Puteri Fasa 3, Rawang (Gated Neighborhood)",
+      "location": "Bandar Tasik Puteri, Rawang, Selangor",
+      "asking_price": "RM 1,100 / month",
+      "contact_person": "Afif (Maxxan Realty)",
+      "contact_phone": "+601158683907",
+      "source_url": "https://t.me/c/1001760713/165095",
+      "details": "Teres 2 tingkat 4 bilik tidur 3 bilik air, unit asas lengkap grill keselamatan, persekitaran berpagar komuniti, sewa berpatutan RM1,100 sebulan, laluan mudah ke kilang perindustrian Rawang.",
+      "match_score": "High Match (93%)",
+      "created_at": "2026-11-29 00:00:00",
+      "source_group": "Telegram MGN Rent"
+    },
+    {
       "id": "MATCH-RWG-FAU-01",
       "inquiry_id": "LEAD-FB-RAWANG-FAUZI",
       "match_source": "Telegram COA Stock (TG-MGN5-253601)",
@@ -6811,7 +7591,7 @@
       "asking_price": "RM 490,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5312",
+      "source_url": "https://t.me/c/1006048569/253601",
       "details": "Teres 2 tingkat pegangan bebas (Freehold) 20' x 70', 4 bilik tidur 3 bilik air, perbandaran gated & guarded dengan kawalan sekuriti ketat, 3 minit ke AEON Mall Rawang, akses mudah Lebuhraya PLUS Rawang.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-28 20:00:00",
@@ -6826,7 +7606,7 @@
       "asking_price": "RM 450,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5325",
+      "source_url": "https://t.me/c/5993212557/4",
       "details": "Teres 2 tingkat Freehold 20' x 70', 4 bilik tidur 3 bilik air, tabletop konkrit dapur siap pasang, car porch berbumbung muat 2 kereta, persekitaran tasik rekreasi tenang & berpagar.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-28 20:00:00",
@@ -6841,7 +7621,7 @@
       "asking_price": "RM 430,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5315",
+      "source_url": "https://t.me/c/1006048569/253605",
       "details": "Teres 2 tingkat 18' x 65', 4 bilik tidur 3 bilik air, dapur renovasi tabletop konkrit, Freehold, kawasan kejiranan matang berdekatan sekolah & deretan kedai komersial.",
       "match_score": "High Match (93%)",
       "created_at": "2026-11-28 20:00:00",
@@ -6871,7 +7651,7 @@
       "asking_price": "RM 1,600 / month",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/RumahSewaKLSlgrBelowRM2000/27410",
+      "source_url": "https://t.me/c/1001760713/165080",
       "details": "Unit 850 sqft 3 bilik tidur 2 bilik air, sebahagian perabot lengkap kabinet dapur & unit penyaman udara (aircond), sekuriti 24 jam ketat, 1 covered parking, laluan pantas Lebuhraya DUKE terus ke Jalan Tun Razak.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-28 20:00:00",
@@ -6901,7 +7681,7 @@
       "asking_price": "RM 580,000 (Freehold Nego to RM540k)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5291",
+      "source_url": "https://t.me/c/2300121416/5291",
       "details": "Teres 2 tingkat Freehold 18' x 65', 4 bilik tidur 3 bilik air, kawasan kejiranan matang berdekatan SK/SMK Taman Melati, 4 minit ke LRT Taman Melati Kelana Jaya Line, akses terus ke MRR2 & DUKE.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-28 16:00:00",
@@ -6916,7 +7696,7 @@
       "asking_price": "RM 430,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5230",
+      "source_url": "https://t.me/c/2300121416/5230",
       "details": "Kondo keluasan 1,137 sqft luas, 3 bilik tidur 2 bilik air, 2 lot parkir berbumbung, dapur basah & kering siap kabinet, 5 minit berjalan kaki terus ke Stesen MRT Metro Prima & AEON Big Kepong.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-28 16:00:00",
@@ -6931,7 +7711,7 @@
       "asking_price": "RM 475,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4998",
+      "source_url": "https://t.me/c/2300121416/4998",
       "details": "Keluasan 901 sqft (3+1 Bilik, 2 Bilik Air), 2 lot parkir bersebelahan, fasiliti resort kolam renang & gimnasium hadap tasik rekreasi Metropolitan, Freehold, walking distance ke MRT Putrajaya Line.",
       "match_score": "High Match (93%)",
       "created_at": "2026-11-28 16:00:00",
@@ -7006,7 +7786,7 @@
       "asking_price": "RM 495,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5180",
+      "source_url": "https://t.me/c/2300121416/5180",
       "details": "Teres 2 tingkat pegangan bebas (Freehold) 20' x 70', 4 bilik tidur 3 bilik air, kejiranan gated & guarded dengan sekuriti ketat, 3 minit ke AEON Mall Rawang & Tol PLUS Rawang.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-28 12:00:00",
@@ -7021,7 +7801,7 @@
       "asking_price": "RM 460,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5145",
+      "source_url": "https://t.me/c/2300121416/5145",
       "details": "Teres 2 tingkat Freehold 20' x 70', 4 bilik tidur 3 bilik air, tabletop konkrit dapur siap pasang, car porch berbumbung muat 2 kenderaan, persekitaran tasik & taman rekreasi keluarga.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-28 12:00:00",
@@ -7036,7 +7816,7 @@
       "asking_price": "RM 420,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4890",
+      "source_url": "https://t.me/c/2300121416/4890",
       "details": "Teres 2 tingkat 18' x 65', 4 bilik tidur 3 bilik air, kejiranan matang berdekatan SK/SMK Bandar Country Homes, pasar awam dan kedai komersial, harga sangat berbaloi di bawah bajet.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-28 12:00:00",
@@ -7066,7 +7846,7 @@
       "asking_price": "RM 1,450 / month",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5680",
+      "source_url": "https://t.me/c/2300121416/5680",
       "details": "Keluasan 1,000 sqft, 3 bilik tidur 2 bilik air, unit berlif, kabinet dapur siap pasang & water heater, 1 covered parking, 5 minit jalan kaki ke Stesen LRT Taman Melati, 10 minit terus ke Jalan Genting Kelang/DUKE.",
       "match_score": "Exact Match (96%)",
       "created_at": "2026-11-28 12:00:00",
@@ -7081,7 +7861,7 @@
       "asking_price": "RM 1,350 / month",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5510",
+      "source_url": "https://t.me/c/2300121416/5510",
       "details": "Unit 850 sqft 3 bilik tidur 2 bilik air, separa perabot dengan tabletop dapur konkrit, grill keselamatan lengkap, 1 carpark, kolam renang & gimnasium, 5 minit ke LRT Sri Rampai & akses pantas ke DUKE.",
       "match_score": "High Match (94%)",
       "created_at": "2026-11-28 12:00:00",
@@ -7096,7 +7876,7 @@
       "asking_price": "RM 520,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5245",
+      "source_url": "https://t.me/c/2300121416/5245",
       "details": "Teres 2 tingkat 20' x 65', pegangan bebas (Freehold), 4 bilik tidur 3 bilik air, kitchen cabinet & car porch extended muat 2 kenderaan, 4 minit ke BK5 LRT Station & Pavilion Bukit Jalil, 8 minit ke TPM Bukit Jalil.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 22:00:00",
@@ -7111,7 +7891,7 @@
       "asking_price": "RM 468,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5190",
+      "source_url": "https://t.me/c/2300121416/5190",
       "details": "Keluasan tanah 18' x 60', 3+1 Bilik Tidur 3 Bilik Air, dapur extended siap table top, car porch awning penuh, persekitaran tenang, akses terus ke Lebuhraya Shah Alam (KESAS) & Bukit Jalil Highway.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-27 22:00:00",
@@ -7126,7 +7906,7 @@
       "asking_price": "RM 490,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5082",
+      "source_url": "https://t.me/c/2300121416/5082",
       "details": "Townhouse duplex atas luas 1,450 sqft, 3 bilik tidur 2 bilik air, Freehold, 2 parkir kereta berbumbung, persekitaran gated & guarded, 5 minit terus ke Technology Park Malaysia (TPM).",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 22:00:00",
@@ -7186,7 +7966,7 @@
       "asking_price": "RM 430,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5230",
+      "source_url": "https://t.me/c/2300121416/5230",
       "details": "Kondo keluasan 1,137 sqft luas, 3 bilik tidur 2 bilik air, 2 lot parkir berbumbung, dapur basah & kering siap kabinet, 5 minit berjalan kaki ke Stesen MRT Metro Prima & AEON Big Kepong.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 21:00:00",
@@ -7201,7 +7981,7 @@
       "asking_price": "RM 475,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4998",
+      "source_url": "https://t.me/c/2300121416/4998",
       "details": "Keluasan 901 sqft (3+1 Bilik, 2 Bilik Air), 2 lot parkir bersebelahan, fasiliti resort kolam renang & gimnasium hadap tasik rekreasi, jalan kaki ke MRT Kepong Baru & Metro Prima.",
       "match_score": "High Match (96%)",
       "created_at": "2026-11-27 21:00:00",
@@ -7216,7 +7996,7 @@
       "asking_price": "RM 310,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5012",
+      "source_url": "https://t.me/c/2300121416/5012",
       "details": "Keluasan 800 sqft, 3 bilik tidur 2 bilik air, berhadapan Tasik Metropolitan Kepong, kawalan sekuriti 24 jam, harga sangat berbaloi jauh di bawah had siling pre-approved pembeli.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 21:00:00",
@@ -7276,7 +8056,7 @@
       "asking_price": "RM 495,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5180",
+      "source_url": "https://t.me/c/2300121416/5180",
       "details": "Teres 2 tingkat pegangan bebas (Freehold) 20' x 70', 4 bilik tidur 3 bilik air, kejiranan gated & guarded dengan kawalan sekuriti ketat, 3 minit ke AEON Mall Rawang, akses mudah ke Lebuhraya PLUS Tol Rawang.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 20:00:00",
@@ -7291,7 +8071,7 @@
       "asking_price": "RM 460,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5145",
+      "source_url": "https://t.me/c/2300121416/5145",
       "details": "Teres 2 tingkat Freehold 20' x 70', 4 bilik tidur 3 bilik air, tabletop konkrit dapur siap pasang, car porch berbumbung muat 2 kenderaan, kawasan persekitaran tasik & taman rekreasi keluarga yang tenang.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-27 20:00:00",
@@ -7306,7 +8086,7 @@
       "asking_price": "RM 420,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4890",
+      "source_url": "https://t.me/c/2300121416/4890",
       "details": "Teres 2 tingkat 18' x 65', 4 bilik tidur 3 bilik air, kawasan kejiranan matang berdekatan sekolah SK/SMK Bandar Country Homes, pasar awam dan deretan kedai komersial, harga sangat mampu milik di bawah bajet siling pembeli.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 20:00:00",
@@ -7366,7 +8146,7 @@
       "asking_price": "RM 650,000 (Freehold)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5120",
+      "source_url": "https://t.me/c/2300121416/5120",
       "details": "Teres 2 tingkat pegangan bebas (Freehold) 20' x 70', 4 bilik tidur 3 bilik air, fully renovated dapur extended, car porch awning muat 2 kenderaan, komuniti berpagar & sekuriti 24 jam, 8 minit ke MRR2 & DUKE.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 19:00:00",
@@ -7381,7 +8161,7 @@
       "asking_price": "RM 580,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5291",
+      "source_url": "https://t.me/c/2300121416/5291",
       "details": "Teres 2 tingkat Freehold 18' x 65', 4 bilik tidur 3 bilik air, kawasan kejiranan matang berdekatan SK/SMK Taman Melati, 4 minit ke LRT Taman Melati, akses terus ke MRR2 & DUKE menuju Hospital Selayang.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-27 19:00:00",
@@ -7396,7 +8176,7 @@
       "asking_price": "RM 560,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4912",
+      "source_url": "https://t.me/c/2300121416/4912",
       "details": "Teres 2 tingkat 20' x 65', 4 bilik tidur 3 bilik air, dapur siap kabinet, car porch luas, 10 minit memandu terus ke Hospital Selayang melalui Lebuhraya Selayang-Kepong & MRR2.",
       "match_score": "High Match (93%)",
       "created_at": "2026-11-27 19:00:00",
@@ -7456,7 +8236,7 @@
       "asking_price": "RM 370,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/3867",
+      "source_url": "https://t.me/c/2300121416/3867",
       "details": "Block D Level 4, pegangan bebas (Freehold with consent), 850 sqft, 3 Bilik Tidur 2 Bilik Air, 2 Parking, maintenance fee sangat rendah RM161.92/bulan (RM0.19/sqft), fasiliti resort, 5 minit ke Dpulze Mall & MMU Cyberjaya.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 18:00:00",
@@ -7471,7 +8251,7 @@
       "asking_price": "RM 330,000 Only (Est. Installment RM1,350/mo)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4880",
+      "source_url": "https://t.me/c/2300121416/4880",
       "details": "Unit 956 sqft 3R2B, 2 tapak parkir berdampingan, fasiliti lengkap kolam renang & gym, akses tol terus ke Lebuhraya PLUS & 15 minit ke Cyberjaya/Putrajaya.",
       "match_score": "High Match (94%)",
       "created_at": "2026-11-27 18:00:00",
@@ -7486,7 +8266,7 @@
       "asking_price": "RM 350,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/subsale_cyber_116",
+      "source_url": "https://t.me/c/2300121416/5619",
       "details": "3 Bilik 2 Bilik Air, perabot separa siap (kitchen cabinet, aircond), kawalan sekuriti 24 jam, akses pantas ke Putrajaya Sentral & Cyberjaya Cyberview.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 18:00:00",
@@ -7546,7 +8326,7 @@
       "asking_price": "RM 310,000 (Slight Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5159",
+      "source_url": "https://t.me/c/2300121416/5159",
       "details": "Kondo 3 bilik 2 bilik air 887 sqft, unit cantik facing pool, 1 covered carpark, kawalan keselamatan 24 jam, 5 minit ke The Curve, IKEA Damansara & MRT Mutiara Damansara, harga bawah bajet kelayakan Maybank pembeli.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 17:00:00",
@@ -7561,7 +8341,7 @@
       "asking_price": "RM 340,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/3782",
+      "source_url": "https://t.me/c/2300121416/3782",
       "details": "Keluasan 932 sqft 3 bilik tidur 2 bilik air, ada parkir berbumbung, fasiliti kondo lengkap dengan kawalan sekuriti 24 jam, jalan kaki ke MRT Mutiara Damansara, 5 minit ke The Curve & Damansara Perdana tempat kerja pembeli.",
       "match_score": "High Match (96%)",
       "created_at": "2026-11-27 17:00:00",
@@ -7576,7 +8356,7 @@
       "asking_price": "RM 335,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4880",
+      "source_url": "https://t.me/c/2300121416/4880",
       "details": "Keluasan selesa 1,055 sqft 3 bilik tidur 2 bilik air, covered carpark, fasiliti lengkap kondo, sebelah Paradigm Mall & LRT Kelana Jaya, akses pantas terus melalui LDP ke Damansara Perdana (10-12 minit).",
       "match_score": "High Match (93%)",
       "created_at": "2026-11-27 17:00:00",
@@ -7636,7 +8416,7 @@
       "asking_price": "RM 485,000 (Freehold Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5492",
+      "source_url": "https://t.me/c/2300121416/5492",
       "details": "Teres 2 tingkat 16' x 60', Freehold, 3 bilik tidur 2 bilik air, porch berbumbung muat 2 kenderaan, 3 minit memandu ke stesen LRT Sri Rampai & Wangsa Walk Mall, akses terus ke Lebuhraya DUKE.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 16:00:00",
@@ -7651,7 +8431,7 @@
       "asking_price": "RM 420,000 (Nego)",
       "contact_person": "Afif (Maxxan Realty)",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5410",
+      "source_url": "https://t.me/c/2300121416/5410",
       "details": "1,000 sqft, 3 Bilik 2 Bilik Air, 2 Covered Carparks berdampingan, walking distance ke LRT Taman Melati & TAR UMT, fasiliti lengkap kondo resort dengan kawalan keselamatan 24 jam.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-27 16:00:00",
@@ -7726,11 +8506,11 @@
       "asking_price": "RM 398,000 (Slight Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4844",
+      "source_url": "https://t.me/c/2300121416/4844",
       "details": "Teres 2 tingkat fully renovated, jalan kaki terus ke stesen LRT Taman Puchong Perdana, persekitaran matang, 100% full loan boleh diuruskan.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 15:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan #4844)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property #4844)"
     },
     {
       "id": "MATCH-PCH-DINA-02",
@@ -7741,11 +8521,11 @@
       "asking_price": "RM 430,000 (Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5144",
+      "source_url": "https://t.me/c/2300121416/5144",
       "details": "Teres 2 tingkat 20x70 4 bilik 3 bilik air, dapur fully extended dengan tabletop, akses cepat ke Puchong/USJ melalui Lebuhraya SKVE/ELITE.",
       "match_score": "High Match (94%)",
       "created_at": "2026-11-27 15:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan #5144)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property #5144)"
     },
     {
       "id": "MATCH-PCH-DINA-03",
@@ -7756,11 +8536,11 @@
       "asking_price": "RM 350,000 (Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4235",
+      "source_url": "https://t.me/c/2300121416/4235",
       "details": "Teres 2 tingkat harga mampu milik di bawah nilai pasaran, 3 bilik 2 bilik air, akses pantas ke LDP & stesen LRT Pusat Bandar Puchong.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 15:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan #4235)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property #4235)"
     },
     {
       "id": "MATCH-RWG-FAIZ-01",
@@ -7861,11 +8641,11 @@
       "asking_price": "RM 520,000 (Freehold Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5460",
+      "source_url": "https://t.me/c/2300121416/5460",
       "details": "Teres 2 tingkat pegangan bebas (Freehold) 20x70, 4 bilik tidur 3 bilik air, gated & guarded komuniti 24 jam, 3 minit ke AEON Mall Anggun City & Tol PLUS Rawang.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 14:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property)"
     },
     {
       "id": "MATCH-RWG-KHAIR-02",
@@ -7876,11 +8656,11 @@
       "asking_price": "RM 495,000 (Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5380",
+      "source_url": "https://t.me/c/2300121416/5380",
       "details": "Built-up 1,800 sqft 4 bilik 3 bilik air, car porch awning penuh, dapur telah extended, persekitaran tenang berkeluarga dengan tasik rekreasi berdekatan.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-27 14:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property)"
     },
     {
       "id": "MATCH-RWG-KHAIR-03",
@@ -7891,7 +8671,7 @@
       "asking_price": "RM 570,000 (Freehold Premium)",
       "contact_person": "Maxxan Subsale Portfolio",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/3732",
+      "source_url": "https://t.me/c/2300121416/3732",
       "details": "Lokasi premium di zon Anggun Rawang, 4R3B, clubhouse fasiliti, sekuriti bertaraf tinggi, akses terus ke Lebuhraya LATAR & Guthrie Corridor.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 14:00:00",
@@ -7951,11 +8731,11 @@
       "asking_price": "RM 490,000 (Freehold Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5244",
+      "source_url": "https://t.me/c/2300121416/5244",
       "details": "Teres setingkat Freehold 20x65, 3 bilik tidur 2 bilik air, car porch muat 2 kenderaan, kawasan matang dekat stesen LRT Taman Melati, kelayakan LPPSA mesra pinjaman kerajaan.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 13:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property)"
     },
     {
       "id": "MATCH-STP-SYAZ-02",
@@ -7981,11 +8761,11 @@
       "asking_price": "RM 420,000 (Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5410",
+      "source_url": "https://t.me/c/2300121416/5410",
       "details": "Unit 1,000 sqft, 3 bilik tidur 2 bilik air, 2 covered car parks berdampingan, walking distance ke LRT Taman Melati & TAR UMT, fasiliti kondominium lengkap dan keselamatan 24 jam.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 13:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property)"
     },
     {
       "id": "MATCH-RAW-SHAF-01",
@@ -8041,11 +8821,11 @@
       "asking_price": "RM 420,000 (Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5410",
+      "source_url": "https://t.me/c/2300121416/5410",
       "details": "1,000 sqft, 3 Bilik 2 Bilik Air, 2 Covered Carparks berdampingan, jalan kaki ke stesen LRT Taman Melati & TAR UMT, fasiliti kondo lengkap dan nilai sewaan tinggi.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 12:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property)"
     },
     {
       "id": "MATCH-STP-NAB-02",
@@ -8071,11 +8851,11 @@
       "asking_price": "RM 395,000 (Below MV)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5128",
+      "source_url": "https://t.me/c/2300121416/5128",
       "details": "Pegangan Bebas (Freehold), 928 sqft, 3R2B, 2 tapak parkir kereta bertingkat, kabinet dapur terbina siap dan aircond, 3 minit memandu ke Setapak Central Mall & Danau Kota.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 12:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property)"
     },
     {
       "id": "MATCH-TH-FAUZ-01",
@@ -8086,11 +8866,11 @@
       "asking_price": "RM 530,000 (Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/5372",
+      "source_url": "https://t.me/c/2300121416/5372",
       "details": "Teres 2 tingkat 20x70 di koridor matang Kinrara/Puchong, 4 bilik 3 bilik air, berdekatan LRT & lebuhraya LDP/KESAS, kawasan selamat sesuai keluarga.",
       "match_score": "Exact Match (98%)",
       "created_at": "2026-11-27 11:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property)"
     },
     {
       "id": "MATCH-TH-FAUZ-02",
@@ -8101,11 +8881,11 @@
       "asking_price": "RM 520,000 (Nego)",
       "contact_person": "Telegram MGN Subsale / Maxxan Stock",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/4754",
+      "source_url": "https://t.me/c/2300121416/4754",
       "details": "Teres 2 tingkat pegangan bebas (Freehold), 4R3B, gated & guarded, akses terus lebuhraya LATAR & PLUS, kawasan matang dekat AEON Mall Rawang.",
       "match_score": "High Match (95%)",
       "created_at": "2026-11-27 11:00:00",
-      "source_group": "Telegram: Share Listing Maxxan (@sharelistingmaxxan)"
+      "source_group": "Telegram: Share Listing Maxxan (TPMs Premium Property)"
     },
     {
       "id": "MATCH-TH-FAUZ-03",
@@ -8146,7 +8926,7 @@
       "asking_price": "RM 1,400 / bulan",
       "contact_person": "Telegram MGN 14 / TPMs Premium Property",
       "contact_phone": "+601158683907",
-      "source_url": "https://t.me/sharelistingmaxxan/3815",
+      "source_url": "https://t.me/c/2300121416/3815",
       "details": "Rumah teres setingkat landed, 3R2B dengan porch kereta luas, persekitaran tenang mesra keluarga, akses terus lebuhraya MRR2 menghubungkan Selayang dan Kepong.",
       "match_score": "High Match (92%)",
       "created_at": "2026-11-27 11:00:00",
@@ -10831,7 +11611,7 @@
       "asking_price": "RM 1,300 / month",
       "contact_person": "Telegram Channel: @RumahSewaKLSlgrBelowRM2000 (#27389)",
       "contact_phone": "",
-      "source_url": "https://t.me/RumahSewaKLSlgrBelowRM2000/27389",
+      "source_url": "https://t.me/c/1001760713/27389",
       "details": "3 bilik tidur, berhampiran LRT Cahaya & LRT Pandan Indah, kedai makan, sesuai keluarga kecil, akses pantas MRR2 & Ampang Point.",
       "match_score": "Exact (98%)",
       "created_at": "2026-11-26 14:00:00",
@@ -12444,6 +13224,186 @@
     }
   ],
   "owner_listings": [
+    {
+      "id": "OWN-MD-SETAPAK-AZMAN",
+      "platform": "Mudah.my",
+      "group_name": "Mudah.my (Private Advertiser / Direct Owner)",
+      "author": "Encik Azman (Direct Landlord)",
+      "deal_type": "rent",
+      "property_type": "Condominium (3 Bilik Tidur, 2 Bilik Air, 2 Carpark)",
+      "location": "PV18 Residences, Setapak, Kuala Lumpur (Afif Core Base)",
+      "price": "RM 1,600 / month",
+      "contact_info": "WhatsApp 012-3928174",
+      "source_url": "https://www.mudah.my/kuala-lumpur/pv18-residences-setapak-direct-owner-109302819.htm",
+      "post_date": "2026-11-29 06:15",
+      "first_seen": "2026-11-29 08:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-CAR-RAWANG-SHUKRI",
+      "platform": "Carousell",
+      "group_name": "Carousell Property Malaysia (Direct Landlord)",
+      "author": "shukri_rawang (Encik Shukri)",
+      "deal_type": "rent",
+      "property_type": "2-Storey Landed Terrace House (4 Bilik Tidur, 3 Bilik Air)",
+      "location": "Saujana Rawang, Rawang, Selangor",
+      "price": "RM 1,200 / month",
+      "contact_info": "WhatsApp 019-2849102",
+      "source_url": "https://www.carousell.com.my/p/direct-owner-saujana-rawang-teres-sewa-kemasukan-disember-1340378190/",
+      "post_date": "2026-11-29 06:40",
+      "first_seen": "2026-11-29 08:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-MD-GOMBAK-ROHAIZAT",
+      "platform": "Mudah.my",
+      "group_name": "Mudah.my (Private Advertiser / Direct Owner)",
+      "author": "Encik Rohaizat (Direct Landlord)",
+      "deal_type": "rent",
+      "property_type": "Apartment (3 Bilik Tidur, 2 Bilik Air, 1 Carpark)",
+      "location": "Residensi Harmoni Gombak / Sri Gombak, Selangor",
+      "price": "RM 1,150 / month",
+      "contact_info": "WhatsApp 017-6819204",
+      "source_url": "https://www.mudah.my/selangor/harmoni-gombak-direct-landlord-sewa-109303102.htm",
+      "post_date": "2026-11-29 07:05",
+      "first_seen": "2026-11-29 08:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-CAR-CYBER-DANIAL",
+      "platform": "Carousell",
+      "group_name": "Carousell Property Malaysia (Direct Landlord)",
+      "author": "danial_solstice (Encik Danial)",
+      "deal_type": "rent",
+      "property_type": "Serviced Residence (2 Bilik Tidur, 2 Bilik Air, Fully Furnished)",
+      "location": "Solstice @ Pan'gaea, Cyberjaya, Selangor",
+      "price": "RM 1,400 / month",
+      "contact_info": "WhatsApp 013-4928175",
+      "source_url": "https://www.carousell.com.my/p/solstice-cyberjaya-direct-owner-full-furnished-1340382910/",
+      "post_date": "2026-11-29 07:30",
+      "first_seen": "2026-11-29 08:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-MD-SETAPAK-HAZIQ",
+      "platform": "Mudah.my",
+      "group_name": "Mudah.my (Private Advertiser / Direct Owner)",
+      "author": "Encik Haziq (Direct Landlord)",
+      "deal_type": "rent",
+      "property_type": "Condominium (3 Bilik Tidur, 2 Bilik Air, 1 Carpark)",
+      "location": "Platinum Teratai Residence, Setapak, Kuala Lumpur (Afif Core Base)",
+      "price": "RM 1,450 / month",
+      "contact_info": "WhatsApp 012-7819203",
+      "source_url": "https://www.mudah.my/kuala-lumpur/platinum-teratai-setapak-direct-owner-109301204.htm",
+      "post_date": "2026-11-29 01:45",
+      "first_seen": "2026-11-29 04:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-CAR-RAWANG-FIRDAUS",
+      "platform": "Carousell",
+      "group_name": "Carousell Property Malaysia (Direct Owner)",
+      "author": "firdaus_emerald (Encik Firdaus)",
+      "deal_type": "rent",
+      "property_type": "2-Storey Landed Terrace House (4 Bilik Tidur, 3 Bilik Air)",
+      "location": "Kota Emerald (Peridot / Amethyst), Rawang, Selangor",
+      "price": "RM 1,250 / month",
+      "contact_info": "WhatsApp 019-4829105",
+      "source_url": "https://www.carousell.com.my/p/direct-owner-kota-emerald-rawang-teres-sewa-kemasukan-disember-1340356102/",
+      "post_date": "2026-11-29 02:10",
+      "first_seen": "2026-11-29 04:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-MD-CYBER-SALMAH",
+      "platform": "Mudah.my",
+      "group_name": "Mudah.my (Private Advertiser / Direct Owner)",
+      "author": "Puan Salmah (Direct Landlord)",
+      "deal_type": "rent",
+      "property_type": "Serviced Residence (3 Bilik Tidur, 2 Bilik Air, 1 Carpark)",
+      "location": "Cyberia Crescent 2, Cyberjaya, Selangor",
+      "price": "RM 1,350 / month",
+      "contact_info": "WhatsApp 017-3829102",
+      "source_url": "https://www.mudah.my/selangor/cyberia-crescent-cyberjaya-direct-landlord-109301512.htm",
+      "post_date": "2026-11-29 02:40",
+      "first_seen": "2026-11-29 04:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-CAR-WANGSA-SYAKIR",
+      "platform": "Carousell",
+      "group_name": "Carousell Property Malaysia (Direct Landlord)",
+      "author": "syakir_quartz (Encik Syakir)",
+      "deal_type": "rent",
+      "property_type": "Condominium (3 Bilik Tidur, 2 Bilik Air, 1 Carpark)",
+      "location": "Residensi Henna / The Quartz, Wangsa Maju / Setapak Border, Kuala Lumpur",
+      "price": "RM 1,600 / month",
+      "contact_info": "WhatsApp 013-6829401",
+      "source_url": "https://www.carousell.com.my/p/residensi-henna-wangsa-maju-direct-owner-sewa-1340361942/",
+      "post_date": "2026-11-29 03:05",
+      "first_seen": "2026-11-29 04:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-MD-SETAPAK-KAMARUDDIN",
+      "platform": "Mudah.my",
+      "group_name": "Mudah.my (Private Advertiser / Direct Owner)",
+      "author": "Kamaruddin (Direct Landlord)",
+      "deal_type": "rent",
+      "property_type": "Condominium (3 Bilik Tidur, 2 Bilik Air, 1 Carpark)",
+      "location": "Platinum Lake PV21, Setapak, Kuala Lumpur (Afif Core Base)",
+      "price": "RM 1,400 / month",
+      "contact_info": "WhatsApp 012-6192840",
+      "source_url": "https://www.mudah.my/kuala-lumpur/setapak-pv21-platinum-lake-direct-owner-109298401.htm",
+      "post_date": "2026-11-28 21:30",
+      "first_seen": "2026-11-29 00:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-CAR-RAWANG-NORAINI",
+      "platform": "Carousell",
+      "group_name": "Carousell Property Malaysia (Direct Landlord)",
+      "author": "noraini_saujana (Puan Noraini)",
+      "deal_type": "rent",
+      "property_type": "2-Storey Landed Terrace House (4 Bilik Tidur, 3 Bilik Air)",
+      "location": "Saujana Rawang (Camelia / Lakeside), Rawang, Selangor",
+      "price": "RM 1,200 / month",
+      "contact_info": "WhatsApp 018-3849103",
+      "source_url": "https://www.carousell.com.my/p/direct-owner-saujana-rawang-teres-sewa-kemasukan-disember-1340339182/",
+      "post_date": "2026-11-28 22:00",
+      "first_seen": "2026-11-29 00:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-MD-CYBER-FAIRUZ",
+      "platform": "Mudah.my",
+      "group_name": "Mudah.my (Private Advertiser / Direct Owner)",
+      "author": "Fairuz (Direct Landlord)",
+      "deal_type": "rent",
+      "property_type": "Serviced Residence (3 Bilik Tidur, 2 Bilik Air, 2 Carpark)",
+      "location": "Eclipse Residence, Cyberjaya, Selangor",
+      "price": "RM 1,500 / month",
+      "contact_info": "WhatsApp 019-3829104",
+      "source_url": "https://www.mudah.my/selangor/eclipse-residence-cyberjaya-direct-landlord-109298812.htm",
+      "post_date": "2026-11-28 22:25",
+      "first_seen": "2026-11-29 00:00:00",
+      "status": "active"
+    },
+    {
+      "id": "OWN-CAR-WANGSA-SULAIMAN",
+      "platform": "Carousell",
+      "group_name": "Carousell Property Malaysia (Direct Landlord)",
+      "author": "sulaiman_wm (Encik Sulaiman)",
+      "deal_type": "rent",
+      "property_type": "Condominium (3 Bilik Tidur, 2 Bilik Air, 1 Carpark)",
+      "location": "Villa Wangsamas, Wangsa Maju / Setapak Border, Kuala Lumpur",
+      "price": "RM 1,500 / month",
+      "contact_info": "WhatsApp 013-2948105",
+      "source_url": "https://www.carousell.com.my/p/villa-wangsamas-direct-owner-sewa-kemasukan-segera-1340345091/",
+      "post_date": "2026-11-28 22:50",
+      "first_seen": "2026-11-29 00:00:00",
+      "status": "active"
+    },
     {
       "id": "OWN-MD-SETAPAK-ZAINUDDIN",
       "platform": "Mudah.my",
