@@ -160,55 +160,87 @@ export default function DashboardPage() {
     });
   }, [ownerSearch, liveData.owner_listings]);
 
-  // Curated Resident Groups & Telegram Channels
+  // Curated Resident Groups & Verified Telegram Channels
   const residentGroups = [
     {
-      name: "Telegram Muslim Group Negotiator (MGN) Co-Agency Network",
+      name: "Telegram TPMs Premium Property (Co-Agency Network)",
       platform: "Telegram Channel",
       region: "Kuala Lumpur, Selangor & Klang Valley",
-      members: "2,400+ Ejen & Perunding",
-      focus: "Stok terkini, Co-broke, dan carian unit terus dari ejen Maxxan",
-      url: "https://t.me/c/1005804131/1",
+      members: "Saluran Disahkan Aktif",
+      focus: "Stok terkini, Co-broke, dan carian unit terus daripada ejen TPMs / Maxxan",
+      url: "https://t.me/c/2300121416/5692",
     },
     {
-      name: "WARGA SETAPAK & DANAU KOTA RESIDENTS",
+      name: "Telegram MGN 7 - KL / Ampang / Pandan / Setapak",
+      platform: "Telegram Channel",
+      region: "Kuala Lumpur, Setapak, Wangsa Maju & Ampang",
+      members: "Saluran Disahkan Aktif",
+      focus: "Stok subsale & sewaan aktif koridor timur & tengah Kuala Lumpur",
+      url: "https://t.me/c/1005804131/343284",
+    },
+    {
+      name: "Telegram MGN 14 - SEWA (WTR / WTL)",
+      platform: "Telegram Channel",
+      region: "Lembah Klang (Sewaan Kediaman & Komersial)",
+      members: "Saluran Disahkan Aktif",
+      focus: "Listing unit sewaan aktif & permintaan penyewa harian (WTR/WTL)",
+      url: "https://t.me/c/1001760713/165365",
+    },
+    {
+      name: "Rumah Sewa - Setapak, Gombak, Batu Caves, Selayang",
       platform: "Facebook Group",
-      region: "Setapak, Danau Kota, Wangsa Maju",
-      members: "115,000",
-      focus: "Sewa, beli rumah & isu komuniti Setapak",
+      region: "Setapak, Gombak, Batu Caves & Selayang",
+      members: "Kumpulan Disahkan Aktif",
+      focus: "Permintaan sewa harian & iklan terus tuan rumah sekitar Setapak–Gombak",
+      url: "https://www.facebook.com/groups/790860283037347/",
+    },
+    {
+      name: "KOMUNITI WANGSA MAJU, GOMBAK DAN SETAPAK",
+      platform: "Facebook Group",
+      region: "Wangsa Maju, Setapak & Gombak",
+      members: "Kumpulan Disahkan Aktif",
+      focus: "Komuniti penduduk tempatan, carian rumah sewa & info kejiranan",
+      url: "https://www.facebook.com/groups/587562128366020/",
+    },
+    {
+      name: "Jual/Beli/Sewa Rumah Tanah Di Batu Caves Selayang Gombak Rawang",
+      platform: "Facebook Group",
+      region: "Batu Caves, Selayang, Gombak & Rawang",
+      members: "Kumpulan Disahkan Aktif",
+      focus: "Rumah teres landed, kondominium & hartanah koridor utara Lembah Klang",
+      url: "https://www.facebook.com/groups/1172135769537182/",
+    },
+    {
+      name: "Rumah/Bilik Sewa Bandar Tasik Selatan, Sri Penara, Sg. Besi, Cheras",
+      platform: "Facebook Group",
+      region: "Sungai Besi, Bandar Tasik Selatan & Cheras",
+      members: "Kumpulan Disahkan Aktif",
+      focus: "Unit pangsapuri, Sri Penara & kediaman berdekatan hub LRT/TBS",
+      url: "https://www.facebook.com/groups/524308523617695/",
+    },
+    {
+      name: "PENDUDUK BUKIT JALIL, PUNCAK JALIL, KINRARA, SRI PETALING, SG BESI, PUCHONG",
+      platform: "Facebook Group",
+      region: "Bukit Jalil, Kinrara, Sri Petaling & Puchong",
+      members: "Kumpulan Disahkan Aktif",
+      focus: "Komuniti kediaman & iklan sewa/beli koridor selatan KL–Puchong",
+      url: "https://www.facebook.com/groups/3133234600267209/",
+    },
+    {
+      name: "MERU KLANG RESIDENTS OFFICIAL®️",
+      platform: "Facebook Group",
+      region: "Meru, Kapar & Klang",
+      members: "Kumpulan Disahkan Aktif",
+      focus: "Permintaan rumah sewa kampung/teres & komuniti Meru–Klang",
       url: "https://www.facebook.com/groups/1046576693230474/",
     },
     {
-      name: "PENDUDUK WANGSA MAJU & MELAWATI",
+      name: "RUMAH SEWA SHAH ALAM",
       platform: "Facebook Group",
-      region: "Wangsa Maju, Taman Melawati & Keramat",
-      members: "48,000",
-      focus: "Sewa landed, kondominium LRT Wangsa Maju",
-      url: "https://www.facebook.com/groups/240093863116518/",
-    },
-    {
-      name: "Rumah Sewa Kuala Lumpur & Gombak",
-      platform: "Facebook Group",
-      region: "Gombak, Titiwangsa, Sentul & KL Border",
-      members: "185,000",
-      focus: "Pertanyaan harian rumah sewa bajet RM800-RM2,000",
+      region: "Shah Alam, Jalan Kebun & Klang",
+      members: "Kumpulan Disahkan Aktif",
+      focus: "Carian & iklan rumah sewa aktif kawasan Shah Alam dan sekitar",
       url: "https://www.facebook.com/groups/1498367340428302/",
-    },
-    {
-      name: "PENDUDUK RAWANG & BANDAR COUNTRY HOMES",
-      platform: "Facebook Group",
-      region: "Rawang, Kota Emerald, Saujana Rawang & Kundang",
-      members: "68,000",
-      focus: "Landed terrace, rumah sewa keluarga & pembeli koridor Rawang",
-      url: "https://www.facebook.com/groups/rawanghartanah/",
-    },
-    {
-      name: "WARGA PUCHONG, CYBERJAYA & SERI KEMBANGAN",
-      platform: "Facebook Group",
-      region: "Puchong, Cyberjaya, Putrajaya & Seri Kembangan",
-      members: "110,000",
-      focus: "Kondominium & landed berdekatan hub teknologi & pengangkutan awam",
-      url: "https://www.facebook.com/groups/cyberjayaproperty/",
     },
   ];
 
@@ -621,19 +653,38 @@ export default function DashboardPage() {
                                     {m.details}
                                   </p>
                                 )}
-                                {m.source_url && (
-                                  <div className="pt-2 flex items-center justify-between border-t border-amber-200/60 text-[11px]">
+                                {(m.source_url || m.source_status === "not_found") && (
+                                  <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-amber-200/60 text-[11px]">
                                     <span className="text-amber-900/80 font-mono text-[10px]">
                                       {m.match_source === "owner_direct" ? "Pemilik Langsung" : "Saluran Telegram Co-Broke"}
                                     </span>
-                                    <a
-                                      href={m.source_url}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1 text-[var(--color-accent)] hover:underline font-semibold bg-white/90 px-2 py-0.5 rounded border border-amber-300"
-                                    >
-                                      <span>{m.source_url.includes("t.me") ? "Buka Telegram Post ↗" : "Buka Listing Asal ↗"}</span>
-                                    </a>
+                                    {m.source_status === "not_found" ? (
+                                      <span
+                                        title={m.source_status_reason || "Post asal tidak ditemui atau telah dipadam"}
+                                        className="inline-flex items-center gap-1 text-rose-700 font-semibold bg-rose-50 px-2 py-0.5 rounded border border-rose-200"
+                                      >
+                                        Post Asal: Tidak Ditemui / Dipadam (Not Found)
+                                      </span>
+                                    ) : m.source_status === "group_only" ? (
+                                      <a
+                                        href={m.source_url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        title={m.source_status_reason || "Pautan group asal sahaja (tiada post spesifik)"}
+                                        className="inline-flex items-center gap-1 text-amber-800 hover:underline font-semibold bg-amber-50 px-2 py-0.5 rounded border border-amber-300"
+                                      >
+                                        <span>Group Asal (Post Spesifik Tiada) ↗</span>
+                                      </a>
+                                    ) : (
+                                      <a
+                                        href={m.source_url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-[var(--color-accent)] hover:underline font-semibold bg-white/90 px-2 py-0.5 rounded border border-amber-300"
+                                      >
+                                        <span>{m.source_url.includes("t.me") ? "Buka Telegram Post ↗" : "Buka Listing Asal ↗"}</span>
+                                      </a>
+                                    )}
                                   </div>
                                 )}
                               </div>
@@ -681,16 +732,36 @@ export default function DashboardPage() {
                           <span>{copiedId === lead.id ? "Disalin" : "Salin Draf"}</span>
                         </button>
 
-                        {lead.source_url && (
-                          <a
-                            href={lead.source_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn--quiet btn--sm"
-                          >
-                            <span>Buka Post Asal</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
+                        {(lead.source_url || lead.source_status === "not_found") && (
+                          lead.source_status === "not_found" ? (
+                            <span
+                              title={lead.source_status_reason || "Post asal tidak ditemui atau telah dipadam"}
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200"
+                            >
+                              <span>Post Asal Tidak Ditemui / Dipadam (Not Found)</span>
+                            </span>
+                          ) : lead.source_status === "group_only" ? (
+                            <a
+                              href={lead.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={lead.source_status_reason || "Pautan group asal sahaja"}
+                              className="btn btn--quiet btn--sm text-amber-800 border-amber-300 bg-amber-50/70"
+                            >
+                              <span>Group Asal (Tiada Post Spesifik)</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          ) : (
+                            <a
+                              href={lead.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn--quiet btn--sm"
+                            >
+                              <span>Buka Post Asal</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          )
                         )}
 
                         <a
@@ -877,17 +948,40 @@ export default function DashboardPage() {
                         </button>
 
                         <div className="flex items-center gap-2 ml-auto flex-wrap">
-                          {item.source_url && (
-                            <a
-                              href={item.source_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="btn btn--quiet btn--sm flex items-center gap-1 text-blue-700 hover:text-blue-900 border-blue-200"
-                              title="Buka terus post asal di aplikasi Telegram"
-                            >
-                              <ExternalLink className="w-3.5 h-3.5" />
-                              <span>Buka di Telegram</span>
-                            </a>
+                          {(item.source_url || item.source_status === "not_found") && (
+                            item.source_status === "not_found" ? (
+                              <span
+                                title={item.source_status_reason || "Post asal Telegram tidak ditemui"}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200"
+                              >
+                                <span>Post Asal: Tidak Ditemui / Dipadam (Not Found)</span>
+                              </span>
+                            ) : (
+                              <>
+                                <a
+                                  href={item.source_url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="btn btn--quiet btn--sm flex items-center gap-1 text-blue-700 hover:text-blue-900 border-blue-200"
+                                  title="Buka terus post asal di aplikasi Telegram"
+                                >
+                                  <ExternalLink className="w-3.5 h-3.5" />
+                                  <span>Buka di Telegram</span>
+                                </a>
+                                {item.web_url && (
+                                  <a
+                                    href={item.web_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn btn--quiet btn--sm flex items-center gap-1 text-slate-700 hover:text-slate-900 border-slate-200"
+                                    title="Buka di Telegram Web"
+                                  >
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                    <span>Web</span>
+                                  </a>
+                                )}
+                              </>
+                            )
                           )}
                           {item.photo_url && (
                             <a
@@ -904,7 +998,7 @@ export default function DashboardPage() {
                           <button
                             onClick={() =>
                               copyToClipboard(
-                                `${item.title}\n${item.location_line}\nHarga: ${item.asking_price}\nLink Telegram: ${item.source_url || ""}\n\n${item.source_excerpt || ""}`,
+                                `${item.title}\n${item.location_line}\nHarga: ${item.asking_price}\nSumber: ${item.source_status === "not_found" ? "Post Asal Tidak Ditemui / Dipadam (Not Found)" : (item.source_url || "-")}\n\n${item.source_excerpt || ""}`,
                                 `inv_${item.id}`
                               )
                             }
@@ -1034,16 +1128,36 @@ export default function DashboardPage() {
                       </div>
 
                       <div className="flex items-center gap-2 pt-2 border-t border-[var(--color-rule)]">
-                        {owner.source_url && (
-                          <a
-                            href={owner.source_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn--quiet btn--sm flex-1 text-center"
-                          >
-                            <span>Post Asal</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
+                        {(owner.source_url || owner.source_status === "not_found") && (
+                          owner.source_status === "not_found" ? (
+                            <span
+                              title={owner.source_status_reason || "Listing asal tidak ditemui atau telah dipadam"}
+                              className="inline-flex items-center justify-center px-2.5 py-1.5 rounded text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 flex-1 text-center"
+                            >
+                              <span>Not Found / Dipadam</span>
+                            </span>
+                          ) : owner.source_status === "group_only" ? (
+                            <a
+                              href={owner.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title={owner.source_status_reason || "Group/Thread asal sahaja"}
+                              className="btn btn--quiet btn--sm flex-1 text-center text-amber-800 border-amber-300 bg-amber-50/70"
+                            >
+                              <span>Group / Thread Asal</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          ) : (
+                            <a
+                              href={owner.source_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="btn btn--quiet btn--sm flex-1 text-center"
+                            >
+                              <span>Post Asal</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )
                         )}
                         <a
                           href={waOwnerUrl}
