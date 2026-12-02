@@ -1,17 +1,19 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
+  const disallow = ["/dashboard", "/login", "/api/", "/auth/"];
+
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/dashboard", "/login", "/api/"],
+        disallow,
       },
       {
         userAgent: "Googlebot",
         allow: "/",
-        disallow: ["/dashboard", "/login", "/api/"],
+        disallow,
       },
     ],
     sitemap: "https://nextprop4u.com/sitemap.xml",

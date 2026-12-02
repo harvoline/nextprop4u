@@ -1,75 +1,62 @@
 import type { MetadataRoute } from "next";
 
+const LAST_MODIFIED = new Date("2026-12-02T00:00:00+08:00");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://nextprop4u.com";
-  const now = new Date();
 
   return [
     {
       url: baseUrl,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "daily",
       priority: 1.0,
+      images: [
+        `${baseUrl}/images/og-image.jpg`,
+        `${baseUrl}/images/please_follow_my_picture_and_3de36cdc_2K.jpg`,
+      ],
     },
     {
       url: `${baseUrl}/kalkulator`,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/kalkulator/pinjaman-perumahan`,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
-      priority: 0.90,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/kalkulator/kos-beli-rumah`,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
-      priority: 0.90,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/kalkulator/duti-setem-legal-fee`,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
-      priority: 0.90,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/kalkulator/deposit-sewa-rumah`,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
-      priority: 0.90,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/kalkulator/rental-yield`,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
-      priority: 0.90,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/kalkulator/tenancy-agreement`,
-      lastModified: now,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "weekly",
-      priority: 0.90,
-    },
-    {
-      url: `${baseUrl}/#koridor`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/#servis`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/#soalan`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.80,
+      priority: 0.9,
     },
   ];
 }
