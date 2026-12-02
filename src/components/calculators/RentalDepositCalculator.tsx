@@ -186,7 +186,7 @@ export function RentalDepositCalculator() {
           <label className="block text-xs font-semibold text-[var(--color-ink)] mb-2">
             Pakej Formula Deposit
           </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button
               type="button"
               onClick={() => setDepositScheme("standard")}
@@ -490,10 +490,10 @@ export function RentalDepositCalculator() {
           <div className="mt-6 pt-5 border-t border-[var(--color-rule)]/60">
             <a
               href={whatsappUrl}
-              className="btn btn--primary w-full text-center inline-flex items-center justify-center gap-2 text-xs py-3"
+              className="btn btn--primary w-full text-center inline-flex items-center justify-center gap-2 text-xs py-3 whitespace-normal leading-snug"
             >
               <span>Dapatkan Bantuan Cari Rumah Sewa di KL &amp; Selangor</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </a>
           </div>
         </div>

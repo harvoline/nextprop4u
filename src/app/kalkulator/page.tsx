@@ -267,10 +267,10 @@ export default function CalculatorIndexPage() {
                 <div className="pt-4 border-t border-[var(--color-rule)]/60">
                   <Link
                     href={item.slug}
-                    className="btn btn--primary w-full text-center inline-flex items-center justify-center gap-2 text-xs py-2.5"
+                    className="btn btn--primary w-full text-center inline-flex items-center justify-center gap-2 text-xs py-2.5 whitespace-normal leading-snug"
                   >
-                    Buka Kalkulator {item.shortTitle}
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span>Buka Kalkulator {item.shortTitle}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </Link>
                 </div>
               </div>
@@ -293,7 +293,7 @@ export default function CalculatorIndexPage() {
               </div>
               <a
                 href={generalWhatsappUrl}
-                className="btn btn--primary whitespace-nowrap self-stretch md:self-auto text-center text-xs py-3 px-6"
+                className="btn btn--primary whitespace-normal sm:whitespace-nowrap self-stretch md:self-auto text-center text-xs py-3 px-6"
               >
                 WhatsApp Konsultasi Percuma
               </a>

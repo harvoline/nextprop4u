@@ -129,7 +129,7 @@ export function ServiceSwitcher() {
                 aria-selected={active === id}
                 aria-controls="service-tabpanel"
                 tabIndex={active === id ? 0 : -1}
-                className="seg-btn whitespace-nowrap"
+                className="seg-btn"
                 onClick={() => setActive(id)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
               >
@@ -161,7 +161,7 @@ export function ServiceSwitcher() {
               </div>
 
               <div className="pt-2">
-                <a href={whatsappUrl} className="btn btn--primary">
+                <a href={whatsappUrl} className="btn btn--primary w-full sm:w-auto">
                   {current.ctaLabel}
                 </a>
               </div>

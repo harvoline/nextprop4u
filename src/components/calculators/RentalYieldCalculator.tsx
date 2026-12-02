@@ -344,10 +344,10 @@ export function RentalYieldCalculator() {
           </div>
           <a
             href={whatsappHref}
-            className="btn btn--primary whitespace-nowrap self-stretch sm:self-auto text-center inline-flex items-center justify-center gap-1.5"
+            className="btn btn--primary whitespace-normal sm:whitespace-nowrap self-stretch sm:self-auto text-center inline-flex items-center justify-center gap-1.5"
           >
-            Bincang Potensi Pelaburan
-            <ArrowRight className="w-4 h-4" />
+            <span>Bincang Potensi Pelaburan</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </a>
         </div>
       </div>

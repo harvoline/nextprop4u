@@ -412,7 +412,7 @@ export function HomeBuyingCostCalculator() {
             </span>
           </div>
 
-          <div className="grid grid-cols-4 gap-1.5 mb-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2.5">
             {[
               { label: "100% Loan", val: 100 },
               { label: "90% (Standard)", val: 90 },
@@ -791,10 +791,10 @@ export function HomeBuyingCostCalculator() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary bg-purple-700 hover:bg-purple-800 text-white text-xs px-5 py-2.5 rounded-md flex items-center gap-2 whitespace-nowrap shadow-sm hover:shadow transition-all shrink-0 font-medium"
+            className="btn-primary bg-purple-700 hover:bg-purple-800 text-white text-xs px-5 py-3 rounded-md inline-flex items-center justify-center gap-2 whitespace-normal text-center leading-snug shadow-sm hover:shadow transition-all w-full sm:w-auto sm:shrink-0 font-medium"
           >
             <span>Semak Kelayakan via WhatsApp</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </a>
         </div>
       </div>

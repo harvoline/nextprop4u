@@ -225,7 +225,7 @@ export function LoanWorkbench() {
                 aria-selected={mode === "kelayakan"}
                 aria-controls="workbench-panel"
                 tabIndex={mode === "kelayakan" ? 0 : -1}
-                className="seg-btn whitespace-nowrap"
+                className="seg-btn"
                 onClick={() => setMode("kelayakan")}
                 onKeyDown={(e) => handleTabKeyDown(e, 0)}
               >
@@ -241,7 +241,7 @@ export function LoanWorkbench() {
                 aria-selected={mode === "mandat"}
                 aria-controls="workbench-panel"
                 tabIndex={mode === "mandat" ? 0 : -1}
-                className="seg-btn whitespace-nowrap"
+                className="seg-btn"
                 onClick={() => setMode("mandat")}
                 onKeyDown={(e) => handleTabKeyDown(e, 1)}
               >
@@ -359,7 +359,7 @@ export function LoanWorkbench() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4">
-                    <a href={loanWhatsappHref} className="btn btn--primary whitespace-nowrap">
+                    <a href={loanWhatsappHref} className="btn btn--primary w-full sm:w-auto">
                       Semak Melalui WhatsApp
                     </a>
                     <p className="text-xs text-[var(--color-muted)] max-w-[30ch] m-0">
@@ -458,7 +458,7 @@ export function LoanWorkbench() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4">
-                    <a href={mandateWhatsappHref} className="btn btn--primary whitespace-nowrap">
+                    <a href={mandateWhatsappHref} className="btn btn--primary w-full sm:w-auto">
                       Hantar ke WhatsApp Afif
                     </a>
                     <p className="text-xs text-[var(--color-muted)] max-w-[34ch] m-0">
@@ -486,10 +486,10 @@ export function LoanWorkbench() {
           </div>
           <Link
             href="/kalkulator"
-            className="btn btn--primary whitespace-nowrap self-stretch md:self-auto text-center inline-flex items-center justify-center gap-2"
+            className="btn btn--primary whitespace-normal md:whitespace-nowrap self-stretch md:self-auto text-center inline-flex items-center justify-center gap-2"
           >
-            Lihat Semua Kalkulator Hartanah
-            <ArrowRight className="w-4 h-4" />
+            <span>Lihat Semua Kalkulator Hartanah</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
       </div>
