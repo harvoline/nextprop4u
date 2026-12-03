@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Building2,
   KeyRound,
+  Shield,
 } from "lucide-react";
 
 export interface CalculatorItem {
@@ -17,7 +18,7 @@ export interface CalculatorItem {
   slug: string;
   badge: string;
   desc: string;
-  icon: "calculator" | "file-text" | "trending-up" | "receipt" | "building" | "key";
+  icon: "calculator" | "file-text" | "trending-up" | "receipt" | "building" | "key" | "shield";
   color: string;
 }
 
@@ -82,6 +83,16 @@ export const ALL_CALCULATORS: CalculatorItem[] = [
     icon: "receipt",
     color: "#9333ea",
   },
+  {
+    id: "mrta-mlta",
+    title: "Kalkulator & Perbandingan MRTA/MRTT vs MLTA/MLTT",
+    shortTitle: "MRTA vs MLTA",
+    slug: "/kalkulator/mrta-mlta",
+    badge: "Perlindungan",
+    desc: "Kira kos insurans/takaful pinjaman rumah dan bandingkan perlindungan menurun vs tetap serta manfaat waris.",
+    icon: "shield",
+    color: "#0d9488",
+  },
 ];
 
 export function CalculatorNavCards({
@@ -119,7 +130,7 @@ export function CalculatorNavCards({
             href="/kalkulator"
             className="text-xs font-medium text-[var(--color-ink)] hover:text-emerald-700 inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-end pb-1"
           >
-            Lihat Semua 6 Kalkulator
+            Lihat Semua 7 Kalkulator
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         )}

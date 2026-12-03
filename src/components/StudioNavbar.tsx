@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Building2,
   KeyRound,
+  Shield,
 } from "lucide-react";
 
 interface StudioNavbarProps {
@@ -73,6 +74,15 @@ const CALCULATORS = [
     icon: Receipt,
     iconColor: "text-purple-700",
     bgIcon: "bg-purple-50",
+  },
+  {
+    name: "MRTA/MRTT vs MLTA/MLTT",
+    desc: "Banding kos & perlindungan pinjaman",
+    href: "/kalkulator/mrta-mlta",
+    badge: "Insurans",
+    icon: Shield,
+    iconColor: "text-teal-700",
+    bgIcon: "bg-teal-50",
   },
 ];
 

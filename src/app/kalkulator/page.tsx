@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   KeyRound,
   Building2,
+  Shield,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -146,6 +147,23 @@ const CALCULATOR_DIRECTORY = [
       "Kadar mengikut tempoh: RM1 / RM2 / RM4 per unit RM250",
       "Kiraan salinan pendua rasmi (RM10 per salinan)",
       "Anggaran caj draf perjanjian sewa profesional",
+    ],
+  },
+  {
+    id: "mrta-mlta",
+    title: "Kalkulator & Perbandingan MRTA/MRTT vs MLTA/MLTT",
+    shortTitle: "MRTA vs MLTA",
+    slug: "/kalkulator/mrta-mlta",
+    badge: "Perlindungan",
+    badgeColor: "bg-teal-100 text-teal-800",
+    icon: Shield,
+    iconColor: "text-teal-600",
+    desc: "Kira anggaran kos insurans/takaful pinjaman rumah dan bandingkan perbezaan antara perlindungan menurun (MRTA/MRTT) dengan perlindungan tetap & simpanan waris (MLTA/MLTT).",
+    highlights: [
+      "Pilihan pelan Takaful (MRTT/MLTT) & Konvensional",
+      "Kiraan tambahan ansuran jika MRTT masuk loan",
+      "Anggaran nilai tunai matang MLTA/MLTT (~35%)",
+      "Jadual perbandingan manfaat waris & fleksibiliti",
     ],
   },
 ];
