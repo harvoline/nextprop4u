@@ -140,6 +140,9 @@ export function HomeBuyingCostCalculator() {
   const [freeSpaLegal, setFreeSpaLegal] = useState<boolean>(true);
   const [freeLoanLegal, setFreeLoanLegal] = useState<boolean>(true);
   const [zeroDownpaymentPromo, setZeroDownpaymentPromo] = useState<boolean>(false);
+  const [freeMot, setFreeMot] = useState<boolean>(false);
+  const [financeLoanCosts, setFinanceLoanCosts] = useState<boolean>(false);
+  const [mrttMode, setMrttMode] = useState<"none" | "financed" | "cash">("financed");
 
   const price = useMemo(() => parseNum(priceInput), [priceInput]);
 
@@ -155,8 +158,10 @@ export function HomeBuyingCostCalculator() {
     const balanceDeposit = Math.max(0, depositAmount - bookingFee);
 
     // 1. MOT Stamp Duty
-    const motDuty = calcMotStampDuty(p, isFirstHome);
+    const rawMotDuty = calcMotStampDuty(p, isFirstHome);
     const standardMotDuty = calcMotStampDuty(p, false);
+    const isMotWaived = propertyType === "undercon" && freeMot;
+    const motDuty = isMotWaived ? 0 : rawMotDuty;
     const motSaved = standardMotDuty - motDuty;
 
     // 2. Loan Stamp Duty (0.5% flat)
@@ -198,10 +203,23 @@ export function HomeBuyingCostCalculator() {
     const loanDisbursement = loanAmount > 0 ? 1500 : 0;
     const totalDisbursements = spaDisbursement + loanDisbursement;
 
-    // Subtotals
-    const totalStampDuties = motDuty + loanDuty;
-    const totalLegalFees = spaLegalFee + spaSst + loanLegalFee + loanSst;
-    const totalClosingCosts = totalStampDuties + totalLegalFees + totalValuation + totalDisbursements;
+    // 7. MRTT / MRTA Insurance (~3.2% of loan amount)
+    const estimatedMrtt = loanAmount * 0.032;
+    const mrttCashCost = mrttMode === "cash" ? estimatedMrtt : 0;
+    const mrttFinancedCost = mrttMode === "financed" ? estimatedMrtt : 0;
+
+    // 8. Financed Loan Costs (Zero Moving Cost: Loan Legal + Loan Stamp Duty)
+    const loanDocsTotal = loanLegalFee + loanSst + loanDuty;
+    const financedLoanDocs = financeLoanCosts ? loanDocsTotal : 0;
+
+    const totalFinancedIntoLoan = mrttFinancedCost + financedLoanDocs;
+    const totalLoanWithExtras = loanAmount + totalFinancedIntoLoan;
+
+    // Subtotals (Cash Upfront)
+    const totalStampDuties = motDuty + (financeLoanCosts ? 0 : loanDuty);
+    const totalLegalFees = spaLegalFee + spaSst + (financeLoanCosts ? 0 : loanLegalFee + loanSst);
+    const totalClosingCosts =
+      totalStampDuties + totalLegalFees + totalValuation + totalDisbursements + mrttCashCost;
 
     // Grand Total Cash Needed Upfront
     const totalCashRequired = depositAmount + totalClosingCosts;
@@ -243,6 +261,12 @@ export function HomeBuyingCostCalculator() {
       totalClosingCosts,
       totalCashRequired,
       totalSavings,
+      estimatedMrtt,
+      mrttCashCost,
+      mrttFinancedCost,
+      financedLoanDocs,
+      totalFinancedIntoLoan,
+      totalLoanWithExtras,
       closingCostPct,
       totalCashPct,
     };
@@ -254,6 +278,9 @@ export function HomeBuyingCostCalculator() {
     freeSpaLegal,
     freeLoanLegal,
     zeroDownpaymentPromo,
+    freeMot,
+    financeLoanCosts,
+    mrttMode,
   ]);
 
   const whatsappMessage = encodeURIComponent(
@@ -473,6 +500,15 @@ export function HomeBuyingCostCalculator() {
             <label className="flex items-center gap-2.5 text-xs text-[var(--color-ink)] cursor-pointer">
               <input
                 type="checkbox"
+                checked={freeMot}
+                onChange={(e) => setFreeMot(e.target.checked)}
+                className="w-4 h-4 rounded border-purple-300 text-purple-700 focus:ring-purple-600"
+              />
+              <span>Percuma Duti Setem MOT (Free MOT)</span>
+            </label>
+            <label className="flex items-center gap-2.5 text-xs text-[var(--color-ink)] cursor-pointer">
+              <input
+                type="checkbox"
                 checked={zeroDownpaymentPromo}
                 onChange={(e) => setZeroDownpaymentPromo(e.target.checked)}
                 className="w-4 h-4 rounded border-purple-300 text-purple-700 focus:ring-purple-600"
@@ -481,6 +517,54 @@ export function HomeBuyingCostCalculator() {
             </label>
           </div>
         )}
+
+        {/* Financed Into Loan Options (MRTT/MRTA & Zero Moving Cost) */}
+        <div className="p-4 rounded-md bg-[var(--color-paper)] border border-[var(--color-rule)] space-y-3">
+          <div className="text-xs font-bold text-[var(--color-ink)]">
+            Kos Tambahan Dalam Pinjaman (Financed into Loan)
+          </div>
+
+          <label className="flex items-start gap-2.5 text-xs text-[var(--color-ink)] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={financeLoanCosts}
+              onChange={(e) => setFinanceLoanCosts(e.target.checked)}
+              className="w-4 h-4 mt-0.5 rounded border-purple-300 text-purple-700 focus:ring-purple-600"
+            />
+            <span>
+              <strong className="block">Masukkan Kos Guaman &amp; Setem Pinjaman ke Dalam Loan</strong>
+              <span className="text-[10px] text-[var(--color-muted)]">
+                Pakej Zero Moving Cost bank (tak perlu bayar tunai di muka).
+              </span>
+            </span>
+          </label>
+
+          <div>
+            <label className="block text-[11px] font-semibold text-[var(--color-ink-2)] mb-1.5">
+              Perlindungan Pinjaman (MRTT / MRTA ~3.2%):
+            </label>
+            <div className="grid grid-cols-3 gap-1.5">
+              {[
+                { id: "financed", label: "Masuk Loan" },
+                { id: "cash", label: "Bayar Tunai" },
+                { id: "none", label: "Tiada / MLTT" },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setMrttMode(opt.id as "none" | "financed" | "cash")}
+                  className={`py-1.5 px-2 text-center rounded border text-[11px] transition-colors ${
+                    mrttMode === opt.id
+                      ? "bg-purple-100 border-purple-400 text-purple-900 font-semibold"
+                      : "bg-[var(--color-paper-2)] border-[var(--color-rule)] text-[var(--color-ink-2)] hover:bg-[var(--color-paper-3)]"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
 
         {/* Informative Note */}
         <div className="p-3.5 rounded-md bg-neutral-50 border border-[var(--color-rule)] text-xs text-[var(--color-muted)] flex items-start gap-2.5">
@@ -542,6 +626,18 @@ export function HomeBuyingCostCalculator() {
                 </div>
               </div>
             </div>
+
+            {/* Financed into Loan Info */}
+            {calc.totalFinancedIntoLoan > 0 && (
+              <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1 p-2.5 rounded bg-white/10 border border-white/15 text-purple-100 text-xs">
+                <span>
+                  <strong>Dimasukkan ke Dalam Loan</strong> (MRTT + Kos Pinjaman):
+                </span>
+                <span className="font-bold tabular-nums">
+                  +{formatRm(calc.totalFinancedIntoLoan)} (Jumlah Loan: {formatRm(calc.totalLoanWithExtras)})
+                </span>
+              </div>
+            )}
 
             {/* Savings Badge */}
             {calc.totalSavings > 0 && (
