@@ -33,6 +33,8 @@ export function MortgageDsrCalculator() {
   const [rateText, setRateText] = useState("4.15");
   const [incomeText, setIncomeText] = useState("6500");
   const [commitText, setCommitText] = useState("1200");
+  const [includeMrtt, setIncludeMrtt] = useState(false);
+  const [includeLoanLegal, setIncludeLoanLegal] = useState(false);
 
   const calc = useMemo(() => {
     const price = parseNum(priceText);
@@ -43,7 +45,26 @@ export function MortgageDsrCalculator() {
     const commit = parseNum(commitText);
 
     const depositAmount = price * (depositPct / 100);
-    const loanAmount = Math.max(0, price - depositAmount);
+    const baseLoanAmount = Math.max(0, price - depositAmount);
+
+    // Optional Financed Costs into Loan
+    const mrttCost = includeMrtt ? baseLoanAmount * 0.032 : 0;
+    let loanLegalCost = 0;
+    if (includeLoanLegal && baseLoanAmount > 0) {
+      const t1 = Math.min(baseLoanAmount, 500000);
+      let fee = Math.max(500, t1 * 0.0125);
+      if (baseLoanAmount > 500000) {
+        fee += Math.min(baseLoanAmount - 500000, 500000) * 0.01;
+      }
+      if (baseLoanAmount > 1000000) {
+        fee += (baseLoanAmount - 1000000) * 0.0075;
+      }
+      const sst = fee * 0.08;
+      const stampDuty = baseLoanAmount * 0.005;
+      loanLegalCost = fee + sst + stampDuty;
+    }
+
+    const loanAmount = baseLoanAmount + mrttCost + loanLegalCost;
     const totalMonths = tenureYears * 12;
 
     let monthlyInstallment = 0;
@@ -96,8 +117,11 @@ export function MortgageDsrCalculator() {
       statusText,
       minIncomeNeeded,
       ratePct,
+      baseLoanAmount,
+      mrttCost,
+      loanLegalCost,
     };
-  }, [priceText, depositPct, tenureYears, rateText, incomeText, commitText]);
+  }, [priceText, depositPct, tenureYears, rateText, incomeText, commitText, includeMrtt, includeLoanLegal]);
 
   const whatsappHref = useMemo(() => {
     const msg = `Hai Afif, saya membuat semakan pinjaman di NextProp4U:\n- Harga Rumah: ${formatRm(calc.price)}\n- Pinjaman (${100 - depositPct}%, ${tenureYears} thn, ${calc.ratePct}%): ${formatRm(calc.loanAmount)}\n- Ansuran Bulanan: ${formatRm(calc.monthlyInstallment)} / bln\n- Pendapatan Bersih: ${formatRm(calc.income)} | Komitmen: ${formatRm(calc.commit)}\n- Skor DSR: ${calc.dsrPct.toFixed(1)}% (${calc.dsrStatus === "ideal" ? "Layak" : "Perlu Nasihat"})\nBoleh bantu semak senarai bank yang sesuai & unit hartanah di Setapak / KL / Selangor?`;
@@ -198,6 +222,41 @@ export function MortgageDsrCalculator() {
               className="studio-input tabular-nums"
               placeholder="4.15"
             />
+          </div>
+
+          {/* Kos Tambahan Masuk Dalam Loan */}
+          <div className="p-3.5 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/70 space-y-2.5">
+            <span className="text-[11px] font-semibold text-[var(--color-ink)] uppercase tracking-wider block">
+              Kos Tambahan Dalam Pinjaman (Pilihan)
+            </span>
+            <label className="flex items-start gap-2.5 text-xs text-[var(--color-ink-2)] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={includeMrtt}
+                onChange={(e) => setIncludeMrtt(e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded border-emerald-600 text-emerald-600 focus:ring-emerald-600"
+              />
+              <span>
+                <strong className="text-[var(--color-ink)] block">Masukkan MRTT / MRTA (~3.2%)</strong>
+                <span className="text-[10px] text-[var(--color-muted)]">
+                  {includeMrtt ? `+${formatRm(calc.mrttCost)} ke dalam jumlah loan` : "Insurans/takaful perlindungan pinjaman"}
+                </span>
+              </span>
+            </label>
+            <label className="flex items-start gap-2.5 text-xs text-[var(--color-ink-2)] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={includeLoanLegal}
+                onChange={(e) => setIncludeLoanLegal(e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded border-emerald-600 text-emerald-600 focus:ring-emerald-600"
+              />
+              <span>
+                <strong className="text-[var(--color-ink)] block">Masukkan Kos Guaman &amp; Setem Pinjaman (Zero Moving Cost)</strong>
+                <span className="text-[10px] text-[var(--color-muted)]">
+                  {includeLoanLegal ? `+${formatRm(calc.loanLegalCost)} ke dalam jumlah loan` : "Fi guaman bank + 8% SST + duti setem 0.5%"}
+                </span>
+              </span>
+            </label>
           </div>
 
           <div className="pt-4 border-t border-[var(--color-rule)]/60">
