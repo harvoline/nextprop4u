@@ -201,7 +201,7 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
               >
                 <span>Kalkulator</span>
                 <span className="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-1.5 py-0.5 rounded tracking-wide">
-                  6 Alat
+                  {CALCULATORS.length} Alat
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 text-[var(--color-muted)] ${
@@ -321,7 +321,7 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
                   Pilih Kalkulator Hartanah
                 </span>
                 <span className="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-1.5 py-0.5 rounded">
-                  4 Alat
+                  {CALCULATORS.length} Alat
                 </span>
               </div>
               <div className="flex flex-col gap-1.5">

@@ -130,7 +130,7 @@ export function CalculatorNavCards({
             href="/kalkulator"
             className="text-xs font-medium text-[var(--color-ink)] hover:text-emerald-700 inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-end pb-1"
           >
-            Lihat Semua 7 Kalkulator
+            Lihat Semua {ALL_CALCULATORS.length} Kalkulator
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         )}
