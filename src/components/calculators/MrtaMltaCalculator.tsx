@@ -244,7 +244,10 @@ export function MrtaMltaCalculator() {
         {/* Side-by-Side Hero Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* MRTA / MRTT Card */}
-          <div className="sheet p-6 bg-gradient-to-br from-slate-800 to-slate-950 text-white shadow-lg">
+          <div
+            className="rounded-xl p-6 text-white shadow-lg"
+            style={{ background: "linear-gradient(135deg, #1e293b 0%, #020617 100%)" }}
+          >
             <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-slate-300 mb-2">
               <span className="flex items-center gap-1.5 font-semibold">
                 <Landmark className="w-3.5 h-3.5 text-teal-400" />
@@ -286,7 +289,10 @@ export function MrtaMltaCalculator() {
           </div>
 
           {/* MLTA / MLTT Card */}
-          <div className="sheet p-6 bg-gradient-to-br from-teal-800 to-emerald-950 text-white shadow-lg">
+          <div
+            className="rounded-xl p-6 text-white shadow-lg"
+            style={{ background: "linear-gradient(135deg, #115e59 0%, #022c22 100%)" }}
+          >
             <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-teal-200 mb-2">
               <span className="flex items-center gap-1.5 font-semibold">
                 <Users className="w-3.5 h-3.5 text-emerald-300" />
