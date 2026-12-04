@@ -581,7 +581,10 @@ export function HomeBuyingCostCalculator() {
       {/* Output & Breakdown Panel */}
       <div className="lg:col-span-7 space-y-6">
         {/* Hero Result Card */}
-        <div className="sheet p-6 sm:p-8 bg-gradient-to-br from-purple-900 to-indigo-950 text-white shadow-xl relative overflow-hidden">
+        <div
+          className="rounded-xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"
+          style={{ background: "linear-gradient(135deg, #581c87 0%, #1e1b4b 100%)" }}
+        >
           <div className="relative z-10">
             <div className="flex items-center justify-between text-xs font-medium text-purple-200 uppercase tracking-wider mb-2">
               <span>Anggaran Jumlah Modal Tunai Diperlukan</span>
