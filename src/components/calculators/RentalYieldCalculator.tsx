@@ -238,33 +238,38 @@ export function RentalYieldCalculator() {
       {/* Output Readout */}
       <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
         <div className="sheet p-6 sm:p-8 bg-[var(--color-paper-hi)] border border-[var(--color-rule)]">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)] block mb-1">
-            Peratusan Pulangan Sewa Hartanah
-          </span>
+          <div
+            className="rounded-xl p-6 text-white shadow-lg mb-6"
+            style={{ background: "linear-gradient(135deg, #78350f 0%, #1e293b 100%)" }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-200 block mb-3">
+              Peratusan Pulangan Sewa Hartanah
+            </span>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-            <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/60">
-              <span className="text-xs text-[var(--color-muted)] block font-medium">
-                Gross Rental Yield (Kasar)
-              </span>
-              <div className="text-3xl font-display font-medium text-amber-700 tabular-nums mt-1">
-                {calc.grossYield.toFixed(2)}%
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-4 rounded-lg bg-white/10 border border-white/15">
+                <span className="text-xs text-amber-200 block font-medium">
+                  Gross Rental Yield (Kasar)
+                </span>
+                <div className="text-3xl font-display font-medium text-white tabular-nums mt-1">
+                  {calc.grossYield.toFixed(2)}%
+                </div>
+                <p className="text-[11px] text-amber-100/80 mt-1 m-0">
+                  Nisbah sewa tahunan atas harga belian
+                </p>
               </div>
-              <p className="text-[11px] text-[var(--color-ink-2)] mt-1 m-0">
-                Nisbah sewa tahunan atas harga belian
-              </p>
-            </div>
 
-            <div className="p-4 rounded-lg bg-[var(--color-paper-2)] border border-[var(--color-rule)]/60">
-              <span className="text-xs text-[var(--color-muted)] block font-medium">
-                Net Rental Yield (Bersih)
-              </span>
-              <div className="text-3xl font-display font-medium text-emerald-700 tabular-nums mt-1">
-                {calc.netYield.toFixed(2)}%
+              <div className="p-4 rounded-lg bg-white/10 border border-white/15">
+                <span className="text-xs text-emerald-200 block font-medium">
+                  Net Rental Yield (Bersih)
+                </span>
+                <div className="text-3xl font-display font-medium text-emerald-300 tabular-nums mt-1">
+                  {calc.netYield.toFixed(2)}%
+                </div>
+                <p className="text-[11px] text-amber-100/80 mt-1 m-0">
+                  Selepas tolak fi maintenance, cukai &amp; kos operasi
+                </p>
               </div>
-              <p className="text-[11px] text-[var(--color-ink-2)] mt-1 m-0">
-                Selepas tolak fi maintenance, cukai &amp; kos operasi
-              </p>
             </div>
           </div>
 

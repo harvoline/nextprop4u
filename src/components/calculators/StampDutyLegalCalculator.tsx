@@ -270,14 +270,19 @@ export function StampDutyLegalCalculator() {
       {/* Breakdown Readout */}
       <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
         <div className="sheet p-6 sm:p-8 bg-[var(--color-paper-hi)] border border-[var(--color-rule)]">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)] block mb-1">
-            Anggaran Jumlah Kos Guaman &amp; Duti Setem
-          </span>
-          <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-3xl sm:text-4xl font-display font-medium text-[var(--color-ink)] tabular-nums">
-              {formatRm(calc.totalEntryCostsWithoutDeposit)}
+          <div
+            className="rounded-xl p-6 text-white shadow-lg mb-6"
+            style={{ background: "linear-gradient(135deg, #1e3a8a 0%, #172554 100%)" }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-wider text-blue-200 block mb-1">
+              Anggaran Jumlah Kos Guaman &amp; Duti Setem
             </span>
-            <span className="text-xs text-[var(--color-muted)] font-medium">(Tidak termasuk wang deposit)</span>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl sm:text-4xl font-display font-medium text-white tabular-nums">
+                {formatRm(calc.totalEntryCostsWithoutDeposit)}
+              </span>
+              <span className="text-xs text-blue-200 font-medium">(Tidak termasuk wang deposit)</span>
+            </div>
           </div>
 
           {/* First home buyer alert if applied */}

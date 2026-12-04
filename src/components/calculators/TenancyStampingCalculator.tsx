@@ -178,16 +178,21 @@ export function TenancyStampingCalculator() {
       {/* Output Readout */}
       <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
         <div className="sheet p-6 sm:p-8 bg-[var(--color-paper-hi)] border border-[var(--color-rule)]">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)] block mb-1">
-            Jumlah Duti Setem LHDN
-          </span>
-          <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-3xl sm:text-4xl font-display font-medium text-purple-900 tabular-nums">
-              {formatRm(calc.totalLhdnDuty)}
+          <div
+            className="rounded-xl p-6 text-white shadow-lg mb-6"
+            style={{ background: "linear-gradient(135deg, #581c87 0%, #1e1b4b 100%)" }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-wider text-purple-200 block mb-1">
+              Jumlah Duti Setem LHDN
             </span>
-            <span className="text-xs text-[var(--color-muted)] font-medium">
-              (Salinan Asal: {formatRm(calc.originalStampDuty)} + Pendua: {formatRm(calc.duplicateStampDuty)})
-            </span>
+            <div className="flex items-baseline gap-2 flex-wrap">
+              <span className="text-3xl sm:text-4xl font-display font-medium text-white tabular-nums">
+                {formatRm(calc.totalLhdnDuty)}
+              </span>
+              <span className="text-xs text-purple-200 font-medium">
+                (Salinan Asal: {formatRm(calc.originalStampDuty)} + Pendua: {formatRm(calc.duplicateStampDuty)})
+              </span>
+            </div>
           </div>
 
           {/* LHDN Legal Stamping Certificate Notice */}

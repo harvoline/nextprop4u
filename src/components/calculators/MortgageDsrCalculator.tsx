@@ -307,14 +307,19 @@ export function MortgageDsrCalculator() {
       {/* Right Results & Readout */}
       <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
         <div className="sheet p-6 sm:p-8 bg-[var(--color-paper-hi)] border border-[var(--color-rule)]">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)] block mb-1">
-            Keputusan Ansuran Bulanan
-          </span>
-          <div className="flex items-baseline gap-2 mb-4">
-            <span className="text-3xl sm:text-4xl font-display font-medium text-[var(--color-ink)] tabular-nums">
-              {formatRm(calc.monthlyInstallment)}
+          <div
+            className="rounded-xl p-6 text-white shadow-lg mb-6"
+            style={{ background: "linear-gradient(135deg, #065f46 0%, #022c22 100%)" }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-200 block mb-1">
+              Keputusan Ansuran Bulanan
             </span>
-            <span className="text-sm text-[var(--color-muted)] font-medium">/ bulan</span>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl sm:text-4xl font-display font-medium text-white tabular-nums">
+                {formatRm(calc.monthlyInstallment)}
+              </span>
+              <span className="text-sm text-emerald-200 font-medium">/ bulan</span>
+            </div>
           </div>
 
           {/* DSR Indicator Badge */}
