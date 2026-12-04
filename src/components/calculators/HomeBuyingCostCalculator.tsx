@@ -583,7 +583,7 @@ export function HomeBuyingCostCalculator() {
         {/* Hero Result Card */}
         <div
           className="rounded-xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"
-          style={{ background: "linear-gradient(135deg, #581c87 0%, #1e1b4b 100%)" }}
+          style={{ background: "linear-gradient(135deg, #1e293b 0%, #020617 100%)" }}
         >
           <div className="relative z-10">
             <div className="flex items-center justify-between text-xs font-medium text-purple-200 uppercase tracking-wider mb-2">

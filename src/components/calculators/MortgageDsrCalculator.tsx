@@ -309,16 +309,16 @@ export function MortgageDsrCalculator() {
         <div className="sheet p-6 sm:p-8 bg-[var(--color-paper-hi)] border border-[var(--color-rule)]">
           <div
             className="rounded-xl p-6 text-white shadow-lg mb-6"
-            style={{ background: "linear-gradient(135deg, #065f46 0%, #022c22 100%)" }}
+            style={{ background: "linear-gradient(135deg, #1e293b 0%, #020617 100%)" }}
           >
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-200 block mb-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300 block mb-1">
               Keputusan Ansuran Bulanan
             </span>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl sm:text-4xl font-display font-medium text-white tabular-nums">
                 {formatRm(calc.monthlyInstallment)}
               </span>
-              <span className="text-sm text-emerald-200 font-medium">/ bulan</span>
+              <span className="text-sm text-slate-300 font-medium">/ bulan</span>
             </div>
           </div>
 

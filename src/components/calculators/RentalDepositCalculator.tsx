@@ -349,16 +349,16 @@ export function RentalDepositCalculator() {
         <div className="sheet p-6 sm:p-8 bg-[var(--color-paper-hi)] border border-[var(--color-rule)]">
           <div
             className="rounded-xl p-6 text-white shadow-lg mb-6"
-            style={{ background: "linear-gradient(135deg, #4c1d95 0%, #1e1b4b 100%)" }}
+            style={{ background: "linear-gradient(135deg, #1e293b 0%, #020617 100%)" }}
           >
-            <span className="text-xs font-semibold uppercase tracking-wider text-violet-200 block mb-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300 block mb-1">
               Anggaran Jumlah Tunai Masuk Rumah (Move-In Cost)
             </span>
             <div className="flex items-baseline gap-2 flex-wrap">
               <span className="text-3xl sm:text-4xl font-display font-medium text-white tabular-nums">
                 {formatRm(calc.totalMoveInCost)}
               </span>
-              <span className="text-xs text-violet-200 font-medium">
+              <span className="text-xs text-slate-300 font-medium">
                 (untuk sewa {formatRm(calc.monthlyRent)}/bln)
               </span>
             </div>

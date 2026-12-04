@@ -272,16 +272,16 @@ export function StampDutyLegalCalculator() {
         <div className="sheet p-6 sm:p-8 bg-[var(--color-paper-hi)] border border-[var(--color-rule)]">
           <div
             className="rounded-xl p-6 text-white shadow-lg mb-6"
-            style={{ background: "linear-gradient(135deg, #1e3a8a 0%, #172554 100%)" }}
+            style={{ background: "linear-gradient(135deg, #1e293b 0%, #020617 100%)" }}
           >
-            <span className="text-xs font-semibold uppercase tracking-wider text-blue-200 block mb-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300 block mb-1">
               Anggaran Jumlah Kos Guaman &amp; Duti Setem
             </span>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl sm:text-4xl font-display font-medium text-white tabular-nums">
                 {formatRm(calc.totalEntryCostsWithoutDeposit)}
               </span>
-              <span className="text-xs text-blue-200 font-medium">(Tidak termasuk wang deposit)</span>
+              <span className="text-xs text-slate-300 font-medium">(Tidak termasuk wang deposit)</span>
             </div>
           </div>
 
