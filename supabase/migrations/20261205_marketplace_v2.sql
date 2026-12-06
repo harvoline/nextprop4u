@@ -147,6 +147,7 @@ CREATE INDEX IF NOT EXISTS idx_leads_listing_id ON public.leads (listing_id);
 CREATE TABLE IF NOT EXISTS public.orders (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE RESTRICT,
+    listing_id UUID REFERENCES public.listings(id) ON DELETE SET NULL,
     package_code TEXT NOT NULL,
     amount_myr NUMERIC(10, 2) NOT NULL CHECK (amount_myr >= 0),
     sst_myr NUMERIC(10, 2) NOT NULL DEFAULT 0,
@@ -169,6 +170,10 @@ CREATE TABLE IF NOT EXISTS public.credit_ledger (
     listing_id UUID REFERENCES public.listings(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_credit_ledger_order_id
+    ON public.credit_ledger (order_id)
+    WHERE order_id IS NOT NULL;
 
 -- 6. Moderation Audit Trail (LPPEH & Anti-Fraud)
 CREATE TABLE IF NOT EXISTS public.moderation_logs (
@@ -202,6 +207,65 @@ BEGIN
     UPDATE public.listings
     SET whatsapp_clicks = whatsapp_clicks + 1
     WHERE id = p_listing_id AND status IN ('published', 'sold', 'rented');
+END;
+$$;
+
+-- Atomic Payment Fulfillment RPC (transitions pending/failed -> paid + credits + featured boost in 1 TX)
+CREATE OR REPLACE FUNCTION public.fulfill_paid_order(
+    p_order_id UUID,
+    p_credits INTEGER,
+    p_reason TEXT,
+    p_featured_days INTEGER,
+    p_webhook_payload JSONB
+)
+RETURNS TABLE(fulfilled BOOLEAN, already_paid BOOLEAN)
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+    v_order public.orders%ROWTYPE;
+BEGIN
+    SELECT * INTO v_order
+    FROM public.orders
+    WHERE id = p_order_id
+    FOR UPDATE;
+
+    IF NOT FOUND THEN
+        RETURN QUERY SELECT FALSE, FALSE;
+        RETURN;
+    END IF;
+
+    IF v_order.status = 'paid' THEN
+        RETURN QUERY SELECT FALSE, TRUE;
+        RETURN;
+    END IF;
+
+    IF v_order.status NOT IN ('pending', 'failed') THEN
+        RETURN QUERY SELECT FALSE, FALSE;
+        RETURN;
+    END IF;
+
+    UPDATE public.orders
+    SET status = 'paid',
+        paid_at = NOW(),
+        webhook_payload = p_webhook_payload,
+        updated_at = NOW()
+    WHERE id = v_order.id;
+
+    INSERT INTO public.credit_ledger (user_id, delta_credits, reason, order_id, listing_id)
+    VALUES (v_order.user_id, p_credits, p_reason, v_order.id, v_order.listing_id)
+    ON CONFLICT (order_id) WHERE order_id IS NOT NULL DO NOTHING;
+
+    IF v_order.listing_id IS NOT NULL AND v_order.package_code = 'spotlight_14d' AND p_featured_days > 0 THEN
+        UPDATE public.listings
+        SET is_featured = TRUE,
+            featured_until = NOW() + make_interval(days => p_featured_days),
+            updated_at = NOW()
+        WHERE id = v_order.listing_id
+          AND publisher_id = v_order.user_id;
+    END IF;
+
+    RETURN QUERY SELECT TRUE, FALSE;
 END;
 $$;
 

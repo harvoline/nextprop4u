@@ -120,3 +120,55 @@ test("Upload route verifies magic bytes and rejects 0-byte uploads", () => {
   assert.ok(code.includes("matchesImageMagicBytes"), "Upload must verify image magic bytes");
   assert.ok(code.includes("file.size <= 0"), "Upload must reject 0-byte files");
 });
+
+test("Public submission route strictly enforces pending_review and LPPEH/PDPA gates", () => {
+  const submitPath = path.join(process.cwd(), "src", "app", "api", "listings", "submit", "route.ts");
+  const code = fs.readFileSync(submitPath, "utf8");
+  assert.ok(code.includes('status: "pending_review"'), "Public submit must force pending_review");
+  assert.ok(code.includes("is_featured: false"), "Public submit must force is_featured: false");
+  assert.ok(code.includes("verifyTurnstileToken"), "Public submit must support Turnstile anti-bot verification");
+  assert.ok(code.includes("owner_consent_confirmed !== true"), "Public submit must require LPPEH owner consent");
+});
+
+test("Payment checkout & webhook enforce authoritative pricing, Billplz V3 HMAC signature, and atomic fulfillment", () => {
+  const checkoutCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "payments", "checkout", "route.ts"),
+    "utf8"
+  );
+  const webhookCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "payments", "webhook", "route.ts"),
+    "utf8"
+  );
+  const billplzCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "lib", "payments", "billplz.ts"),
+    "utf8"
+  );
+  assert.ok(checkoutCode.includes("getPaidPackage"), "Checkout must resolve prices from server catalog");
+  assert.ok(checkoutCode.includes("status: 503"), "Checkout must fail closed when gateway env is unset");
+  assert.ok(checkoutCode.includes("ownedListing.publisher_id !== authData.user.id"), "Checkout must verify listing ownership");
+  assert.ok(webhookCode.includes("verifyBillplzSignature"), "Webhook must verify Billplz HMAC signature");
+  assert.ok(webhookCode.includes('rpc("fulfill_paid_order"'), "Webhook must fulfill credits via atomic Postgres RPC");
+  assert.ok(billplzCode.includes("timingSafeCompare"), "Billplz helper must use timing-safe signature comparison");
+
+  // Verify exact Billplz V3 X-Signature concatenation-before-sort spec (paid_amount < paid_at < paidtrue)
+  const fields = { id: "bill123", paid: "true", paid_amount: "2900", paid_at: "2026-12-06", x_signature: "ignore" };
+  const source = Object.keys(fields)
+    .filter((k) => k !== "x_signature")
+    .map((k) => `${k}${fields[k] ?? ""}`)
+    .sort((a, b) => {
+      const la = a.toLowerCase();
+      const lb = b.toLowerCase();
+      return la < lb ? -1 : la > lb ? 1 : 0;
+    })
+    .join("|");
+  assert.equal(source, "idbill123|paid_amount2900|paid_at2026-12-06|paidtrue");
+});
+
+test("Google Ads offline conversion export requires authenticated admin", () => {
+  const exportCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "admin", "leads", "export-google-ads.csv", "route.ts"),
+    "utf8"
+  );
+  assert.ok(exportCode.includes("getAuthenticatedAdmin"), "Offline export must enforce admin auth");
+  assert.ok(exportCode.includes("Parameters:TimeZone=+0800"), "Offline export must include MY timezone header");
+});

@@ -1,7 +1,16 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/dashboard", "/login", "/auth/", "/api/sync", "/api/admin", "/api/leads"];
+  const disallow = [
+    "/dashboard",
+    "/login",
+    "/auth/",
+    "/api/sync",
+    "/api/admin",
+    "/api/leads",
+    "/api/payments",
+    "/api/listings/submit",
+  ];
 
   return {
     rules: [

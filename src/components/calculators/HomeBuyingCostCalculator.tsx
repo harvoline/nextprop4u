@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { MatchingListingsStrip } from "../listings/MatchingListingsStrip";
 import {
   Building2,
   ShieldCheck,
@@ -896,6 +897,10 @@ export function HomeBuyingCostCalculator() {
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </a>
         </div>
+      </div>
+
+      <div className="lg:col-span-12">
+        <MatchingListingsStrip purpose="sale" budgetMyr={calc.price} />
       </div>
     </div>
   );

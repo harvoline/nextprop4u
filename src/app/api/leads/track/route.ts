@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { createServiceSupabaseClient } from "../../../../lib/supabase/server";
 import { SITE_CONFIG, buildDirectWhatsAppUrl } from "../../../../lib/config";
 import { generateLeadRefCode } from "../../../../lib/listings/types";
+import { verifyTurnstileToken } from "../../../../lib/turnstile";
 
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -136,6 +137,16 @@ export async function POST(request: Request) {
         return NextResponse.json(
           { error: "Sila tanda persetujuan Notis Privasi PDPA sebelum menghantar." },
           { status: 400 }
+        );
+      }
+      const turnstileCheck = await verifyTurnstileToken(
+        cleanStr(body.turnstile_token, 2048),
+        ip
+      );
+      if (!turnstileCheck.passed) {
+        return NextResponse.json(
+          { error: turnstileCheck.error || "Pengesahan keselamatan gagal." },
+          { status: 403 }
         );
       }
     }

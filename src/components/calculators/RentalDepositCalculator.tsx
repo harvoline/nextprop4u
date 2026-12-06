@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { MatchingListingsStrip } from "../listings/MatchingListingsStrip";
 import {
   KeyRound,
   ShieldCheck,
@@ -502,6 +503,10 @@ export function RentalDepositCalculator() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="lg:col-span-12">
+        <MatchingListingsStrip purpose="rent" budgetMyr={calc.monthlyRent} />
       </div>
     </div>
   );

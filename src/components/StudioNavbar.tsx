@@ -182,8 +182,8 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
             <Link href="/sewa" className="nav-link">
               Rumah Sewa
             </Link>
-            <Link href="/#servis" className="nav-link">
-              Khidmat
+            <Link href="/publish" className="nav-link">
+              Senaraikan Unit
             </Link>
 
             {/* Direct Calculator Dropdown Menu */}
@@ -314,6 +314,20 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
               onClick={() => setMenuOpen(false)}
             >
               Rumah Sewa KL &amp; Selangor
+            </Link>
+            <Link
+              href="/publish"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              Senaraikan Unit (Percuma)
+            </Link>
+            <Link
+              href="/iklan"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              Pakej Pengiklanan
             </Link>
             <Link
               href="/#servis"

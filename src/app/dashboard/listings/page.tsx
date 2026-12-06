@@ -322,6 +322,21 @@ export default function AdminListingsPage() {
     await loadData();
   };
 
+  const updateLeadStage = async (id: string, stage: string) => {
+    const res = await fetch(`/api/admin/leads/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stage }),
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { meta_capi_dispatched?: boolean };
+      if (json.meta_capi_dispatched) {
+        setStatusMsg("Peringkat lead dikemas kini & event Offline Conversion dihantar ke Meta CAPI!");
+      }
+    }
+    await loadData();
+  };
+
   const handleDelete = async (id: string) => {
     if (!window.confirm("Padam senarai hartanah ini secara kekal?")) return;
     await fetch(`/api/admin/listings/${id}`, { method: "DELETE" });
@@ -480,10 +495,12 @@ export default function AdminListingsPage() {
                           onChange={(e) => void updateStatus(row.id, e.target.value)}
                           className="px-2 py-1 rounded border border-[var(--color-rule)] bg-[var(--color-paper)] text-xs"
                         >
+                          <option value="pending_review">Menunggu Semakan</option>
                           <option value="published">Published (Live)</option>
                           <option value="draft">Draft</option>
                           <option value="sold">Sold (90d SEO)</option>
                           <option value="rented">Rented (90d SEO)</option>
+                          <option value="rejected">Rejected</option>
                           <option value="expired">Expired</option>
                         </select>
                       </td>
@@ -829,7 +846,19 @@ export default function AdminListingsPage() {
 
         {/* TAB 3: LEADS & PAID ADS ATTRIBUTION */}
         {tab === "leads" && (
-          <div className="sheet p-5 bg-[var(--color-paper-hi)] border border-[var(--color-rule)] overflow-x-auto">
+          <div className="sheet p-5 bg-[var(--color-paper-hi)] border border-[var(--color-rule)] space-y-4 overflow-x-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--color-rule)]/70">
+              <div className="text-xs text-[var(--color-muted)]">
+                Tukar peringkat kepada <strong>Viewing Booked</strong> atau <strong>Closed Won</strong> untuk mencetuskan Meta CAPI secara automatik &amp; eksport CSV ke Google Ads Offline Conversions.
+              </div>
+              <a
+                href="/api/admin/leads/export-google-ads.csv"
+                className="px-3.5 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Eksport CSV Google Ads Offline
+              </a>
+            </div>
             {leads.length === 0 ? (
               <p className="text-sm text-[var(--color-muted)] text-center py-10 m-0">
                 Belum ada rekod lead berdaftar dalam jadual `public.leads`. Setiap klik WhatsApp dan borang viewing pada halaman hartanah akan direkod automatik bersama kod `[Ref: NP-XXXX]`, UTM, GCLID dan FBCLID.
@@ -842,6 +871,7 @@ export default function AdminListingsPage() {
                     <th className="py-2 px-3">Saluran &amp; Sumber</th>
                     <th className="py-2 px-3">Prospek / Halaman</th>
                     <th className="py-2 px-3">Atribusi Iklan</th>
+                    <th className="py-2 px-3">Peringkat (Offline Conv.)</th>
                     <th className="py-2 pl-3">Tarikh</th>
                   </tr>
                 </thead>
@@ -867,6 +897,20 @@ export default function AdminListingsPage() {
                         ) : (
                           <span className="text-[var(--color-muted)]">Organik / Terus</span>
                         )}
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <select
+                          value={lead.stage || "new"}
+                          onChange={(e) => void updateLeadStage(lead.id, e.target.value)}
+                          className="px-2 py-1 rounded border border-[var(--color-rule)] bg-[var(--color-paper)] text-xs"
+                        >
+                          <option value="new">New</option>
+                          <option value="contacted">Contacted</option>
+                          <option value="viewing_booked">Viewing Booked</option>
+                          <option value="booking_paid">Booking Paid</option>
+                          <option value="closed_won">Closed Won</option>
+                          <option value="lost">Lost</option>
+                        </select>
                       </td>
                       <td className="py-2.5 pl-3 text-[11px] text-[var(--color-muted)] whitespace-nowrap">
                         {new Date(lead.created_at).toLocaleString("ms-MY")}

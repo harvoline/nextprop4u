@@ -239,6 +239,15 @@ export function ListingDirectoryClient({
               className="w-full px-3 py-2 rounded-md bg-[var(--color-paper)] border border-[var(--color-rule)] text-[var(--color-ink)]"
             >
               <option value={0}>Tiada Had</option>
+              {maxPrice > 0 &&
+                !(purpose === "rent"
+                  ? [1500, 2000, 3000, 5000]
+                  : [400000, 500000, 700000, 1000000]
+                ).includes(maxPrice) && (
+                  <option value={maxPrice}>
+                    ≤ RM {maxPrice.toLocaleString("en-MY")} (Bajet Kalkulator)
+                  </option>
+                )}
               {purpose === "rent" ? (
                 <>
                   <option value={1500}>≤ RM 1,500 / bln</option>
@@ -373,17 +382,13 @@ export function ListingDirectoryClient({
           >
             Kalkulator DSR
           </Link>
-          <a
-            href={buildDirectWhatsAppUrl(
-              "Hai Afif, saya pemilik rumah / REN dan berminat untuk menyenaraikan hartanah saya di portal NextProp4U."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/publish"
             className="px-5 py-2.5 rounded-md bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-2"
           >
-            <MessageCircle className="w-4 h-4" />
-            Senaraikan Unit Anda
-          </a>
+            <Building2 className="w-4 h-4" />
+            Senaraikan Unit (Percuma)
+          </Link>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { MatchingListingsStrip } from "../listings/MatchingListingsStrip";
 import {
   Calculator,
   CheckCircle2,
@@ -402,6 +403,10 @@ export function MortgageDsrCalculator() {
             <ArrowRight className="w-4 h-4 shrink-0" />
           </a>
         </div>
+      </div>
+
+      <div className="lg:col-span-12">
+        <MatchingListingsStrip purpose="sale" budgetMyr={calc.price} />
       </div>
     </div>
   );

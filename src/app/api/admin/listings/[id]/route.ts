@@ -64,6 +64,31 @@ export async function PATCH(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  // Write LPPEH moderation audit trail when status or featured state changes
+  const modAction =
+    body.status === "published"
+      ? "approved"
+      : body.status === "rejected"
+      ? "rejected"
+      : body.status === "expired"
+      ? "expired"
+      : body.is_featured === true
+      ? "featured"
+      : body.is_featured === false
+      ? "unfeatured"
+      : null;
+
+  if (modAction) {
+    await supabase.from("moderation_logs").insert({
+      listing_id: id,
+      action: modAction,
+      reason:
+        typeof body.moderation_reason === "string"
+          ? body.moderation_reason.slice(0, 300)
+          : `Updated by ${admin.email}`,
+    });
+  }
+
   revalidatePath("/");
   revalidatePath("/hartanah");
   revalidatePath("/sewa");

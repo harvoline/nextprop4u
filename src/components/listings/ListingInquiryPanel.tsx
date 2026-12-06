@@ -30,6 +30,7 @@ import {
   getStoredAttribution,
   fireClientAdEvent,
 } from "../../lib/attribution";
+import { TurnstileWidget } from "../TurnstileWidget";
 
 export function ListingInquiryPanel({
   listing,
@@ -48,6 +49,8 @@ export function ListingInquiryPanel({
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [pdpaConsent, setPdpaConsent] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
@@ -156,6 +159,7 @@ export function ListingInquiryPanel({
             `Permohonan lawatan tapak (viewing) untuk ${listing.title}`,
           budget_myr: listing.price_myr,
           pdpa_consent: true,
+          turnstile_token: turnstileToken || undefined,
           ...attribution,
         }),
       });
@@ -169,6 +173,8 @@ export function ListingInquiryPanel({
 
       if (!res.ok || !json.success) {
         setFormError(json.error || "Gagal menghantar borang. Sila cuba WhatsApp terus.");
+        setTurnstileToken("");
+        setTurnstileResetKey((k) => k + 1);
         return;
       }
 
@@ -382,6 +388,11 @@ export function ListingInquiryPanel({
                   .
                 </span>
               </label>
+
+              <TurnstileWidget
+                onToken={setTurnstileToken}
+                resetKey={turnstileResetKey}
+              />
 
               {formError && (
                 <div className="p-2.5 rounded bg-rose-50 border border-rose-200 text-rose-800 text-[11px]">
