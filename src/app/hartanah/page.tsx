@@ -11,13 +11,18 @@ import { Building2, MapPin } from "lucide-react";
 
 export const revalidate = 120;
 
+const FILTER_QUERY_KEYS = ["area", "q", "max_price", "property_type", "min_beds", "sort", "purpose"];
+
 export async function generateMetadata({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }): Promise<Metadata> {
   const params = await searchParams;
-  const hasFilterParams = Object.keys(params).length > 0;
+  const hasFilterParams = FILTER_QUERY_KEYS.some((key) => {
+    const val = params[key];
+    return typeof val === "string" ? val.trim().length > 0 : Array.isArray(val) && val.length > 0;
+  });
 
   return {
     title: "Senarai Hartanah Untuk Dijual & Disewa KL & Selangor | NextProp4U",

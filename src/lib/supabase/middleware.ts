@@ -78,10 +78,25 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (user && isAuthorized && isAuthPath) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    return NextResponse.redirect(url);
+  if (user && isAuthPath) {
+    const rawRedirect = request.nextUrl.searchParams.get("redirectTo") || "";
+    const isSafeRelative =
+      rawRedirect.startsWith("/") &&
+      !rawRedirect.startsWith("//") &&
+      !rawRedirect.startsWith("/\\");
+
+    if (isAuthorized) {
+      const url = request.nextUrl.clone();
+      url.pathname = isSafeRelative ? rawRedirect.split("?")[0] : "/dashboard";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    if (isSafeRelative && (rawRedirect.startsWith("/iklan") || rawRedirect.startsWith("/publish"))) {
+      const url = request.nextUrl.clone();
+      url.pathname = rawRedirect.split("?")[0];
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
   }
 
   return supabaseResponse;

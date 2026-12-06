@@ -2,10 +2,18 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
+function sanitizeNextPath(raw: string | null): string {
+  if (!raw) return "/dashboard";
+  if (raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\") && !raw.includes("@")) {
+    return raw;
+  }
+  return "/dashboard";
+}
+
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? searchParams.get("redirectTo") ?? "/dashboard";
+  const next = sanitizeNextPath(searchParams.get("next") ?? searchParams.get("redirectTo"));
 
   if (code) {
     const cookieStore = await cookies();
@@ -32,15 +40,9 @@ export async function GET(request: Request) {
 
       const { error } = await supabase.auth.exchangeCodeForSession(code);
       if (!error) {
-        const forwardedHost = request.headers.get("x-forwarded-host");
         const isLocalEnv = process.env.NODE_ENV === "development";
-        if (isLocalEnv) {
-          return NextResponse.redirect(`${origin}${next}`);
-        } else if (forwardedHost) {
-          return NextResponse.redirect(`https://${forwardedHost}${next}`);
-        } else {
-          return NextResponse.redirect(`${origin}${next}`);
-        }
+        const base = isLocalEnv ? origin : (process.env.NEXT_PUBLIC_SITE_URL || origin).replace(/\/$/, "");
+        return NextResponse.redirect(`${base}${next}`);
       } else {
         const errorMsg = encodeURIComponent(error.message || "Pautan pengesahan tidak sah.");
         return NextResponse.redirect(`${origin}/login?error=auth_callback_failed&error_description=${errorMsg}`);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { StudioNavbar } from "../../../components/StudioNavbar";
 import { MastFooter } from "../../../components/MastFooter";
 import { RevealObserver } from "../../../components/RevealObserver";
@@ -88,13 +88,28 @@ export default async function PropertyDetailPage({
     notFound();
   }
 
-  const similarListings = await getSimilarListings(listing, 3);
   const isClosed = listing.status === "sold" || listing.status === "rented";
-  const psf = listing.purpose === "sale" ? formatPsf(listing.price_myr, listing.sqft) : null;
   const matchedCorridor = findCorridorBySlug(listing.area);
   const areaHref = matchedCorridor
-    ? `/hartanah/kawasan/${matchedCorridor.slug}`
+    ? listing.purpose === "rent"
+      ? `/sewa/kawasan/${matchedCorridor.slug}`
+      : `/hartanah/kawasan/${matchedCorridor.slug}`
+    : listing.purpose === "rent"
+    ? "/sewa"
     : `/hartanah?area=${encodeURIComponent(listing.area)}`;
+
+  // SEO Lifecycle Rule: keep sold/rented listing URLs live (200 OK) for 90 days to capture spillover leads,
+  // then permanently redirect (308/301) to the corridor landing page to preserve link equity.
+  if (isClosed && !listing.is_sample) {
+    const updatedMs = Date.parse(listing.updated_at);
+    const ninetyDaysMs = 90 * 24 * 60 * 60 * 1000;
+    if (Number.isFinite(updatedMs) && Date.now() - updatedMs > ninetyDaysMs) {
+      permanentRedirect(areaHref);
+    }
+  }
+
+  const similarListings = await getSimilarListings(listing, isClosed ? 6 : 3);
+  const psf = listing.purpose === "sale" ? formatPsf(listing.price_myr, listing.sqft) : null;
 
   const galleryExtras = listing.media
     .filter((img) => img.public_url !== listing.cover_image_url)
@@ -119,14 +134,19 @@ export default async function PropertyDetailPage({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Laman Utama", item: SITE_CONFIG.url },
-          { "@type": "ListItem", position: 2, name: "Hartanah", item: `${SITE_CONFIG.url}/hartanah` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: listing.purpose === "rent" ? "Rumah Sewa" : "Hartanah",
+            item: `${SITE_CONFIG.url}${listing.purpose === "rent" ? "/sewa" : "/hartanah"}`,
+          },
           ...(matchedCorridor
             ? [
                 {
                   "@type": "ListItem",
                   position: 3,
                   name: matchedCorridor.name,
-                  item: `${SITE_CONFIG.url}/hartanah/kawasan/${matchedCorridor.slug}`,
+                  item: `${SITE_CONFIG.url}${areaHref}`,
                 },
                 {
                   "@type": "ListItem",
@@ -199,7 +219,9 @@ export default async function PropertyDetailPage({
       <RevealObserver />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
 
@@ -238,7 +260,9 @@ export default async function PropertyDetailPage({
                 <strong>
                   Unit Ini Telah {listing.status === "sold" ? "Dijual" : "Disewakan"}!
                 </strong>{" "}
-                Lihat unit serupa yang masih tersedia di koridor {listing.area} di bahagian bawah atau hubungi kami untuk unit baharu.
+                {similarListings.length > 0
+                  ? `Lihat ${similarListings.length} unit serupa yang masih tersedia di koridor ${listing.area} di bahagian bawah atau hubungi kami untuk senarai terkini.`
+                  : `Hubungi kami melalui WhatsApp untuk menerima cadangan unit serupa yang masih tersedia di koridor ${listing.area}.`}
               </div>
             </div>
           )}
@@ -414,13 +438,15 @@ export default async function PropertyDetailPage({
           {/* Similar Units */}
           {similarListings.length > 0 && (
             <section className="pt-10 border-t border-[var(--color-rule)] mb-16">
-              <div className="flex items-end justify-between gap-4 mb-6">
+              <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-teal-800 block mb-1">
                     Cadangan Serupa
                   </span>
-                  <h2 className="font-display text-2xl text-[var(--color-ink)] m-0 font-normal">
-                    Hartanah Lain di Sekitar {listing.area} &amp; Lembah Klang
+                  <h2 className="font-display text-2xl text-[var(--color-ink)] m-0 font-normal max-w-none">
+                    {isClosed
+                      ? `Unit Ini Telah ${listing.status === "sold" ? "Dijual" : "Disewakan"} — Lihat ${similarListings.length} Unit Serupa di ${listing.area}`
+                      : `Hartanah Lain di Sekitar ${listing.area} & Lembah Klang`}
                   </h2>
                 </div>
                 <Link

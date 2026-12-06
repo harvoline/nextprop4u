@@ -1,12 +1,16 @@
 import type { MetadataRoute } from "next";
 import { getPublishedListings } from "../lib/listings/repository";
-import { KLANG_VALLEY_CORRIDORS } from "../lib/listings/corridors";
+import {
+  KLANG_VALLEY_CORRIDORS,
+  matchesCorridor,
+} from "../lib/listings/corridors";
 import { DEVELOPER_PROJECTS } from "../lib/projects/catalog";
+import { SITE_CONFIG } from "../lib/config";
 
 export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://nextprop4u.com";
+  const baseUrl = SITE_CONFIG.url;
   const now = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = [
@@ -49,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Index core Setapak & Wangsa Maju corridors + any corridor with >= 3 live listings
   const corridorEntries: MetadataRoute.Sitemap = KLANG_VALLEY_CORRIDORS.filter((c) => {
     if (c.slug === "setapak" || c.slug === "wangsa-maju") return true;
-    const count = listings.filter((l) => l.area.toLowerCase() === c.name.toLowerCase()).length;
+    const count = listings.filter((l) => matchesCorridor(l, c.name)).length;
     return count >= 3;
   }).map((c) => ({
     url: `${baseUrl}/hartanah/kawasan/${c.slug}`,
@@ -58,5 +62,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  return [...staticEntries, ...corridorEntries, ...listingEntries];
+  // Index rental corridor pages once >= 3 live rental listings exist in that corridor
+  const rentalCorridorEntries: MetadataRoute.Sitemap = KLANG_VALLEY_CORRIDORS.filter((c) => {
+    const rentCount = listings.filter(
+      (l) => l.purpose === "rent" && matchesCorridor(l, c.name)
+    ).length;
+    return rentCount >= 3;
+  }).map((c) => ({
+    url: `${baseUrl}/sewa/kawasan/${c.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.82,
+  }));
+
+  return [...staticEntries, ...corridorEntries, ...rentalCorridorEntries, ...listingEntries];
 }

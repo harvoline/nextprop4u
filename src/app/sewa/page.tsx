@@ -5,21 +5,58 @@ import { MastFooter } from "../../components/MastFooter";
 import { RevealObserver } from "../../components/RevealObserver";
 import { ListingDirectoryClient } from "../../components/listings/ListingDirectoryClient";
 import { getPublishedListings } from "../../lib/listings/repository";
-import { buildDirectWhatsAppUrl } from "../../lib/config";
-import { KeyRound } from "lucide-react";
+import { KLANG_VALLEY_CORRIDORS } from "../../lib/listings/corridors";
+import { SITE_CONFIG, buildDirectWhatsAppUrl } from "../../lib/config";
+import { KeyRound, MapPin } from "lucide-react";
 
 export const revalidate = 120;
 
-export const metadata: Metadata = {
-  title: "Rumah & Kondominium Untuk Disewa KL & Selangor | NextProp4U",
-  description:
-    "Cari rumah dan kondominium sewa berhampiran LRT/MRT di Setapak, Wangsa Maju, Ampang & Lembah Klang lengkap dengan kiraan deposit 2+1+0.5 dan perjanjian sewa rasmi LHDN.",
-  alternates: {
-    canonical: "https://nextprop4u.com/sewa",
-  },
-};
+const FILTER_QUERY_KEYS = ["area", "q", "max_price", "property_type", "min_beds", "sort"];
 
-export default async function SewaDirectoryPage() {
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const hasFilterParams = FILTER_QUERY_KEYS.some((key) => {
+    const val = params[key];
+    return typeof val === "string" ? val.trim().length > 0 : Array.isArray(val) && val.length > 0;
+  });
+
+  return {
+    title: "Rumah & Kondominium Untuk Disewa KL & Selangor | NextProp4U",
+    description:
+      "Cari rumah dan kondominium sewa berhampiran LRT/MRT di Setapak, Wangsa Maju, Ampang & Lembah Klang lengkap dengan kiraan deposit 2+1+0.5 dan perjanjian sewa rasmi LHDN.",
+    alternates: {
+      canonical: `${SITE_CONFIG.url}/sewa`,
+    },
+    robots: hasFilterParams
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
+    openGraph: {
+      title: "Rumah & Kondominium Untuk Disewa KL & Selangor | NextProp4U",
+      description:
+        "Unit sewaan terpilih di koridor LRT/MRT KL & Selangor lengkap dengan kiraan deposit 2+1+0.5 dan stamping LHDN.",
+      url: `${SITE_CONFIG.url}/sewa`,
+      type: "website",
+      locale: "ms_MY",
+      siteName: "NextProp4U",
+    },
+  };
+}
+
+export default async function SewaDirectoryPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const areaParam = typeof params.area === "string" ? params.area : "all";
+  const queryParam = typeof params.q === "string" ? params.q : "";
+  const maxPriceParam =
+    typeof params.max_price === "string" ? Number(params.max_price) || 0 : 0;
+
   const { listings, isLiveSource } = await getPublishedListings(
     {},
     { allowSampleFallback: true }
@@ -72,10 +109,31 @@ export default async function SewaDirectoryPage() {
             </p>
           </div>
 
+          {/* Quick Rental Corridor Pills */}
+          <div className="flex flex-wrap items-center gap-2 mb-8">
+            <span className="text-xs font-semibold text-[var(--color-muted)] inline-flex items-center gap-1 mr-1">
+              <MapPin className="w-3.5 h-3.5" />
+              Koridor Sewa Popular:
+            </span>
+            {KLANG_VALLEY_CORRIDORS.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/sewa/kawasan/${c.slug}`}
+                className="px-3 py-1 rounded-full text-xs bg-[var(--color-paper-hi)] border border-[var(--color-rule)] hover:border-slate-900 text-[var(--color-ink)] transition-colors"
+              >
+                Sewa {c.name}
+              </Link>
+            ))}
+          </div>
+
           <div className="mb-16">
             <ListingDirectoryClient
+              key={`rent|${areaParam}|${queryParam}|${maxPriceParam}`}
               initialListings={listings}
               defaultPurpose="rent"
+              defaultArea={areaParam}
+              defaultQuery={queryParam}
+              defaultMaxPrice={maxPriceParam}
               isLiveSource={isLiveSource}
             />
           </div>

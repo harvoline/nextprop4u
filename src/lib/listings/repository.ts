@@ -267,9 +267,12 @@ export async function getSimilarListings(
   return [...sameArea, ...otherAreas].slice(0, limit);
 }
 
-export async function getLiveListingsCountForArea(areaName: string): Promise<number> {
+export async function getLiveListingsCountForArea(
+  areaName: string,
+  purpose?: "sale" | "rent"
+): Promise<number> {
   const { listings, isLiveSource } = await getPublishedListings(
-    { area: areaName },
+    { area: areaName, ...(purpose ? { purpose } : {}) },
     { allowSampleFallback: false }
   );
   return isLiveSource ? listings.length : 0;

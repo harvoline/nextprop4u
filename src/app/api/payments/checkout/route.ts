@@ -86,6 +86,29 @@ export async function POST(request: Request) {
       verifiedListingId = ownedListing.id;
     }
 
+    if (pkg.code === "spotlight_14d" && !verifiedListingId) {
+      return NextResponse.json(
+        {
+          error:
+            "Pas Spotlight RM 29 memerlukan pilihan unit hartanah milik anda. Sila senaraikan unit di /publish terlebih dahulu.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Ensure a matching public.profiles row exists to satisfy orders.user_id FK
+    await serviceClient.from("profiles").upsert(
+      {
+        id: authData.user.id,
+        full_name:
+          typeof body.payer_name === "string" && body.payer_name.trim()
+            ? body.payer_name.trim().slice(0, 120)
+            : authData.user.email.split("@")[0] || "Pengguna NextProp4U",
+        email: authData.user.email,
+      },
+      { onConflict: "id", ignoreDuplicates: true }
+    );
+
     const { data: order, error: orderErr } = await serviceClient
       .from("orders")
       .insert({
@@ -135,7 +158,25 @@ export async function POST(request: Request) {
     });
 
     const gwJson = (await gwRes.json()) as { id?: string; url?: string };
-    if (!gwRes.ok || !gwJson.id || !gwJson.url) {
+    let validBillplzUrl = false;
+    if (gwJson.url) {
+      try {
+        const u = new URL(gwJson.url);
+        validBillplzUrl =
+          u.protocol === "https:" &&
+          !u.username &&
+          !u.password &&
+          !u.port &&
+          (u.hostname === "www.billplz.com" ||
+            u.hostname === "billplz.com" ||
+            u.hostname === "www.billplz-sandbox.com" ||
+            u.hostname === "billplz-sandbox.com");
+      } catch {
+        validBillplzUrl = false;
+      }
+    }
+
+    if (!gwRes.ok || !gwJson.id || !gwJson.url || !validBillplzUrl) {
       await serviceClient
         .from("orders")
         .update({ status: "failed", updated_at: new Date().toISOString() })

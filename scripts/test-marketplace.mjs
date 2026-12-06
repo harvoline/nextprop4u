@@ -239,3 +239,55 @@ test("robots.ts exposes ad feeds while disallowing private APIs broadly", () => 
   assert.ok(robotsCode.includes("/api/feeds/"), "robots.ts must allow /api/feeds/");
   assert.ok(robotsCode.includes('"/api/"'), "robots.ts must disallow /api/ broadly without enumerating internal routes");
 });
+
+test("SEO Lifecycle: /sewa/kawasan/[area] gates thin pages and /hartanah/[slug] escapes JSON-LD & 301-redirects closed units after 90 days", () => {
+  const rentCorridor = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "sewa", "kawasan", "[area]", "page.tsx"),
+    "utf8"
+  );
+  const detailPage = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "hartanah", "[slug]", "page.tsx"),
+    "utf8"
+  );
+  assert.ok(rentCorridor.includes("liveRentCount >= 3"), "Rental corridor must noindex when < 3 live rentals");
+  assert.ok(detailPage.includes('replace(/</g, "\\\\u003c")'), "Detail page JSON-LD must escape < to prevent stored XSS");
+  assert.ok(detailPage.includes("permanentRedirect"), "Detail page must permanently redirect sold/rented listings after 90 days");
+  assert.ok(detailPage.includes("isClosed ? 6 : 3"), "Closed detail pages must render 6 spillover similar units");
+});
+
+test("Billplz checkout UI, checkout route & my-status endpoint enforce RLS, listing_id requirement, and host validation", () => {
+  const statusCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "payments", "my-status", "route.ts"),
+    "utf8"
+  );
+  const checkoutCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "payments", "checkout", "route.ts"),
+    "utf8"
+  );
+  const clientCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "components", "payments", "AdPackageCheckoutClient.tsx"),
+    "utf8"
+  );
+  assert.ok(statusCode.includes('.eq("user_id", authData.user.id)'), "my-status must scope order reads to signed-in user");
+  assert.ok(!statusCode.includes("createServiceSupabaseClient"), "my-status must query via RLS-enforced userClient");
+  assert.ok(statusCode.includes("private, no-store"), "my-status must not be cached");
+  assert.ok(checkoutCode.includes('pkg.code === "spotlight_14d" && !verifiedListingId'), "Spotlight RM29 must require an owned listing_id");
+  assert.ok(clientCode.includes("isSafeBillplzCheckoutUrl"), "Checkout UI must validate Billplz redirect hostname");
+  assert.ok(clientCode.includes("/api/payments/checkout"), "Checkout UI must invoke /api/payments/checkout");
+});
+
+test("Upload checks SHA-256 duplicates and admin PATCH enforces UUID/status allowlist + 60-day renewal", () => {
+  const uploadCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "admin", "upload", "route.ts"),
+    "utf8"
+  );
+  const patchCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "admin", "listings", "[id]", "route.ts"),
+    "utf8"
+  );
+  assert.ok(uploadCode.includes("sha256_hash"), "Upload must check SHA-256 hash for duplicate photos");
+  assert.ok(uploadCode.includes("Object.hasOwn(ALLOWED_TYPES"), "Upload must guard MIME lookup with Object.hasOwn");
+  assert.ok(patchCode.includes("UUID_REGEX"), "Admin PATCH/DELETE must validate UUID parameter");
+  assert.ok(patchCode.includes("ALLOWED_STATUSES"), "Admin PATCH must validate status allowlist");
+  assert.ok(patchCode.includes("renew_60_days"), "Admin PATCH must support 60-day listing renewal");
+});

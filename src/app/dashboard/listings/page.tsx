@@ -44,6 +44,10 @@ interface AdminListingRow {
   views_count: number;
   whatsapp_clicks: number;
   cover_image_url: string | null;
+  agent_name?: string | null;
+  agent_ren_no?: string | null;
+  agency_name?: string | null;
+  expires_at?: string | null;
   created_at: string;
 }
 
@@ -157,6 +161,10 @@ export default function AdminListingsPage() {
     setLoading(true);
     try {
       const res = await fetch("/api/admin/listings", { cache: "no-store" });
+      if (res.status === 401) {
+        setMigrationWarning("Sesi admin tamat tempoh atau tiada akses. Sila log masuk semula di /login.");
+        return;
+      }
       const json = (await res.json()) as {
         configured?: boolean;
         migrationRequired?: boolean;
@@ -212,6 +220,7 @@ export default function AdminListingsPage() {
         public_url?: string;
         r2_key?: string;
         sha256_hash?: string;
+        duplicate_warning?: { exists: boolean; existing_listing_id?: string };
         error?: string;
       };
 
@@ -220,21 +229,26 @@ export default function AdminListingsPage() {
         return;
       }
 
-      setUploadedMedia((prev) => {
-        const next = [
-          ...prev,
-          {
-            public_url: json.public_url!,
-            r2_key: json.r2_key || "",
-            sha256_hash: json.sha256_hash || "",
-          },
-        ];
-        if (prev.length === 0) {
-          setCoverImageUrl(json.public_url!);
-        }
-        return next;
-      });
-      setStatusMsg("Gambar WebP berjaya dimampatkan dan dimuat naik ke Cloudflare R2!");
+      const wasEmpty = uploadedMedia.length === 0;
+      setUploadedMedia((prev) => [
+        ...prev,
+        {
+          public_url: json.public_url!,
+          r2_key: json.r2_key || "",
+          sha256_hash: json.sha256_hash || "",
+        },
+      ]);
+      if (wasEmpty) {
+        setCoverImageUrl(json.public_url!);
+      }
+      if (json.duplicate_warning?.exists) {
+        setFormError(
+          `Amaran Duplikat (SHA-256): Gambar yang sama telah wujud pada unit lain (ID: ${json.duplicate_warning.existing_listing_id?.slice(0, 8)}). Sila pastikan gambar ini sah digunakan.`
+        );
+        setStatusMsg(null);
+      } else {
+        setStatusMsg("Gambar WebP berjaya dimampatkan dan dimuat naik ke Cloudflare R2!");
+      }
     } catch (err) {
       setFormError(err instanceof Error ? err.message : "Gagal memproses gambar.");
     } finally {
@@ -310,42 +324,97 @@ export default function AdminListingsPage() {
   };
 
   const toggleFeatured = async (row: AdminListingRow) => {
-    await fetch(`/api/admin/listings/${row.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ is_featured: !row.is_featured }),
-    });
-    await loadData();
+    setFormError(null);
+    try {
+      const res = await fetch(`/api/admin/listings/${row.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ is_featured: !row.is_featured }),
+      });
+      if (!res.ok) {
+        setFormError("Gagal mengemas kini status Pilihan Utama.");
+        return;
+      }
+      await loadData();
+    } catch {
+      setFormError("Ralat sambungan semasa mengemas kini Pilihan Utama.");
+    }
   };
 
-  const updateStatus = async (id: string, status: string) => {
-    await fetch(`/api/admin/listings/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
-    await loadData();
+  const updateStatus = async (id: string, status: string, reason?: string) => {
+    setFormError(null);
+    try {
+      const res = await fetch(`/api/admin/listings/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status, ...(reason ? { moderation_reason: reason } : {}) }),
+      });
+      if (!res.ok) {
+        setFormError("Gagal mengemas kini status hartanah.");
+        return;
+      }
+      await loadData();
+    } catch {
+      setFormError("Ralat sambungan semasa mengemas kini status.");
+    }
   };
+
+  const renewListing60Days = async (id: string) => {
+    setFormError(null);
+    try {
+      const res = await fetch(`/api/admin/listings/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ renew_60_days: true }),
+      });
+      if (!res.ok) {
+        setFormError("Gagal melanjutkan tempoh aktif unit.");
+        return;
+      }
+      setStatusMsg("Tempoh aktif unit dilanjutkan +60 hari (status: Published)!");
+      await loadData();
+    } catch {
+      setFormError("Ralat sambungan semasa melanjutkan tempoh aktif.");
+    }
+  };
+
+  const pendingListings = listings.filter((l) => l.status === "pending_review");
 
   const updateLeadStage = async (id: string, stage: string) => {
-    const res = await fetch(`/api/admin/leads/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ stage }),
-    });
-    if (res.ok) {
+    setFormError(null);
+    try {
+      const res = await fetch(`/api/admin/leads/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stage }),
+      });
+      if (!res.ok) {
+        setFormError("Gagal mengemas kini peringkat lead.");
+        return;
+      }
       const json = (await res.json()) as { meta_capi_dispatched?: boolean };
       if (json.meta_capi_dispatched) {
         setStatusMsg("Peringkat lead dikemas kini & event Offline Conversion dihantar ke Meta CAPI!");
       }
+      await loadData();
+    } catch {
+      setFormError("Ralat sambungan semasa mengemas kini lead.");
     }
-    await loadData();
   };
 
   const handleDelete = async (id: string) => {
     if (!window.confirm("Padam senarai hartanah ini secara kekal?")) return;
-    await fetch(`/api/admin/listings/${id}`, { method: "DELETE" });
-    await loadData();
+    setFormError(null);
+    try {
+      const res = await fetch(`/api/admin/listings/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        setFormError("Gagal memadam senarai hartanah.");
+        return;
+      }
+      await loadData();
+    } catch {
+      setFormError("Ralat sambungan semasa memadam hartanah.");
+    }
   };
 
   const copyFeedUrl = (url: string) => {
@@ -433,6 +502,48 @@ export default function AdminListingsPage() {
           </div>
         )}
 
+        {pendingListings.length > 0 && (
+          <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs space-y-2.5">
+            <div className="font-semibold flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-amber-700" />
+              Barisan Moderasi LPPEH: {pendingListings.length} Unit Menunggu Semakan (/publish)
+            </div>
+            <div className="space-y-2">
+              {pendingListings.slice(0, 6).map((item) => (
+                <div
+                  key={item.id}
+                  className="p-2.5 rounded-lg bg-white/90 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                >
+                  <div>
+                    <div className="font-semibold text-[var(--color-ink)]">{item.title}</div>
+                    <div className="text-[11px] text-[var(--color-muted)]">
+                      {item.area} · {formatPriceMyr(item.price_myr, item.purpose)} ·{" "}
+                      {item.agent_name || "Pemilik"} {item.agent_ren_no ? `(${item.agent_ren_no})` : ""}
+                      {item.agency_name ? ` · ${item.agency_name}` : ""}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => void updateStatus(item.id, "published", "LPPEH & photo verified by admin")}
+                      className="px-2.5 py-1 rounded bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold border-0 cursor-pointer"
+                    >
+                      Luluskan &amp; Siar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void updateStatus(item.id, "rejected", "Incomplete LPPEH details or invalid listing")}
+                      className="px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-semibold border border-rose-200 cursor-pointer"
+                    >
+                      Tolak
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {reports.length > 0 && (
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 text-xs space-y-1.5">
             <div className="font-semibold flex items-center gap-1.5">
@@ -448,6 +559,7 @@ export default function AdminListingsPage() {
                       <Link
                         href={`/hartanah/${matched.slug}`}
                         target="_blank"
+                        rel="noopener noreferrer"
                         className="font-semibold underline text-rose-950 hover:text-rose-700"
                       >
                         {matched.title}
@@ -543,8 +655,21 @@ export default function AdminListingsPage() {
                       <td className="py-3 pl-3 text-right whitespace-nowrap space-x-2">
                         <button
                           type="button"
+                          onClick={() => void renewListing60Days(row.id)}
+                          title="Lanjutkan tempoh aktif +60 hari"
+                          className={`px-2 py-1 rounded border text-[11px] font-semibold cursor-pointer ${
+                            row.status === "expired"
+                              ? "bg-emerald-700 border-emerald-700 text-white"
+                              : "bg-[var(--color-paper)] border-[var(--color-rule)] text-[var(--color-ink-2)] hover:border-slate-900"
+                          }`}
+                        >
+                          +60h
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => void toggleFeatured(row)}
                           title="Toggle Pilihan Utama"
+                          aria-label={`Toggle Pilihan Utama untuk ${row.title}`}
                           className={`p-1.5 rounded border cursor-pointer ${
                             row.is_featured
                               ? "bg-amber-100 border-amber-400 text-amber-800"
@@ -556,6 +681,9 @@ export default function AdminListingsPage() {
                         <Link
                           href={`/hartanah/${row.slug}`}
                           target="_blank"
+                          rel="noopener noreferrer"
+                          title="Lihat halaman awam"
+                          aria-label={`Lihat halaman awam ${row.title}`}
                           className="inline-flex p-1.5 rounded border border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink)]"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -563,6 +691,8 @@ export default function AdminListingsPage() {
                         <button
                           type="button"
                           onClick={() => void handleDelete(row.id)}
+                          title="Padam hartanah"
+                          aria-label={`Padam ${row.title}`}
                           className="p-1.5 rounded border border-rose-200 bg-rose-50 text-rose-700 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />

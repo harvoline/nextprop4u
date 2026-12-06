@@ -5,6 +5,14 @@ import Link from "next/link";
 import { createClient } from "../../lib/supabase/client";
 import { BrandMark } from "../../components/BrandMark";
 
+function getSafeRedirect(raw: string | null): string {
+  if (!raw) return "/dashboard";
+  if (raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\")) {
+    return raw;
+  }
+  return "/dashboard";
+}
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,7 +48,7 @@ export default function LoginPage() {
           setLoading(false);
           setMessage(null);
         } else if (data.session) {
-          const redirectTo = params.get("redirectTo") || "/dashboard";
+          const redirectTo = getSafeRedirect(params.get("redirectTo"));
           window.location.href = redirectTo;
         }
       });
@@ -51,7 +59,7 @@ export default function LoginPage() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (session && (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")) {
-        const redirectTo = params.get("redirectTo") || "/dashboard";
+        const redirectTo = getSafeRedirect(params.get("redirectTo"));
         window.location.href = redirectTo;
       }
     });
@@ -68,16 +76,11 @@ export default function LoginPage() {
     setMessage(null);
 
     const normalizedEmail = email.trim().toLowerCase();
-    const allowedEmails = [
-      "mohd.norafif@gmail.com",
-      ...(process.env.NEXT_PUBLIC_ADMIN_EMAIL ? [process.env.NEXT_PUBLIC_ADMIN_EMAIL.toLowerCase()] : []),
-    ];
-
-    if (!allowedEmails.includes(normalizedEmail)) {
-      setLoading(false);
-      setError("Akses disekat: Portal CRM ini dikhaskan untuk Muhammad Norafif (NextProp4U) sahaja.");
-      return;
-    }
+    const params =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : new URLSearchParams();
+    const redirectTo = getSafeRedirect(params.get("redirectTo"));
 
     try {
       const supabase = createClient();
@@ -86,7 +89,7 @@ export default function LoginPage() {
           email: normalizedEmail,
           options: {
             shouldCreateUser: true,
-            emailRedirectTo: `${window.location.origin}/auth/callback?redirectTo=/dashboard`,
+            emailRedirectTo: `${window.location.origin}/auth/callback?redirectTo=${encodeURIComponent(redirectTo)}`,
           },
         });
         if (otpError) throw otpError;
@@ -97,7 +100,7 @@ export default function LoginPage() {
           password,
         });
         if (pwdError) throw pwdError;
-        window.location.href = "/dashboard";
+        window.location.href = redirectTo;
       }
     } catch (err: unknown) {
       let msg = err instanceof Error ? err.message : null;

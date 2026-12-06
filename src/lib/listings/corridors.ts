@@ -95,3 +95,17 @@ export function findCorridorBySlug(slug: string): CorridorInfo | undefined {
 export function areaToCorridorSlug(area: string): string {
   return area.trim().toLowerCase().replace(/\s+/g, "-");
 }
+
+/** Shared corridor predicate used consistently by repository counts and sitemap generation. */
+export function matchesCorridor(
+  listing: { area: string; city?: string; state?: string },
+  corridorName: string
+): boolean {
+  const needle = corridorName.trim().toLowerCase();
+  if (!needle) return false;
+  return (
+    listing.area.toLowerCase().includes(needle) ||
+    (listing.city ? listing.city.toLowerCase().includes(needle) : false) ||
+    (listing.state ? listing.state.toLowerCase().includes(needle) : false)
+  );
+}

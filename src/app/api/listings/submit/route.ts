@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
-import { createServiceSupabaseClient } from "../../../../lib/supabase/server";
+import {
+  createServerSupabaseClient,
+  createServiceSupabaseClient,
+} from "../../../../lib/supabase/server";
 import { SITE_CONFIG, buildDirectWhatsAppUrl } from "../../../../lib/config";
 import {
   DEFAULT_LISTING_IMAGE,
@@ -188,6 +191,25 @@ export async function POST(request: Request) {
 
     const supabase = createServiceSupabaseClient();
     let listingId: string | null = null;
+    let publisherId: string | null = null;
+
+    // Attach authenticated publisher_id if the submitter is signed in (enables self-serve RM 29 Spotlight checkout)
+    const userClient = await createServerSupabaseClient();
+    if (userClient && supabase) {
+      const { data: authData } = await userClient.auth.getUser();
+      if (authData.user?.id) {
+        publisherId = authData.user.id;
+        await supabase.from("profiles").upsert(
+          {
+            id: authData.user.id,
+            full_name: contactName,
+            email: authData.user.email || null,
+            whatsapp_e164: contactPhone,
+          },
+          { onConflict: "id", ignoreDuplicates: true }
+        );
+      }
+    }
 
     if (supabase) {
       // Strictly force pending_review and is_featured=false server-side (admin moderation required)
@@ -195,6 +217,7 @@ export async function POST(request: Request) {
         .from("listings")
         .insert({
           slug,
+          publisher_id: publisherId,
           purpose,
           status: "pending_review",
           title,
