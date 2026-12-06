@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { AttributionCapture } from "../components/AttributionCapture";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nextprop4u.com"),
-  title: "Ejen Hartanah Setapak, Kuala Lumpur & Selangor | Muhammad Norafif (Maxxan Realty)",
+  title: "NextProp4U — Portal Hartanah KL & Selangor & Kalkulator Kewangan Malaysia",
   description:
-    "Perunding Berdaftar Maxxan Realty di Setapak, Kuala Lumpur & Selangor. Khidmat jual, beli dan sewa rumah sub-sale, semakan nilai pasaran JPPH dan kelayakan pinjaman DSR percuma.",
+    "Portal hartanah disahkan di Setapak, Wangsa Maju, Gombak, KL & Selangor lengkap dengan 7 kalkulator pinjaman DSR, kos beli rumah, duti setem MOT, deposit sewa dan MRTA/MLTA.",
   keywords: [
     "ejen hartanah setapak",
     "perunding hartanah setapak",
@@ -99,8 +100,13 @@ export default function RootLayout({
                   "@id": "https://nextprop4u.com/#website",
                   "url": "https://nextprop4u.com",
                   "name": "NextProp4U",
-                  "description": "Perunding Berdaftar Maxxan Realty di Setapak, Kuala Lumpur & Selangor",
+                  "description": "Portal Hartanah KL & Selangor serta 7 Kalkulator Kewangan Hartanah Malaysia",
                   "inLanguage": "ms-MY",
+                  "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": "https://nextprop4u.com/hartanah?q={search_term_string}",
+                    "query-input": "required name=search_term_string",
+                  },
                 },
                 {
           "@type": "ItemList",
@@ -249,7 +255,18 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <AttributionCapture />
         {children}
+        {process.env.NEXT_PUBLIC_GTM_ID && (
+          <Script id="gtm-loader" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${process.env.NEXT_PUBLIC_GTM_ID}');`}
+          </Script>
+        )}
+        {process.env.NEXT_PUBLIC_META_PIXEL_ID && (
+          <Script id="meta-pixel-loader" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${process.env.NEXT_PUBLIC_META_PIXEL_ID}');fbq('track','PageView');`}
+          </Script>
+        )}
         <Script id="hallmark-slots" strategy="afterInteractive">
           {`window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(\`[data-slot="\${k}"]\`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
           document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });`}

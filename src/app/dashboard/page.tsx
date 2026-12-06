@@ -4,7 +4,20 @@ import { useState, useMemo, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "../../lib/supabase/client";
-import portalData from "../../data/portal_data.json";
+
+const EMPTY_PORTAL_DATA = {
+  updated_at: null as string | null,
+  stats: {
+    total_inquiries: 0,
+    total_inventory: 0,
+    total_matches: 0,
+    total_owners: 0,
+  },
+  inventory: [] as any[],
+  inquiries: [] as any[],
+  matches: [] as any[],
+  owner_listings: [] as any[],
+};
 import {
   MessageCircle,
   Copy,
@@ -36,10 +49,10 @@ export default function DashboardPage() {
   const [approach, setApproach] = useState<"A" | "B">("A");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Live Sync state connected to Supabase
-  const [liveData, setLiveData] = useState<any>(portalData);
+  // Live Sync state connected to authenticated Supabase API (never bundled statically)
+  const [liveData, setLiveData] = useState<any>(EMPTY_PORTAL_DATA);
   const [isSyncing, setIsSyncing] = useState(false);
-  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(portalData.updated_at || null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
 
   const fetchLive = useCallback(async () => {
     try {
@@ -310,6 +323,13 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          <Link
+            href="/dashboard/listings"
+            className="text-xs bg-teal-600 hover:bg-teal-500 text-white font-semibold flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] transition"
+          >
+            <Building className="w-3.5 h-3.5" />
+            <span>Urus Hartanah &amp; Leads</span>
+          </Link>
           <button
             onClick={() => fetchLive()}
             disabled={isSyncing}
@@ -814,6 +834,7 @@ export default function DashboardPage() {
         {/* TAB 2: TELEGRAM PROPERTY INVENTORY */}
         {activeTab === "inventory" && (
           <div className="space-y-4">
+            <Link href="/dashboard/telegram" className="btn btn--primary">Cari Klang Valley · 30 hari terkini →</Link>
             {/* Search and Filters */}
             <div className="flex flex-col sm:flex-row items-center gap-2">
               <div className="relative flex-1 w-full">

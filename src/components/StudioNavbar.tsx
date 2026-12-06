@@ -154,9 +154,9 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
           }}
         >
           <span>
-            Maxxan Realty:
+            Portal Hartanah NextProp4U:
             <span className="banner-extended">
-              {" "}Perunding Hartanah Setapak, KL (Liputan Kuala Lumpur &amp; Selangor)
+              {" "}Senarai Hartanah Disahkan KL &amp; Selangor &amp; 7 Kalkulator Kewangan
             </span>
             <span className="banner-compact"> KL &amp; Selangor</span>
           </span>
@@ -176,11 +176,14 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
           </Link>
 
           <nav className="nav-links nav-links--desktop" aria-label="Navigasi utama">
-            <Link href="/#koridor" className="nav-link">
-              Kawasan Liputan
+            <Link href="/hartanah" className="nav-link font-semibold">
+              Hartanah
+            </Link>
+            <Link href="/sewa" className="nav-link">
+              Rumah Sewa
             </Link>
             <Link href="/#servis" className="nav-link">
-              Khidmat Hartanah
+              Khidmat
             </Link>
 
             {/* Direct Calculator Dropdown Menu */}
@@ -299,11 +302,18 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
             aria-label="Navigasi mudah alih"
           >
             <Link
-              href="/#koridor"
+              href="/hartanah"
+              className="nav-link font-semibold"
+              onClick={() => setMenuOpen(false)}
+            >
+              Senarai Hartanah (Beli &amp; Sewa)
+            </Link>
+            <Link
+              href="/sewa"
               className="nav-link"
               onClick={() => setMenuOpen(false)}
             >
-              Kawasan Liputan
+              Rumah Sewa KL &amp; Selangor
             </Link>
             <Link
               href="/#servis"

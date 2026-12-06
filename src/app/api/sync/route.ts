@@ -1,144 +1,182 @@
 import { NextResponse } from "next/server";
-import portalData from "../../../data/portal_data.json";
-import fs from "fs";
-import path from "path";
+import {
+  createServiceSupabaseClient,
+  getAuthenticatedAdmin,
+  timingSafeCompare,
+} from "../../../lib/supabase/server";
 
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://tizejwwqpexqocxhzytp.supabase.co";
-const SUPABASE_KEY =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "sb_publishable_zPgaMpmYUzlcB2eNcX-iiw_znNiS0Ky";
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
+function extractBearerToken(request: Request, bodySecret?: string): string | null {
+  const authHeader = request.headers.get("authorization");
+  if (authHeader?.startsWith("Bearer ")) {
+    return authHeader.slice(7).trim();
+  }
+  return typeof bodySecret === "string" && bodySecret.trim().length > 0
+    ? bodySecret.trim()
+    : null;
+}
+
+async function authorizeSyncRequest(request: Request, bodySecret?: string): Promise<boolean> {
+  // 1. Machine-to-machine secret (fail closed if SYNC_API_KEY env var is unset)
+  const expectedSecret = process.env.SYNC_API_KEY;
+  const providedSecret = extractBearerToken(request, bodySecret);
+  if (expectedSecret && providedSecret && timingSafeCompare(providedSecret, expectedSecret)) {
+    return true;
+  }
+
+  // 2. Authenticated Admin Supabase session (for /dashboard UI)
+  const admin = await getAuthenticatedAdmin();
+  return Boolean(admin);
+}
 
 export async function GET(request: Request) {
+  const authorized = await authorizeSyncRequest(request);
+  if (!authorized) {
+    return NextResponse.json(
+      { error: "Unauthorized: Admin session or valid SYNC_API_KEY required." },
+      { status: 401, headers: NO_STORE_HEADERS }
+    );
+  }
+
   const { searchParams } = new URL(request.url);
   const isFull = searchParams.get("full") === "true";
 
-  try {
-    // Attempt to read live state from Supabase portal_state table
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/portal_state?id=eq.latest&select=data,updated_at`,
+  const supabase = createServiceSupabaseClient();
+  if (!supabase) {
+    return NextResponse.json(
       {
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-        },
-        cache: "no-store",
-      }
+        status: "unconfigured",
+        error: "SUPABASE_SERVICE_ROLE_KEY is not configured on the server.",
+        stats: { total_inquiries: 0, total_inventory: 0, total_matches: 0, total_owners: 0 },
+        inventory: [],
+        inquiries: [],
+        matches: [],
+        owner_listings: [],
+      },
+      { status: 503, headers: NO_STORE_HEADERS }
     );
+  }
 
-    if (res.ok) {
-      const rows = await res.json();
-      if (rows && rows.length > 0 && rows[0].data) {
-        const live = rows[0].data;
-        if (isFull) {
-          return NextResponse.json(live, {
-            headers: { "Cache-Control": "no-store, max-age=0" },
-          });
-        }
-        return NextResponse.json(
-          {
-            status: "online",
-            source: "supabase_live",
-            updated_at: live.updated_at || rows[0].updated_at,
-            stats: live.stats,
-            message: "NextProp4U Agent CRM Sync API is live (connected to Supabase).",
-          },
-          { headers: { "Cache-Control": "no-store, max-age=0" } }
-        );
-      }
+  try {
+    const { data, error } = await supabase
+      .from("portal_state")
+      .select("data, updated_at")
+      .eq("id", "latest")
+      .maybeSingle();
+
+    if (error) {
+      return NextResponse.json(
+        { error: "Failed to query portal_state from Supabase." },
+        { status: 502, headers: NO_STORE_HEADERS }
+      );
     }
+
+    const live = (data?.data as Record<string, unknown> | null) ?? {
+      updated_at: null,
+      stats: { total_inquiries: 0, total_inventory: 0, total_matches: 0, total_owners: 0 },
+      inventory: [],
+      inquiries: [],
+      matches: [],
+      owner_listings: [],
+    };
+
+    if (isFull) {
+      return NextResponse.json(live, { headers: NO_STORE_HEADERS });
+    }
+
+    return NextResponse.json(
+      {
+        status: "online",
+        source: "supabase_live",
+        updated_at: live.updated_at || data?.updated_at || null,
+        stats: live.stats,
+        message: "NextProp4U Agent CRM Sync API is live (authenticated).",
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (err) {
-    console.warn("Supabase fetch failed, falling back to static portalData:", err);
+    console.error("[api/sync] GET failed:", err);
+    return NextResponse.json(
+      { error: "Internal server error while reading CRM state." },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
-
-  // Fallback to static portal_data.json
-  if (isFull) {
-    return NextResponse.json(portalData, {
-      headers: { "Cache-Control": "no-store, max-age=0" },
-    });
-  }
-
-  return NextResponse.json(
-    {
-      status: "online",
-      source: "static_bundle",
-      updated_at: portalData.updated_at,
-      stats: portalData.stats,
-      message: "NextProp4U Agent CRM Sync API is live.",
-    },
-    { headers: { "Cache-Control": "no-store, max-age=0" } }
-  );
 }
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const authHeader = request.headers.get("authorization");
-    const secret =
-      body.secret ||
-      (authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null);
+    const body = (await request.json()) as Record<string, unknown>;
+    const bodySecret = typeof body.secret === "string" ? body.secret : undefined;
 
-    const validSecret =
-      process.env.SYNC_API_KEY || "nextprop_sync_secret_afif_2026";
-
-    if (secret !== validSecret) {
+    const authorized = await authorizeSyncRequest(request, bodySecret);
+    if (!authorized) {
       return NextResponse.json(
-        { error: "Unauthorized: Invalid sync secret key" },
-        { status: 401 }
+        { error: "Unauthorized: Invalid sync secret key or admin session." },
+        { status: 401, headers: NO_STORE_HEADERS }
       );
     }
 
-    const { inventory, inquiries, matches, owner_listings } = body;
+    const supabase = createServiceSupabaseClient();
+    if (!supabase) {
+      return NextResponse.json(
+        { error: "Server misconfiguration: SUPABASE_SERVICE_ROLE_KEY is missing." },
+        { status: 503, headers: NO_STORE_HEADERS }
+      );
+    }
+
+    const inventory = Array.isArray(body.inventory) ? body.inventory : [];
+    const inquiries = Array.isArray(body.inquiries) ? body.inquiries : [];
+    const matches = Array.isArray(body.matches) ? body.matches : [];
+    const owner_listings = Array.isArray(body.owner_listings) ? body.owner_listings : [];
 
     const updatedData = {
       updated_at: new Date().toISOString(),
       stats: {
-        total_inquiries: inquiries?.length || portalData.stats.total_inquiries,
-        total_inventory: inventory?.length || portalData.stats.total_inventory,
-        total_matches: matches?.length || portalData.stats.total_matches,
-        total_owners: owner_listings?.length || portalData.stats.total_owners,
+        total_inquiries: inquiries.length,
+        total_inventory: inventory.length,
+        total_matches: matches.length,
+        total_owners: owner_listings.length,
       },
-      inventory: inventory || portalData.inventory,
-      inquiries: inquiries || portalData.inquiries,
-      matches: matches || portalData.matches,
-      owner_listings: owner_listings || portalData.owner_listings,
+      inventory,
+      inquiries,
+      matches,
+      owner_listings,
     };
 
-    // 1. Sync directly to Supabase portal_state table
-    try {
-      await fetch(`${SUPABASE_URL}/rest/v1/portal_state`, {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json",
-          Prefer: "resolution=merge-duplicates",
-        },
-        body: JSON.stringify({
-          id: "latest",
-          data: updatedData,
-          updated_at: updatedData.updated_at,
-        }),
-      });
-    } catch (sbErr) {
-      console.error("Supabase upsert failed:", sbErr);
+    const { error } = await supabase.from("portal_state").upsert(
+      {
+        id: "latest",
+        data: updatedData,
+        updated_at: updatedData.updated_at,
+      },
+      { onConflict: "id" }
+    );
+
+    if (error) {
+      console.error("[api/sync] Supabase upsert error:", error);
+      return NextResponse.json(
+        { error: "Failed to persist CRM sync state." },
+        { status: 502, headers: NO_STORE_HEADERS }
+      );
     }
 
-    // 2. Attempt local write if local filesystem is writable (dev/self-hosted)
-    try {
-      const dataPath = path.join(process.cwd(), "src", "data", "portal_data.json");
-      fs.writeFileSync(dataPath, JSON.stringify(updatedData, null, 2), "utf8");
-    } catch {
-      // Read-only environment like Vercel edge/serverless
-    }
-
-    return NextResponse.json({
-      success: true,
-      message: "Sync completed successfully and saved to Supabase",
-      stats: updatedData.stats,
-      updated_at: updatedData.updated_at,
-    });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Sync failed";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Sync completed successfully and saved to Supabase.",
+        stats: updatedData.stats,
+        updated_at: updatedData.updated_at,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
+  } catch (err) {
+    console.error("[api/sync] POST failed:", err);
+    return NextResponse.json(
+      { error: "Invalid request payload or sync failure." },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 }
