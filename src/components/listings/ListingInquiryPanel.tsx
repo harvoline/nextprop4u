@@ -54,6 +54,15 @@ export function ListingInquiryPanel({
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportReason, setReportReason] = useState("already_sold");
+  const [reportNote, setReportNote] = useState("");
+  const [reportDone, setReportDone] = useState(false);
+  const [reporting, setReporting] = useState(false);
+  const [reportError, setReportError] = useState<string | null>(null);
+  const [reportTurnstileToken, setReportTurnstileToken] = useState("");
+  const [reportTurnstileResetKey, setReportTurnstileResetKey] = useState(0);
+  const turnstileEnabled = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
 
   // Fire Real Estate ViewContent / view_item on mount (syncs with Google Real Estate Feed & Meta Home Catalog)
   useEffect(() => {
@@ -139,6 +148,10 @@ export function ListingInquiryPanel({
       setFormError("Sila tanda persetujuan Notis Privasi PDPA 2024.");
       return;
     }
+    if (turnstileEnabled && !turnstileToken) {
+      setFormError("Sila lengkapkan pengesahan keselamatan anti-bot terlebih dahulu.");
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -193,6 +206,8 @@ export function ListingInquiryPanel({
       setPdpaConsent(false);
     } catch {
       setFormError("Ralat sambungan. Sila klik butang WhatsApp untuk respon pantas.");
+      setTurnstileToken("");
+      setTurnstileResetKey((k) => k + 1);
     } finally {
       setSubmitting(false);
     }
@@ -334,12 +349,14 @@ export function ListingInquiryPanel({
           ) : (
             <form onSubmit={handleFormSubmit} className="space-y-3 text-xs">
               <div>
-                <label className="block font-semibold text-[var(--color-ink)] mb-1">
+                <label htmlFor="inquiry-name" className="block font-semibold text-[var(--color-ink)] mb-1">
                   Nama Penuh *
                 </label>
                 <input
+                  id="inquiry-name"
                   type="text"
                   required
+                  maxLength={120}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="cth: Ahmad Faizal"
@@ -347,12 +364,14 @@ export function ListingInquiryPanel({
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[var(--color-ink)] mb-1">
+                <label htmlFor="inquiry-phone" className="block font-semibold text-[var(--color-ink)] mb-1">
                   Nombor WhatsApp / Telefon *
                 </label>
                 <input
+                  id="inquiry-phone"
                   type="tel"
                   required
+                  maxLength={32}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="cth: 012-345 6789"
@@ -360,11 +379,13 @@ export function ListingInquiryPanel({
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[var(--color-ink)] mb-1">
+                <label htmlFor="inquiry-message" className="block font-semibold text-[var(--color-ink)] mb-1">
                   Tarikh Cadangan / Nota (Pilihan)
                 </label>
                 <textarea
+                  id="inquiry-message"
                   rows={2}
+                  maxLength={1000}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="cth: Berminat viewing hujung minggu ini, ingin semak kelayakan loan sekali."
@@ -434,6 +455,113 @@ export function ListingInquiryPanel({
             Polisi Keselamatan
           </Link>
         </p>
+
+        {/* Anti-Ghost-Listing Report Trigger */}
+        <div className="pt-2 border-t border-[var(--color-rule)]/60">
+          {reportDone ? (
+            <div className="text-[11px] text-emerald-700 font-medium">
+              Laporan diterima. Terima kasih kerana membantu memastikan iklan kekal tepat.
+            </div>
+          ) : !reportOpen ? (
+            <button
+              type="button"
+              onClick={() => setReportOpen(true)}
+              className="text-[11px] text-[var(--color-muted)] hover:text-rose-700 underline bg-transparent border-0 p-0 cursor-pointer"
+            >
+              Unit sudah dijual / laporkan ketidaktepatan iklan
+            </button>
+          ) : (
+            <div className="space-y-2 pt-1">
+              <select
+                aria-label="Sebab laporan iklan"
+                value={reportReason}
+                onChange={(e) => setReportReason(e.target.value)}
+                className="w-full px-2.5 py-1.5 rounded bg-[var(--color-paper)] border border-[var(--color-rule)] text-[11px]"
+              >
+                <option value="already_sold">Unit sudah dijual / disewakan</option>
+                <option value="wrong_price">Harga atau maklumat tidak tepat</option>
+                <option value="duplicate">Iklan berulang / gambar tidak sah</option>
+                <option value="unreachable">Nombor tidak dapat dihubungi</option>
+              </select>
+              <input
+                type="text"
+                aria-label="Nota ringkas laporan (pilihan)"
+                maxLength={200}
+                value={reportNote}
+                onChange={(e) => setReportNote(e.target.value)}
+                placeholder="Nota ringkas (pilihan)"
+                className="w-full px-2.5 py-1.5 rounded bg-[var(--color-paper)] border border-[var(--color-rule)] text-[11px]"
+              />
+              <TurnstileWidget
+                onToken={setReportTurnstileToken}
+                resetKey={reportTurnstileResetKey}
+              />
+              {reportError && (
+                <div className="p-2 rounded bg-rose-50 border border-rose-200 text-rose-800 text-[11px]">
+                  {reportError}
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={reporting}
+                  onClick={async () => {
+                    setReportError(null);
+                    if (turnstileEnabled && !reportTurnstileToken) {
+                      setReportError("Sila lengkapkan pengesahan anti-bot terlebih dahulu.");
+                      return;
+                    }
+                    setReporting(true);
+                    try {
+                      const res = await fetch("/api/listings/report", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          listing_id: listing.id,
+                          reason_key: reportReason,
+                          note: reportNote,
+                          turnstile_token: reportTurnstileToken || undefined,
+                        }),
+                      });
+                      const json = (await res.json().catch(() => ({}))) as {
+                        success?: boolean;
+                        error?: string;
+                      };
+                      if (!res.ok || !json.success) {
+                        setReportError(
+                          json.error || "Gagal menghantar laporan. Sila cuba semula."
+                        );
+                        setReportTurnstileToken("");
+                        setReportTurnstileResetKey((k) => k + 1);
+                        return;
+                      }
+                      setReportDone(true);
+                    } catch {
+                      setReportError("Ralat sambungan. Sila cuba semula sebentar lagi.");
+                      setReportTurnstileToken("");
+                      setReportTurnstileResetKey((k) => k + 1);
+                    } finally {
+                      setReporting(false);
+                    }
+                  }}
+                  className="px-3 py-1 rounded bg-rose-700 hover:bg-rose-800 disabled:opacity-60 disabled:cursor-not-allowed text-white text-[11px] font-semibold border-0 cursor-pointer"
+                >
+                  {reporting ? "Menghantar..." : "Hantar Laporan"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReportOpen(false);
+                    setReportError(null);
+                  }}
+                  className="px-2.5 py-1 rounded border border-[var(--color-rule)] bg-transparent text-[11px] cursor-pointer"
+                >
+                  Batal
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </aside>
   );

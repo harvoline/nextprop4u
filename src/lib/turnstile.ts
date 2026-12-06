@@ -17,6 +17,12 @@ export async function verifyTurnstileToken(
     return { passed: true, enforced: false };
   }
 
+  if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+    console.error(
+      "[turnstile] Configuration mismatch: TURNSTILE_SECRET_KEY is set but NEXT_PUBLIC_TURNSTILE_SITE_KEY is missing."
+    );
+  }
+
   if (!token || !token.trim()) {
     return {
       passed: false,
@@ -50,8 +56,28 @@ export async function verifyTurnstileToken(
       };
     }
 
-    const json = (await res.json()) as { success?: boolean };
+    const json = (await res.json()) as { success?: boolean; hostname?: string };
     if (json.success === true) {
+      if (process.env.NODE_ENV === "production" && json.hostname && process.env.NEXT_PUBLIC_SITE_URL) {
+        try {
+          const expectedHost = new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname.toLowerCase();
+          const actualHost = json.hostname.toLowerCase();
+          const matchesExpected =
+            actualHost === expectedHost ||
+            actualHost === `www.${expectedHost}` ||
+            actualHost.endsWith(".vercel.app");
+          if (!matchesExpected) {
+            console.warn("[turnstile] Hostname mismatch:", actualHost, "expected:", expectedHost);
+            return {
+              passed: false,
+              enforced: true,
+              error: "Pengesahan keselamatan tidak sah bagi domain ini.",
+            };
+          }
+        } catch {
+          // Ignore malformed NEXT_PUBLIC_SITE_URL
+        }
+      }
       return { passed: true, enforced: true };
     }
 

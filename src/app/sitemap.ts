@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublishedListings } from "../lib/listings/repository";
 import { KLANG_VALLEY_CORRIDORS } from "../lib/listings/corridors";
+import { DEVELOPER_PROJECTS } from "../lib/projects/catalog";
 
 export const revalidate = 300;
 
@@ -12,7 +13,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: baseUrl, lastModified: now, changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/hartanah`, lastModified: now, changeFrequency: "daily", priority: 0.95 },
     { url: `${baseUrl}/sewa`, lastModified: now, changeFrequency: "daily", priority: 0.92 },
+    { url: `${baseUrl}/projek-baru`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    ...DEVELOPER_PROJECTS.map((p) => ({
+      url: `${baseUrl}/projek-baru/${p.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
+    { url: `${baseUrl}/semak-nilai-rumah`, lastModified: now, changeFrequency: "monthly", priority: 0.88 },
     { url: `${baseUrl}/publish`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${baseUrl}/cobroke`, lastModified: now, changeFrequency: "monthly", priority: 0.78 },
     { url: `${baseUrl}/iklan`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/kalkulator`, lastModified: now, changeFrequency: "weekly", priority: 0.92 },
     { url: `${baseUrl}/kalkulator/pinjaman-perumahan`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },

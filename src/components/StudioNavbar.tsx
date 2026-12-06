@@ -182,6 +182,12 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
             <Link href="/sewa" className="nav-link">
               Rumah Sewa
             </Link>
+            <Link href="/projek-baru" className="nav-link">
+              Projek Baru
+            </Link>
+            <Link href="/semak-nilai-rumah" className="nav-link">
+              Semak Nilai
+            </Link>
             <Link href="/publish" className="nav-link">
               Senaraikan Unit
             </Link>
@@ -215,7 +221,7 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
 
               {/* High visibility dropdown card */}
               <div
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 w-84 p-2 bg-[var(--color-paper-hi)] rounded-xl shadow-xl border border-[var(--color-rule)] transition-all duration-150 z-50 ${
+                className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[21rem] p-2 bg-[var(--color-paper-hi)] rounded-xl shadow-xl border border-[var(--color-rule)] transition-all duration-150 z-50 ${
                   calcDropdownOpen
                     ? "opacity-100 visible translate-y-0"
                     : "opacity-0 invisible -translate-y-1 pointer-events-none"
@@ -316,11 +322,32 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
               Rumah Sewa KL &amp; Selangor
             </Link>
             <Link
+              href="/projek-baru"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              Projek Perumahan Baharu
+            </Link>
+            <Link
+              href="/semak-nilai-rumah"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              Semak Nilai Rumah (JPPH)
+            </Link>
+            <Link
               href="/publish"
               className="nav-link"
               onClick={() => setMenuOpen(false)}
             >
               Senaraikan Unit (Percuma)
+            </Link>
+            <Link
+              href="/cobroke"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              Rangkaian Co-Broke REN
             </Link>
             <Link
               href="/iklan"

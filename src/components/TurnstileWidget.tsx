@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 declare global {
   interface Window {
@@ -34,11 +34,13 @@ export function TurnstileWidget({ onToken, resetKey = 0 }: TurnstileWidgetProps)
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     if (!siteKey || !containerRef.current) return;
 
     let cancelled = false;
+    setLoadError(false);
 
     const mountWidget = () => {
       if (cancelled || !containerRef.current || !window.turnstile) return;
@@ -54,10 +56,23 @@ export function TurnstileWidget({ onToken, resetKey = 0 }: TurnstileWidgetProps)
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
         theme: "light",
-        callback: (token) => onToken(token),
+        callback: (token) => {
+          setLoadError(false);
+          onToken(token);
+        },
         "expired-callback": () => onToken(""),
-        "error-callback": () => onToken(""),
+        "error-callback": () => {
+          onToken("");
+          setLoadError(true);
+        },
       });
+    };
+
+    const handleScriptError = () => {
+      if (!cancelled) {
+        onToken("");
+        setLoadError(true);
+      }
     };
 
     if (window.turnstile) {
@@ -68,6 +83,7 @@ export function TurnstileWidget({ onToken, resetKey = 0 }: TurnstileWidgetProps)
       );
       if (existing) {
         existing.addEventListener("load", mountWidget, { once: true });
+        existing.addEventListener("error", handleScriptError, { once: true });
       } else {
         const script = document.createElement("script");
         script.src =
@@ -76,6 +92,7 @@ export function TurnstileWidget({ onToken, resetKey = 0 }: TurnstileWidgetProps)
         script.defer = true;
         script.dataset.turnstile = "true";
         script.addEventListener("load", mountWidget, { once: true });
+        script.addEventListener("error", handleScriptError, { once: true });
         document.head.appendChild(script);
       }
     }
@@ -95,5 +112,14 @@ export function TurnstileWidget({ onToken, resetKey = 0 }: TurnstileWidgetProps)
 
   if (!siteKey) return null;
 
-  return <div ref={containerRef} className="my-2" />;
+  return (
+    <div className="my-2">
+      <div ref={containerRef} />
+      {loadError && (
+        <p className="text-[11px] text-rose-700 mt-1 mb-0">
+          Gagal memuatkan pengesahan anti-bot. Sila semak sambungan atau muat semula halaman.
+        </p>
+      )}
+    </div>
+  );
 }

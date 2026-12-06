@@ -36,7 +36,10 @@ export function MastFooter({
           <nav className="mast-links" aria-label="Pautan pantas penutup">
             <Link href="/hartanah">Senarai Hartanah</Link>
             <Link href="/sewa">Rumah Sewa</Link>
+            <Link href="/projek-baru">Projek Baharu</Link>
+            <Link href="/semak-nilai-rumah">Semak Nilai Rumah (JPPH)</Link>
             <Link href="/publish">Senaraikan Unit (Percuma)</Link>
+            <Link href="/cobroke">Rangkaian Co-Broke</Link>
             <Link href="/iklan">Pakej Pengiklanan</Link>
             <Link href="/hartanah/kawasan/setapak">Hartanah Setapak</Link>
             <Link href="/hartanah/kawasan/wangsa-maju">Hartanah Wangsa Maju</Link>

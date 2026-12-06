@@ -172,3 +172,70 @@ test("Google Ads offline conversion export requires authenticated admin", () => 
   assert.ok(exportCode.includes("getAuthenticatedAdmin"), "Offline export must enforce admin auth");
   assert.ok(exportCode.includes("Parameters:TimeZone=+0800"), "Offline export must include MY timezone header");
 });
+
+test("60-day expiry cron fails closed when CRON_SECRET missing and is scheduled in vercel.json", () => {
+  const cronCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "cron", "expire-listings", "route.ts"),
+    "utf8"
+  );
+  assert.ok(cronCode.includes("process.env.CRON_SECRET"), "Cron must read CRON_SECRET from env");
+  assert.ok(cronCode.includes("status: 503"), "Cron must fail closed with 503 when CRON_SECRET unset");
+  assert.ok(cronCode.includes("timingSafeCompare"), "Cron must verify Bearer token with timingSafeCompare");
+  assert.ok(cronCode.includes("status: 401"), "Cron must reject invalid Bearer token with 401");
+
+  const vercelJson = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "vercel.json"), "utf8")
+  );
+  assert.ok(Array.isArray(vercelJson.crons), "vercel.json must define crons array");
+  assert.ok(
+    vercelJson.crons.some((c) => c.path === "/api/cron/expire-listings"),
+    "vercel.json must schedule /api/cron/expire-listings"
+  );
+});
+
+test("Public listing report endpoint enforces allowlisted reasons, Turnstile, UUID guard, and rate limiting", () => {
+  const reportCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "listings", "report", "route.ts"),
+    "utf8"
+  );
+  assert.ok(reportCode.includes("Object.hasOwn(ALLOWED_REASONS"), "Report route must guard prototype lookup with Object.hasOwn");
+  assert.ok(reportCode.includes("verifyTurnstileToken"), "Report route must verify Turnstile token");
+  assert.ok(reportCode.includes("UUID_REGEX"), "Report route must validate UUID before DB lookup");
+  assert.ok(reportCode.includes("isRateLimited"), "Report route must enforce IP rate limiting");
+  assert.ok(reportCode.includes("status: 429"), "Report route must return 429 when rate limited");
+});
+
+test("Lead tracking enforces PDPA & Turnstile PII isolation on non-form channels", () => {
+  const leadsCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "leads", "track", "route.ts"),
+    "utf8"
+  );
+  assert.ok(leadsCode.includes('if (channel === "form")'), "Lead tracking must isolate PII fields inside channel === form");
+  assert.ok(leadsCode.includes("generateSecureLeadRefCode"), "Lead tracking must generate server-side ref codes securely");
+  assert.ok(leadsCode.includes('sourcePage !== "/cobroke"'), "Lead tracking must skip buyer Meta CAPI on B2B co-broke submissions");
+});
+
+test("Seller valuation & co-broke intake forms enforce Turnstile and PDPA consent", () => {
+  const valCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "components", "valuation", "MarketValueEstimator.tsx"),
+    "utf8"
+  );
+  const cbCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "components", "cobroke", "CoBrokeRequestForm.tsx"),
+    "utf8"
+  );
+  assert.ok(valCode.includes("TurnstileWidget"), "MarketValueEstimator must render TurnstileWidget");
+  assert.ok(valCode.includes("pdpaConsent"), "MarketValueEstimator must enforce PDPA consent");
+  assert.ok(cbCode.includes("TurnstileWidget"), "CoBrokeRequestForm must render TurnstileWidget");
+  assert.ok(cbCode.includes("pdpaConsent"), "CoBrokeRequestForm must enforce PDPA consent");
+  assert.ok(cbCode.includes("agreeTerms"), "CoBrokeRequestForm must enforce LPPEH co-broke terms");
+});
+
+test("robots.ts exposes ad feeds while disallowing private APIs broadly", () => {
+  const robotsCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "robots.ts"),
+    "utf8"
+  );
+  assert.ok(robotsCode.includes("/api/feeds/"), "robots.ts must allow /api/feeds/");
+  assert.ok(robotsCode.includes('"/api/"'), "robots.ts must disallow /api/ broadly without enumerating internal routes");
+});

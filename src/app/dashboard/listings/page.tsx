@@ -115,6 +115,9 @@ export default function AdminListingsPage() {
   const [tab, setTab] = useState<"listings" | "create" | "leads" | "feeds">("listings");
   const [listings, setListings] = useState<AdminListingRow[]>([]);
   const [leads, setLeads] = useState<AdminLeadRow[]>([]);
+  const [reports, setReports] = useState<
+    Array<{ id: string; listing_id: string; reason: string | null; created_at: string }>
+  >([]);
   const [loading, setLoading] = useState(true);
   const [migrationWarning, setMigrationWarning] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -160,6 +163,7 @@ export default function AdminListingsPage() {
         error?: string;
         listings?: AdminListingRow[];
         leads?: AdminLeadRow[];
+        reports?: Array<{ id: string; listing_id: string; reason: string | null; created_at: string }>;
       };
 
       if (!json.configured || json.migrationRequired) {
@@ -173,6 +177,7 @@ export default function AdminListingsPage() {
 
       setListings(json.listings || []);
       setLeads(json.leads || []);
+      setReports(json.reports || []);
     } catch {
       setMigrationWarning("Gagal menyambung ke /api/admin/listings.");
     } finally {
@@ -425,6 +430,36 @@ export default function AdminListingsPage() {
           <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             {statusMsg}
+          </div>
+        )}
+
+        {reports.length > 0 && (
+          <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 text-xs space-y-1.5">
+            <div className="font-semibold flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4 text-rose-700" />
+              {reports.length} Laporan Pengguna Aktif (Unit Sudah Dijual / Ketidaktepatan)
+            </div>
+            <ul className="m-0 pl-5 space-y-1 list-disc">
+              {reports.slice(0, 5).map((r) => {
+                const matched = listings.find((l) => l.id === r.listing_id);
+                return (
+                  <li key={r.id}>
+                    {matched ? (
+                      <Link
+                        href={`/hartanah/${matched.slug}`}
+                        target="_blank"
+                        className="font-semibold underline text-rose-950 hover:text-rose-700"
+                      >
+                        {matched.title}
+                      </Link>
+                    ) : (
+                      <code className="text-[11px]">{r.listing_id.slice(0, 8)}</code>
+                    )}
+                    : {r.reason} ({new Date(r.created_at).toLocaleDateString("ms-MY")})
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         )}
 
