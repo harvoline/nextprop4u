@@ -10,7 +10,6 @@ import {
   HelpCircle,
   Info,
 } from "lucide-react";
-import { MatchingListingsStrip } from "../listings/MatchingListingsStrip";
 
 const WHATSAPP_NUMBER = "601158683907";
 
@@ -404,17 +403,6 @@ export function StampDutyLegalCalculator() {
           </a>
         </div>
       </div>
-
-      {/* Full-Width Dynamic Matching Listings Based on Calculated Property Price */}
-      {calc.price >= 150000 && (
-        <div className="lg:col-span-12">
-          <MatchingListingsStrip
-            purpose="sale"
-            budgetMyr={calc.price}
-            title={`Unit Dijual Sekitar Bajet ${formatRm(calc.price)}`}
-          />
-        </div>
-      )}
     </div>
   );
 }

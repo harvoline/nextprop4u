@@ -1,8 +1,5 @@
-import Link from "next/link";
 import { StudioNavbar } from "../components/StudioNavbar";
-import { PortalHero } from "../components/PortalHero";
-import { PropertyCard } from "../components/listings/PropertyCard";
-import { CalculatorNavCards } from "../components/CalculatorNavCards";
+import { HeroSpecimen } from "../components/HeroSpecimen";
 import { LoanWorkbench } from "../components/LoanWorkbench";
 import { CorridorBento } from "../components/CorridorBento";
 import { ServiceSwitcher } from "../components/ServiceSwitcher";
@@ -10,21 +7,12 @@ import { AdvisoryBand } from "../components/AdvisoryBand";
 import { FaqIndex } from "../components/FaqIndex";
 import { MastFooter } from "../components/MastFooter";
 import { RevealObserver } from "../components/RevealObserver";
-import { getPublishedListings } from "../lib/listings/repository";
-import { buildDirectWhatsAppUrl } from "../lib/config";
-import { ArrowRight, Building2, KeyRound } from "lucide-react";
 
-export const revalidate = 120;
-
-export default async function LandingPage() {
-  const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Hai Afif, saya lihat portal NextProp4U. Saya berminat untuk dapatkan konsultasi hartanah di Kuala Lumpur / Selangor."
-  );
-
-  const { listings, isLiveSource } = await getPublishedListings(
-    { limit: 6 },
-    { allowSampleFallback: true }
-  );
+export default function LandingPage() {
+  const whatsappNumber = "601158683907";
+  const generalWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    "Hai Afif, saya lihat website anda. Saya berminat untuk dapatkan konsultasi hartanah di Kuala Lumpur / Selangor."
+  )}`;
 
   return (
     <div id="top">
@@ -74,82 +62,20 @@ export default async function LandingPage() {
       />
       <RevealObserver />
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
-
       <main id="main">
-        {/* 1. Property-First Portal Hero & Search Bar */}
-        <PortalHero
-          generalWhatsappUrl={generalWhatsappUrl}
-          totalListings={listings.length}
-        />
-
-        {/* 2. Featured Property Listings Grid */}
-        <section className="studio-section--paper py-12 md:py-16 border-b border-[var(--color-rule)]/70">
-          <div className="container">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-teal-800 mb-1.5">
-                  <Building2 className="w-3.5 h-3.5" />
-                  {isLiveSource ? "Hartanah Disahkan Terkini" : "Pilihan Koridor Utama KL & Selangor"}
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl text-[var(--color-ink)] m-0 font-normal">
-                  Hartanah Pilihan Untuk Dijual &amp; Disewa
-                </h2>
-                <p className="text-sm text-[var(--color-ink-2)] mt-1.5 m-0">
-                  Klik mana-mana unit untuk semak anggaran ansuran bulanan, gaji minimum DSR, dan tempah lawatan tapak terus melalui WhatsApp.
-                </p>
-              </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <Link
-                  href="/sewa"
-                  className="px-3.5 py-2 rounded-md border border-[var(--color-rule)] bg-[var(--color-paper-hi)] hover:border-slate-900 text-xs font-semibold text-[var(--color-ink)] inline-flex items-center gap-1.5"
-                >
-                  <KeyRound className="w-3.5 h-3.5" />
-                  Unit Sewa
-                </Link>
-                <Link
-                  href="/hartanah"
-                  className="px-4 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5"
-                >
-                  Lihat Semua Hartanah
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {listings.map((listing) => (
-                <PropertyCard key={listing.id} listing={listing} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Interactive Loan & DSR Quick Workbench */}
+        {/* 1. Hero Section */}
+        <HeroSpecimen generalWhatsappUrl={generalWhatsappUrl} />
+        {/* 2. Calculator moved immediately below Hero per layout specification */}
         <LoanWorkbench />
-
-        {/* 4. Full 7-Calculator Financial Suite */}
-        <section className="studio-section--paper py-6 pb-14">
-          <div className="container">
-            <CalculatorNavCards
-              title="7 Kalkulator Kewangan Hartanah Malaysia"
-              subtitle="Kira kelayakan pinjaman DSR, jumlah tunai beli rumah, duti setem MOT, deposit sewa 2+1+0.5, rental yield dan perbandingan MRTA/MRTT vs MLTA/MLTT."
-            />
-          </div>
-        </section>
-
-        {/* 5. Coverage Corridors */}
+        {/* 3. Coverage Corridors */}
         <CorridorBento whatsappUrl={generalWhatsappUrl} />
-
-        {/* 6. Real Estate Services */}
+        {/* 4. Real Estate Services */}
         <ServiceSwitcher />
-
-        {/* 7. Professional Advisory Band */}
+        {/* 5. Professional Advisory Band */}
         <AdvisoryBand />
-
-        {/* 8. FAQ */}
+        {/* 6. FAQ */}
         <FaqIndex whatsappUrl={generalWhatsappUrl} />
       </main>
-
       <MastFooter whatsappUrl={generalWhatsappUrl} />
     </div>
   );

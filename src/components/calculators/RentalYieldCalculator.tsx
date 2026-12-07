@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { MatchingListingsStrip } from "../listings/MatchingListingsStrip";
 import {
   TrendingUp,
   CheckCircle2,
@@ -357,17 +356,6 @@ export function RentalYieldCalculator() {
           </a>
         </div>
       </div>
-
-      {/* Full-Width Dynamic Matching Investment Listings Based on Target Price */}
-      {calc.price >= 150000 && (
-        <div className="lg:col-span-12">
-          <MatchingListingsStrip
-            purpose="sale"
-            budgetMyr={calc.price}
-            title={`Unit Pelaburan Sekitar Bajet ${formatRm(calc.price)}`}
-          />
-        </div>
-      )}
     </div>
   );
 }

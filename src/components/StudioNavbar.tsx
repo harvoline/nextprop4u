@@ -154,9 +154,9 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
           }}
         >
           <span>
-            Portal Hartanah NextProp4U:
+            Maxxan Realty:
             <span className="banner-extended">
-              {" "}Senarai Hartanah Disahkan KL &amp; Selangor &amp; 7 Kalkulator Kewangan
+              {" "}Perunding Hartanah Setapak, KL (Liputan Kuala Lumpur &amp; Selangor)
             </span>
             <span className="banner-compact"> KL &amp; Selangor</span>
           </span>
@@ -176,20 +176,11 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
           </Link>
 
           <nav className="nav-links nav-links--desktop" aria-label="Navigasi utama">
-            <Link href="/hartanah" className="nav-link font-semibold">
-              Hartanah
+            <Link href="/#koridor" className="nav-link">
+              Kawasan Liputan
             </Link>
-            <Link href="/sewa" className="nav-link">
-              Rumah Sewa
-            </Link>
-            <Link href="/projek-baru" className="nav-link">
-              Projek Baru
-            </Link>
-            <Link href="/semak-nilai-rumah" className="nav-link">
-              Semak Nilai
-            </Link>
-            <Link href="/publish" className="nav-link">
-              Senaraikan Unit
+            <Link href="/#servis" className="nav-link">
+              Khidmat Hartanah
             </Link>
 
             {/* Direct Calculator Dropdown Menu */}
@@ -221,7 +212,7 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
 
               {/* High visibility dropdown card */}
               <div
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[21rem] p-2 bg-[var(--color-paper-hi)] rounded-xl shadow-xl border border-[var(--color-rule)] transition-all duration-150 z-50 ${
+                className={`absolute top-full left-1/2 -translate-x-1/2 mt-1 w-84 p-2 bg-[var(--color-paper-hi)] rounded-xl shadow-xl border border-[var(--color-rule)] transition-all duration-150 z-50 ${
                   calcDropdownOpen
                     ? "opacity-100 visible translate-y-0"
                     : "opacity-0 invisible -translate-y-1 pointer-events-none"
@@ -308,53 +299,11 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
             aria-label="Navigasi mudah alih"
           >
             <Link
-              href="/hartanah"
-              className="nav-link font-semibold"
-              onClick={() => setMenuOpen(false)}
-            >
-              Senarai Hartanah (Beli &amp; Sewa)
-            </Link>
-            <Link
-              href="/sewa"
+              href="/#koridor"
               className="nav-link"
               onClick={() => setMenuOpen(false)}
             >
-              Rumah Sewa KL &amp; Selangor
-            </Link>
-            <Link
-              href="/projek-baru"
-              className="nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              Projek Perumahan Baharu
-            </Link>
-            <Link
-              href="/semak-nilai-rumah"
-              className="nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              Semak Nilai Rumah (JPPH)
-            </Link>
-            <Link
-              href="/publish"
-              className="nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              Senaraikan Unit (Percuma)
-            </Link>
-            <Link
-              href="/cobroke"
-              className="nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              Rangkaian Co-Broke REN
-            </Link>
-            <Link
-              href="/iklan"
-              className="nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              Pakej Pengiklanan
+              Kawasan Liputan
             </Link>
             <Link
               href="/#servis"

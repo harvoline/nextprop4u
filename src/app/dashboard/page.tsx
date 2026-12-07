@@ -323,13 +323,6 @@ export default function DashboardPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/dashboard/listings"
-            className="text-xs bg-teal-600 hover:bg-teal-500 text-white font-semibold flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] transition"
-          >
-            <Building className="w-3.5 h-3.5" />
-            <span>Urus Hartanah &amp; Leads</span>
-          </Link>
           <button
             onClick={() => fetchLive()}
             disabled={isSyncing}
