@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  createServerSupabaseClient,
   createServiceSupabaseClient,
   getAuthenticatedAdmin,
   timingSafeCompare,
@@ -44,12 +45,14 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const isFull = searchParams.get("full") === "true";
 
-  const supabase = createServiceSupabaseClient();
+  // Prefer service-role client (required once RLS deny-all is enabled on portal_state);
+  // fall back to authenticated server client while SUPABASE_SERVICE_ROLE_KEY is not yet set in Vercel.
+  const supabase = createServiceSupabaseClient() ?? (await createServerSupabaseClient());
   if (!supabase) {
     return NextResponse.json(
       {
         status: "unconfigured",
-        error: "SUPABASE_SERVICE_ROLE_KEY is not configured on the server.",
+        error: "Supabase environment variables are not configured on the server.",
         stats: { total_inquiries: 0, total_inventory: 0, total_matches: 0, total_owners: 0 },
         inventory: [],
         inquiries: [],
@@ -119,10 +122,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = createServiceSupabaseClient();
+    const supabase = createServiceSupabaseClient() ?? (await createServerSupabaseClient());
     if (!supabase) {
       return NextResponse.json(
-        { error: "Server misconfiguration: SUPABASE_SERVICE_ROLE_KEY is missing." },
+        { error: "Server misconfiguration: Supabase client is unavailable." },
         { status: 503, headers: NO_STORE_HEADERS }
       );
     }

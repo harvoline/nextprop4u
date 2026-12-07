@@ -53,10 +53,12 @@ export default function DashboardPage() {
   const [liveData, setLiveData] = useState<any>(EMPTY_PORTAL_DATA);
   const [isSyncing, setIsSyncing] = useState(false);
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
   const fetchLive = useCallback(async () => {
     try {
       setIsSyncing(true);
+      setSyncError(null);
       const res = await fetch("/api/sync?full=true", { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();
@@ -64,9 +66,13 @@ export default function DashboardPage() {
           setLiveData(json);
           setLastSyncedAt(json.updated_at || new Date().toISOString());
         }
+      } else {
+        const errJson = await res.json().catch(() => ({}));
+        setSyncError(errJson.error || `Gagal memuatkan data CRM (HTTP ${res.status}).`);
       }
     } catch (err) {
-      console.warn("Live sync error, using cached data:", err);
+      console.warn("Live sync error:", err);
+      setSyncError("Ralat sambungan semasa memuatkan data daripada Supabase.");
     } finally {
       setIsSyncing(false);
     }
@@ -360,6 +366,18 @@ export default function DashboardPage() {
 
       {/* Main Content Area */}
       <main className="max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6">
+        {syncError && (
+          <div className="p-3.5 rounded bg-amber-50 border border-amber-300 text-amber-950 text-xs flex items-center justify-between gap-3">
+            <span>{syncError}</span>
+            <button
+              type="button"
+              onClick={() => void fetchLive()}
+              className="px-2.5 py-1 rounded bg-amber-900 text-white text-[11px] font-semibold cursor-pointer border-0"
+            >
+              Cuba Semula
+            </button>
+          </div>
+        )}
         {/* KPI Summary Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           <div className="sheet p-4 cursor-pointer hover:border-[var(--color-accent)] transition" onClick={() => setActiveTab("leads")}>
