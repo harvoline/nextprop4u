@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function PublishPage() {
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Hai Afif, saya ingin bertanyakan tentang penyenaraian hartanah di portal NextProp4U."
+    "Hai Pasukan NextProp4U, saya ingin bertanyakan tentang penyenaraian hartanah di portal NextProp4U."
   );
 
   return (

@@ -96,7 +96,7 @@ export function RentalYieldCalculator() {
   ]);
 
   const whatsappHref = useMemo(() => {
-    const msg = `Hai Afif, saya membuat semakan Rental Yield di NextProp4U:\n- Nilai Unit: ${formatRm(calc.price)}\n- Kadar Sewa Bulanan: ${formatRm(calc.rent)}\n- Gross Rental Yield: ${calc.grossYield.toFixed(2)}%\n- Net Rental Yield: ${calc.netYield.toFixed(2)}%\n- Aliran Tunai Bersih: ${formatRm(calc.monthlyNetCashflow)} / bln\nBoleh bantu cadangkan projek hartanah berpenyewa tinggi di Setapak / KL / Selangor?`;
+    const msg = `Hai Pasukan NextProp4U, saya membuat semakan Rental Yield di NextProp4U:\n- Nilai Unit: ${formatRm(calc.price)}\n- Kadar Sewa Bulanan: ${formatRm(calc.rent)}\n- Gross Rental Yield: ${calc.grossYield.toFixed(2)}%\n- Net Rental Yield: ${calc.netYield.toFixed(2)}%\n- Aliran Tunai Bersih: ${formatRm(calc.monthlyNetCashflow)} / bln\nBoleh bantu cadangkan projek hartanah berpenyewa tinggi di Setapak / KL / Selangor?`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }, [calc]);
 

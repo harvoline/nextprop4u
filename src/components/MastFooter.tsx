@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_CONFIG, formatAgencyCredential } from "../lib/config";
+import { SITE_CONFIG } from "../lib/config";
 
 interface PhotoCredit {
   label: string;
@@ -23,13 +23,13 @@ export function MastFooter({
         <div className="mast-meta-grid">
           <div className="space-y-1">
             <p className="font-display text-xl text-[var(--color-ink)]">
-              {SITE_CONFIG.name} — Portal Hartanah Malaysia
+              {SITE_CONFIG.name} — {SITE_CONFIG.tagline}
             </p>
             <p className="text-sm text-[var(--color-ink-2)]">
-              {formatAgencyCredential()}
+              Platform carian hartanah subsale, sewaan, projek baharu &amp; rangkaian pengiklanan hartanah Malaysia.
             </p>
             <p className="text-sm text-[var(--color-muted)]">
-              Koridor Utama: Setapak, Wangsa Maju, Gombak, Taman Melawati, Ampang &amp; seluruh KL / Selangor.
+              Liputan Utama: Setapak, Wangsa Maju, Gombak, Taman Melawati, Ampang, Cheras &amp; seluruh Lembah Klang.
             </p>
           </div>
 
@@ -39,8 +39,9 @@ export function MastFooter({
             <Link href="/projek-baru">Projek Baharu</Link>
             <Link href="/semak-nilai-rumah">Semak Nilai Rumah (JPPH)</Link>
             <Link href="/publish">Senaraikan Unit (Percuma)</Link>
+            <Link href="/akaun">Akaun &amp; Urus Iklan</Link>
+            <Link href="/iklan">Pakej Iklan &amp; Tajaan</Link>
             <Link href="/cobroke">Rangkaian Co-Broke</Link>
-            <Link href="/iklan">Pakej Pengiklanan</Link>
             <Link href="/hartanah/kawasan/setapak">Hartanah Setapak</Link>
             <Link href="/hartanah/kawasan/wangsa-maju">Hartanah Wangsa Maju</Link>
             <Link href="/kalkulator">Koleksi 7 Kalkulator</Link>
@@ -50,13 +51,13 @@ export function MastFooter({
             <Link href="/privasi">Dasar Privasi (PDPA 2024)</Link>
             <Link href="/terma">Terma &amp; Polisi LPPEH</Link>
             <a href={`tel:+${SITE_CONFIG.whatsappNumber}`}>{SITE_CONFIG.phoneDisplay}</a>
-            <a href={whatsappUrl}>WhatsApp Konsultasi</a>
+            <a href={whatsappUrl}>Sokongan WhatsApp</a>
           </nav>
         </div>
 
         <div className="mast-legal">
           <p>
-            Perkhidmatan perundingan dan penyenaraian hartanah berdaftar di bawah naungan agensi {SITE_CONFIG.agencyName} selaras dengan Akta 242 (LPPEH).
+            NextProp4U beroperasi sebagai platform penyenaraian hartanah dan alat kalkulator kewangan. Setiap penyenaraian perunding hartanah memaparkan nombor pendaftaran REN/PEA/REA dan firma masing-masing selaras dengan Akta 242 (LPPEH).
           </p>
           <p className="text-xs text-[var(--color-muted)]">
             Hak Cipta © 2026 {SITE_CONFIG.name}. Semua hak terpelihara.

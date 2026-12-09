@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { StudioNavbar } from "../../../components/StudioNavbar";
 import { MastFooter } from "../../../components/MastFooter";
 import { RevealObserver } from "../../../components/RevealObserver";
 import { ListingInquiryPanel } from "../../../components/listings/ListingInquiryPanel";
+import { UnitPhotoGallery } from "../../../components/listings/UnitPhotoGallery";
+import { UnitFinancialCalculator } from "../../../components/listings/UnitFinancialCalculator";
+import { PlatformAdSlot } from "../../../components/ads/PlatformAdSlot";
 import { PropertyCard } from "../../../components/listings/PropertyCard";
 import {
   getListingBySlug,
   getSimilarListings,
 } from "../../../lib/listings/repository";
+import { getActiveAdsForSlot } from "../../../lib/ads/engine";
 import { findCorridorBySlug } from "../../../lib/listings/corridors";
 import {
   PROPERTY_TYPE_LABELS,
@@ -108,15 +111,34 @@ export default async function PropertyDetailPage({
     }
   }
 
-  const similarListings = await getSimilarListings(listing, isClosed ? 6 : 3);
+  const [similarListings, sidebarAds] = await Promise.all([
+    getSimilarListings(listing, isClosed ? 6 : 3),
+    getActiveAdsForSlot(
+      {
+        slot: "listing_sidebar",
+        area: listing.area,
+        purpose: listing.purpose,
+        limit: 1,
+      },
+      { allowHouseFallback: false }
+    ),
+  ]);
   const psf = listing.purpose === "sale" ? formatPsf(listing.price_myr, listing.sqft) : null;
 
-  const galleryExtras = listing.media
-    .filter((img) => img.public_url !== listing.cover_image_url)
-    .slice(0, 4);
+  const galleryImages = [
+    { id: "cover-primary", url: listing.cover_image_url, alt: listing.title },
+    ...listing.media
+      .filter((img) => img.public_url !== listing.cover_image_url)
+      .slice(0, 6)
+      .map((img) => ({
+        id: img.id,
+        url: img.public_url,
+        alt: img.alt_text || listing.title,
+      })),
+  ];
 
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    `Hai Afif, saya berminat dengan unit "${listing.title}" (${formatPriceMyr(
+    `Hai Pasukan NextProp4U, saya berminat dengan unit "${listing.title}" (${formatPriceMyr(
       listing.price_myr,
       listing.purpose
     )}) di ${listing.area}.`
@@ -277,51 +299,13 @@ export default async function PropertyDetailPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
             {/* Left Content Column */}
             <div className="lg:col-span-8 space-y-6">
-              {/* Primary Image Gallery */}
-              <div className="space-y-3">
-                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-900 shadow-md">
-                  <Image
-                    src={listing.cover_image_url}
-                    alt={listing.title}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                    <span className="px-3 py-1 rounded text-xs font-semibold uppercase tracking-wider bg-slate-900/90 text-white">
-                      {listing.purpose === "rent" ? "Untuk Disewa" : "Untuk Dijual"}
-                    </span>
-                    <span className="px-3 py-1 rounded text-xs font-semibold bg-white/95 text-slate-900">
-                      {listing.tenure}
-                    </span>
-                    {listing.bumi_lot && (
-                      <span className="px-3 py-1 rounded text-xs font-semibold bg-emerald-700 text-white">
-                        Bumi Lot
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {galleryExtras.length > 0 && (
-                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                    {galleryExtras.map((img) => (
-                      <div
-                        key={img.id}
-                        className="relative aspect-[4/3] rounded-lg overflow-hidden bg-slate-900 border border-[var(--color-rule)]"
-                      >
-                        <Image
-                          src={img.public_url}
-                          alt={img.alt_text || listing.title}
-                          fill
-                          sizes="25vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+              {/* Interactive Photo Gallery & Lightbox */}
+              <UnitPhotoGallery
+                images={galleryImages}
+                purposeLabel={listing.purpose === "rent" ? "Untuk Disewa" : "Untuk Dijual"}
+                tenure={listing.tenure}
+                bumiLot={listing.bumi_lot}
+              />
 
               {/* Title & Location */}
               <div className="sheet p-6 sm:p-8 bg-[var(--color-paper-hi)] border border-[var(--color-rule)] space-y-5">
@@ -368,7 +352,7 @@ export default async function PropertyDetailPage({
                       <div className="text-sm font-semibold text-[var(--color-ink)]">{listing.parking} Petak</div>
                     </div>
                   </div>
-                  {listing.sqft && (
+                  {listing.sqft != null && listing.sqft > 0 && (
                     <div className="p-3 rounded-lg bg-[var(--color-paper-2)] flex items-center gap-3">
                       <Maximize2 className="w-5 h-5 text-slate-700 shrink-0" />
                       <div>
@@ -427,11 +411,21 @@ export default async function PropertyDetailPage({
                   </div>
                 )}
               </div>
+
+              {/* Embedded Interactive Unit Calculator (Pre-filled with this unit's price) */}
+              <UnitFinancialCalculator listing={listing} />
             </div>
 
-            {/* Right Sticky Conversion & Financial Snapshot Column */}
-            <div className="lg:col-span-4">
-              <ListingInquiryPanel listing={listing} />
+            {/* Right Sticky Conversion, Financial Snapshot & Zone 4 Sidebar Sponsor */}
+            <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-24 self-start">
+              <ListingInquiryPanel listing={listing} sticky={false} />
+              {sidebarAds.ads.length > 0 && (
+                <PlatformAdSlot
+                  slot="listing_sidebar"
+                  ads={sidebarAds.ads}
+                  isLivePaid={sidebarAds.isLivePaid}
+                />
+              )}
             </div>
           </div>
 

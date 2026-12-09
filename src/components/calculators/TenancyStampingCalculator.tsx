@@ -78,7 +78,7 @@ export function TenancyStampingCalculator() {
   }, [rentText, tenureCategory, duplicateCopies, includeAdminFee]);
 
   const whatsappHref = useMemo(() => {
-    const msg = `Hai Afif, saya ingin mematikan setem perjanjian sewa rumah (Tenancy Agreement):\n- Kadar Sewa: ${formatRm(calc.monthlyRent)} / bln\n- Tempoh: ${calc.tenureLabel}\n- Anggaran Duti Setem LHDN: ${formatRm(calc.totalLhdnDuty)}\n- Anggaran Keseluruhan (Termasuk Stamping & Draf): ${formatRm(calc.totalCost)}\nBoleh bantu uruskan perjanjian sewa & semakan stamping LHDN rasmi?`;
+    const msg = `Hai Pasukan NextProp4U, saya ingin mematikan setem perjanjian sewa rumah (Tenancy Agreement):\n- Kadar Sewa: ${formatRm(calc.monthlyRent)} / bln\n- Tempoh: ${calc.tenureLabel}\n- Anggaran Duti Setem LHDN: ${formatRm(calc.totalLhdnDuty)}\n- Anggaran Keseluruhan (Termasuk Stamping & Draf): ${formatRm(calc.totalCost)}\nBoleh bantu uruskan perjanjian sewa & semakan stamping LHDN rasmi?`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }, [calc]);
 

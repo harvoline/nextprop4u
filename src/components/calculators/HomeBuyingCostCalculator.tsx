@@ -285,7 +285,7 @@ export function HomeBuyingCostCalculator() {
   ]);
 
   const whatsappMessage = encodeURIComponent(
-    `Hai Afif, saya nak semak anggaran kos beli rumah:\n` +
+    `Hai Pasukan NextProp4U, saya nak semak anggaran kos beli rumah:\n` +
       `- Harga Rumah: ${formatRm(calc.price)}\n` +
       `- Jenis Hartanah: ${propertyType === "subsale" ? "Subsale (Secondhand)" : "Projek Baru (Undercon)"}\n` +
       `- Kategori Pembeli: ${isFirstHome ? "Rumah Pertama (Pengecualian Duti Setem)" : "Rumah Kedua/Seterusnya"}\n` +
@@ -884,7 +884,7 @@ export function HomeBuyingCostCalculator() {
               Perlukan Bantuan Perancangan Beli Rumah?
             </div>
             <div className="text-sm text-[var(--color-ink)] font-medium">
-              Dapatkan semakan kelayakan pinjaman &amp; nasihat kos pindah milik percuma daripada Muhammad Norafif (Maxxan Realty).
+              Dapatkan semakan kelayakan pinjaman &amp; nasihat kos pindah milik percuma daripada Pasukan Perundingan NextProp4U.
             </div>
           </div>
           <a

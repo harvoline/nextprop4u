@@ -6,11 +6,11 @@ import { createClient } from "../../lib/supabase/client";
 import { BrandMark } from "../../components/BrandMark";
 
 function getSafeRedirect(raw: string | null): string {
-  if (!raw) return "/dashboard";
+  if (!raw) return "/akaun";
   if (raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/\\")) {
     return raw;
   }
-  return "/dashboard";
+  return "/akaun";
 }
 
 export default function LoginPage() {
@@ -133,30 +133,24 @@ export default function LoginPage() {
       <div className="container my-8 sm:my-12">
         <div className="w-full max-w-[440px] mx-auto sheet p-6 sm:p-10">
         <div className="flex flex-col items-center text-center pb-6 mb-6 border-b border-[var(--color-rule)] w-full">
-          {/* Row 1: Image in its own row */}
-          <div className="w-24 h-24 mb-4 rounded-full overflow-hidden border-2 border-[var(--color-accent)] shadow-sm shrink-0">
-            <img
-              src="/images/please_follow_my_picture_and_3de36cdc_2K.jpg"
-              width={2752}
-              height={1536}
-              alt="Muhammad Norafif, Perunding Berdaftar Maxxan Realty"
-              className="w-full h-full object-cover object-top"
-            />
+          {/* Platform Emblem */}
+          <div className="w-16 h-16 mb-4 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md shrink-0">
+            <BrandMark />
           </div>
 
           {/* Row 2: Text in its own row */}
           <div className="w-full flex flex-col items-center text-center">
             <h1
               className="w-full max-w-full font-display text-[var(--text-2xl)] leading-[1.15] text-[var(--color-ink)] text-center mx-auto"
-              style={{ textAlign: "center" }}
+              style={{ textAlign: "center", maxWidth: "none" }}
             >
-              Agent Login &amp; CRM
+              Log Masuk Akaun NextProp4U
             </h1>
             <p
-              className="w-full max-w-[32ch] text-sm text-[var(--color-muted)] mt-1.5 mx-auto text-center"
+              className="w-full max-w-[34ch] text-sm text-[var(--color-muted)] mt-1.5 mx-auto text-center"
               style={{ textAlign: "center" }}
             >
-              Log masuk untuk akses inventori hartanah dan rekod leads
+              Urus senarai hartanah, kempen iklan berbayar, kredit dan profil anda
             </p>
           </div>
         </div>
@@ -240,7 +234,7 @@ export default function LoginPage() {
       </div>
 
       <div className="container text-center text-xs text-[var(--color-muted)] pt-4 border-t border-[var(--color-rule)]">
-        Maxxan Realty Sdn Bhd, Portal Pengurusan Dalaman Perunding Hartanah
+        NextProp4U — Portal Akaun Pengiklan, Pemilik & Perunding Hartanah
       </div>
     </main>
   );

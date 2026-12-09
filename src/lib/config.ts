@@ -4,10 +4,10 @@ export const SITE_CONFIG = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://nextprop4u.com",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "601158683907",
   phoneDisplay: "+6011-5868 3907",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "afif@nextprop4u.com",
-  agencyName: process.env.NEXT_PUBLIC_AGENCY_NAME || "Maxxan Realty Sdn Bhd",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@nextprop4u.com",
+  agencyName: process.env.NEXT_PUBLIC_AGENCY_NAME || "NextProp4U Platform",
   agencyRegNo: process.env.NEXT_PUBLIC_AGENCY_REG_NO || "",
-  defaultAgentName: process.env.NEXT_PUBLIC_DEFAULT_AGENT_NAME || "Muhammad Norafif",
+  defaultAgentName: process.env.NEXT_PUBLIC_DEFAULT_AGENT_NAME || "Pasukan NextProp4U",
   defaultRenNo: process.env.NEXT_PUBLIC_DEFAULT_REN_NO || "",
   r2PublicUrl: (process.env.NEXT_PUBLIC_R2_PUBLIC_URL || "https://img.nextprop4u.com").replace(/\/$/, ""),
   primaryCorridors: [
@@ -24,6 +24,13 @@ export const SITE_CONFIG = {
   ],
 } as const;
 
+export function isStagingEnvironment(): boolean {
+  return (
+    process.env.VERCEL_ENV === "preview" ||
+    process.env.NEXT_PUBLIC_NOINDEX === "true"
+  );
+}
+
 export function getAdminEmails(): string[] {
   const fromEnv = [
     ...(process.env.ADMIN_EMAILS ? process.env.ADMIN_EMAILS.split(",") : []),
@@ -32,7 +39,7 @@ export function getAdminEmails(): string[] {
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
 
-  return Array.from(new Set(["mohd.norafif@gmail.com", ...fromEnv]));
+  return Array.from(new Set(fromEnv));
 }
 
 export function formatAgencyCredential(opts?: {
@@ -44,7 +51,7 @@ export function formatAgencyCredential(opts?: {
 }): string {
   const name = opts?.agentName || SITE_CONFIG.defaultAgentName;
   const ren = opts?.renNo || SITE_CONFIG.defaultRenNo;
-  const designation = opts?.designation || "Perunding Hartanah Berdaftar";
+  const designation = opts?.designation || "Penyenaraian Disahkan NextProp4U";
   const agency = opts?.agencyName || SITE_CONFIG.agencyName;
   const agencyReg = opts?.agencyRegNo || SITE_CONFIG.agencyRegNo;
 
@@ -54,7 +61,7 @@ export function formatAgencyCredential(opts?: {
   } else if (designation) {
     parts.push(`• ${designation}`);
   }
-  if (agency) {
+  if (agency && agency !== "NextProp4U Platform") {
     parts.push(agencyReg ? `${agency} [${agencyReg}]` : agency);
   }
   return parts.join(" · ");

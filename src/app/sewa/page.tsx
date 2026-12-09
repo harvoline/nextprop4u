@@ -5,8 +5,9 @@ import { MastFooter } from "../../components/MastFooter";
 import { RevealObserver } from "../../components/RevealObserver";
 import { ListingDirectoryClient } from "../../components/listings/ListingDirectoryClient";
 import { getPublishedListings } from "../../lib/listings/repository";
+import { getActiveAdsForSlot } from "../../lib/ads/engine";
 import { KLANG_VALLEY_CORRIDORS } from "../../lib/listings/corridors";
-import { SITE_CONFIG, buildDirectWhatsAppUrl } from "../../lib/config";
+import { SITE_CONFIG, buildDirectWhatsAppUrl, isStagingEnvironment } from "../../lib/config";
 import { KeyRound, MapPin } from "lucide-react";
 
 export const revalidate = 120;
@@ -31,9 +32,11 @@ export async function generateMetadata({
     alternates: {
       canonical: `${SITE_CONFIG.url}/sewa`,
     },
-    robots: hasFilterParams
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
+    robots: isStagingEnvironment()
+      ? { index: false, follow: false }
+      : hasFilterParams
+        ? { index: false, follow: true }
+        : { index: true, follow: true },
     openGraph: {
       title: "Rumah & Kondominium Untuk Disewa KL & Selangor | NextProp4U",
       description:
@@ -57,13 +60,21 @@ export default async function SewaDirectoryPage({
   const maxPriceParam =
     typeof params.max_price === "string" ? Number(params.max_price) || 0 : 0;
 
-  const { listings, isLiveSource } = await getPublishedListings(
-    {},
-    { allowSampleFallback: true }
-  );
+  const [{ listings, isLiveSource }, infeedAds] = await Promise.all([
+    getPublishedListings({}, { allowSampleFallback: true }),
+    getActiveAdsForSlot(
+      {
+        slot: "directory_infeed",
+        area: areaParam !== "all" ? areaParam : undefined,
+        purpose: "rent",
+        limit: 1,
+      },
+      { allowHouseFallback: true }
+    ),
+  ]);
 
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Hai Afif, saya sedang mencari rumah / kondominium sewa di Setapak / KL / Selangor."
+    "Hai Pasukan NextProp4U, saya sedang mencari rumah / kondominium sewa di Setapak / KL / Selangor."
   );
 
   return (
@@ -135,6 +146,7 @@ export default async function SewaDirectoryPage({
               defaultQuery={queryParam}
               defaultMaxPrice={maxPriceParam}
               isLiveSource={isLiveSource}
+              infeedAd={infeedAds.ads[0] || null}
             />
           </div>
         </div>

@@ -16,6 +16,8 @@ import {
   PROPERTY_TYPE_LABELS,
 } from "../../lib/listings/types";
 import { SITE_CONFIG, buildDirectWhatsAppUrl } from "../../lib/config";
+import type { PlatformAdCampaign } from "../../lib/ads/catalog";
+import { PlatformAdSlot } from "../ads/PlatformAdSlot";
 import { PropertyCard } from "./PropertyCard";
 
 interface ListingDirectoryClientProps {
@@ -25,6 +27,7 @@ interface ListingDirectoryClientProps {
   defaultQuery?: string;
   defaultMaxPrice?: number;
   isLiveSource: boolean;
+  infeedAd?: PlatformAdCampaign | null;
 }
 
 export function ListingDirectoryClient({
@@ -34,11 +37,13 @@ export function ListingDirectoryClient({
   defaultQuery = "",
   defaultMaxPrice = 0,
   isLiveSource,
+  infeedAd = null,
 }: ListingDirectoryClientProps) {
   const [purpose, setPurpose] = useState<ListingPurpose | "all">(defaultPurpose);
   const [area, setArea] = useState<string>(defaultArea);
   const [propertyType, setPropertyType] = useState<PropertyCategory | "all">("all");
   const [maxPrice, setMaxPrice] = useState<number>(defaultMaxPrice);
+  const infeedAds = useMemo(() => (infeedAd ? [infeedAd] : []), [infeedAd]);
   const [minBeds, setMinBeds] = useState<number>(0);
   const [query, setQuery] = useState<string>(defaultQuery);
   const [sort, setSort] = useState<"featured" | "newest" | "price_asc" | "price_desc">("featured");
@@ -125,7 +130,7 @@ export function ListingDirectoryClient({
   };
 
   const customRequestWhatsapp = buildDirectWhatsAppUrl(
-    `Hai Afif, saya sedang mencari hartanah di NextProp4U:\n- Jenis: ${
+    `Hai Pasukan NextProp4U, saya sedang mencari hartanah di NextProp4U:\n- Jenis: ${
       purpose === "rent" ? "Sewa" : purpose === "sale" ? "Beli" : "Beli / Sewa"
     }\n- Kawasan: ${area === "all" ? "KL / Selangor" : area}\n- Bajet Maksimum: ${
       maxPrice > 0 ? `RM ${maxPrice.toLocaleString("en-MY")}` : "Fleksibel"
@@ -322,10 +327,20 @@ export function ListingDirectoryClient({
         </div>
       </div>
 
-      {/* Results Grid */}
+      {/* Results Grid (with Dedicated In-Feed Sponsored Ad injected cleanly after Listing #3) */}
       {filtered.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((listing) => (
+          {filtered.slice(0, 3).map((listing) => (
+            <PropertyCard key={listing.id} listing={listing} />
+          ))}
+          {infeedAd && infeedAds.length > 0 && (
+            <PlatformAdSlot
+              slot="directory_infeed"
+              ads={infeedAds}
+              isLivePaid={!infeedAd.is_house_preview}
+            />
+          )}
+          {filtered.slice(3).map((listing) => (
             <PropertyCard key={listing.id} listing={listing} />
           ))}
         </div>

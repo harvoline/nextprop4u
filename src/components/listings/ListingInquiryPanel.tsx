@@ -34,8 +34,10 @@ import { TurnstileWidget } from "../TurnstileWidget";
 
 export function ListingInquiryPanel({
   listing,
+  sticky = true,
 }: {
   listing: MarketplaceListing;
+  sticky?: boolean;
 }) {
   const isRent = listing.purpose === "rent";
   const psf = !isRent ? formatPsf(listing.price_myr, listing.sqft) : null;
@@ -214,7 +216,7 @@ export function ListingInquiryPanel({
   };
 
   return (
-    <aside className="space-y-5 lg:sticky lg:top-24">
+    <aside className={`space-y-5 ${sticky ? "lg:sticky lg:top-24" : ""}`}>
       {/* Dark Slate Gradient Hero Price & Financial Snapshot Card */}
       <div
         className="rounded-xl p-6 text-white shadow-xl space-y-4"

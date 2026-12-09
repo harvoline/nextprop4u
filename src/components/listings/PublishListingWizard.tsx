@@ -334,7 +334,7 @@ export function PublishListingWizard() {
                     required
                     value={agencyName}
                     onChange={(e) => setAgencyName(e.target.value)}
-                    placeholder="cth: Maxxan Realty Sdn Bhd"
+                    placeholder="cth: Nama Firma Agensi Hartanah Sdn Bhd"
                     className="w-full px-3 py-2 rounded-md bg-white border border-teal-300"
                   />
                 </div>

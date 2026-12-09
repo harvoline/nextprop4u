@@ -1,23 +1,23 @@
 const PILLARS = [
   {
     num: "01",
-    title: "Perunding Berdaftar Maxxan Realty",
-    desc: "Setiap dokumen penawaran, surat setuju beli dan khidmat rundingan diurus secara profesional di bawah naungan agensi Maxxan Realty Sdn Bhd.",
+    title: "Penyenaraian Disahkan & Patuh LPPEH",
+    desc: "Setiap iklan di NextProp4U melalui semakan moderasi, pengesahan identiti pemilik atau nombor REN/PEA/REA aktif, serta perlindungan anti-duplikat.",
   },
   {
     num: "02",
-    title: "Semakan Nilai Pasaran JPPH",
-    desc: "Penetapan harga rujukan menggunakan data transaksi sebenar Jabatan Penilaian dan Perkhidmatan Harta serta semakan penilai bank.",
+    title: "Rujukan Nilai Pasaran JPPH & DSR",
+    desc: "Pembeli dan pemilik mendapat kejelasan angka sejak awal — daripada had pinjaman DSR dan kos guaman SRO 2023 hinggalah julat harga koridor terkini.",
   },
   {
     num: "03",
-    title: "Rangkaian Pembeli & Ejen COA",
-    desc: "Listing dipadankan bersama rangkaian pembeli sedia ada dan kerjasama rakan ejen (COA) bagi mempercepatkan proses jualan.",
+    title: "Ekosistem Pemilik, REN & Pemaju",
+    desc: "Menghubungkan pembeli rumah pertama, keluarga, pelabur korporat, pemilik rumah langsung, perunding berdaftar dan projek pelancaran baharu di satu platform.",
   },
   {
     num: "04",
-    title: "Koordinasi Bank & Peguam",
-    desc: "Penyelarasan permohonan pinjaman bank serta urusan Perjanjian Jual Beli (S&P / SPA) hingga serahan kunci selesai.",
+    title: "Pengurusan Iklan & Prestasi Telus",
+    desc: "Pengiklan dan perunding boleh mengurus hartanah, memantau paparan serta klik WhatsApp, dan mengaktifkan pas Spotlight atau ruang tajaan terus dari akaun sendiri.",
   },
 ];
 
@@ -30,9 +30,9 @@ export function AdvisoryBand() {
     >
       <div className="container">
         <div className="section-head-split" data-reveal>
-          <h2 id="heading-pendekatan">Data Pasaran Terkini &amp; Khidmat Maxxan Realty</h2>
+          <h2 id="heading-pendekatan">Mengapa Pembeli, Pemilik &amp; Pengiklan Memilih NextProp4U</h2>
           <p className="lead">
-            Setiap dokumen tawaran, rujukan nilai hartanah dan khidmat nasihat diurus secara telus di bawah agensi Maxxan Realty.
+            Platform hartanah moden yang menggabungkan penyenaraian disahkan dengan kejelasan kewangan sebenar sejak klik pertama.
           </p>
         </div>
 

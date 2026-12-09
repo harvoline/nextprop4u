@@ -5,7 +5,10 @@ import { MastFooter } from "../../../components/MastFooter";
 import { RevealObserver } from "../../../components/RevealObserver";
 import { RentalYieldCalculator } from "../../../components/calculators/RentalYieldCalculator";
 import { CalculatorNavCards } from "../../../components/CalculatorNavCards";
+import { CalculatorSponsorSlot } from "../../../components/ads/CalculatorSponsorSlot";
 import { ShieldCheck, TrendingUp, CheckCircle2 } from "lucide-react";
+
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "Kalkulator Rental Yield & Aliran Tunai Sewa Malaysia | NextProp4U",
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
 export default function RentalYieldPage() {
   const whatsappNumber = "601158683907";
   const generalWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hai Afif, saya ingin bertanyakan tentang analisis pulangan sewa (rental yield) dan unit pelaburan di KL / Selangor."
+    "Hai Pasukan NextProp4U, saya ingin bertanyakan tentang analisis pulangan sewa (rental yield) dan unit pelaburan di KL / Selangor."
   )}`;
 
   return (
@@ -85,7 +88,7 @@ export default function RentalYieldPage() {
       "description": "Kira peratusan pulangan sewa kasar (Gross), pulangan bersih (Net), dan baki aliran tunai bulanan selepas tolak kos penyelenggaraan.",
       "author": {
         "@type": "Person",
-        "name": "Muhammad Norafif",
+        "name": "NextProp4U",
         "url": "https://nextprop4u.com"
       }
     }
@@ -181,6 +184,7 @@ export default function RentalYieldPage() {
           {/* Interactive Calculator */}
           <div className="mb-16" data-reveal>
             <RentalYieldCalculator />
+          <CalculatorSponsorSlot calculator="rental-yield" purpose="sale" />
           </div>
 
           {/* Guide Section */}

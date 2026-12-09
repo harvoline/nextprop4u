@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function MarketValuePage() {
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Hai Afif, saya ingin menyemak nilai pasaran semasa JPPH & panel bank untuk hartanah saya di KL / Selangor."
+    "Hai Pasukan NextProp4U, saya ingin menyemak nilai pasaran semasa JPPH & panel bank untuk hartanah saya di KL / Selangor."
   );
 
   return (

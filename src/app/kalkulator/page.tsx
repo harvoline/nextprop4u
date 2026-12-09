@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Kalkulator Hartanah Malaysia 2026 | NextProp4U - Muhammad Norafif",
+  title: "Kalkulator Hartanah Malaysia 2026 | NextProp4U — Portal Hartanah Malaysia",
   description:
     "Koleksi 6 kalkulator hartanah percuma Malaysia: Semak kelayakan pinjaman rumah & DSR, jumlah kos beli rumah (closing costs), duti setem (MOT & SRO 2023), deposit sewa rumah 2+1+0.5, rental yield, dan duti setem tenancy agreement LHDN.",
   alternates: {
@@ -171,7 +171,7 @@ const CALCULATOR_DIRECTORY = [
 export default function CalculatorIndexPage() {
   const whatsappNumber = "601158683907";
   const generalWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hai Afif, saya ingin mendapatkan panduan dan semakan kiraan hartanah di KL / Selangor."
+    "Hai Pasukan NextProp4U, saya ingin mendapatkan panduan dan semakan kiraan hartanah di KL / Selangor."
   )}`;
 
   return (
@@ -306,7 +306,7 @@ export default function CalculatorIndexPage() {
                   Perlukan Semakan Rekod CCRIS / CTOS atau Nilai Pasaran JPPH?
                 </h3>
                 <p className="text-xs sm:text-sm text-[var(--color-ink-2)] mt-2 mb-0 leading-relaxed">
-                  Kiraan kalkulator memberi anggaran indikatif awal. Untuk semakan terperinci margin pinjaman bank sebenar dan nilai pasaran bank bagi hartanah anda di Setapak, KL &amp; Selangor, hubungi Muhammad Norafif secara terus.
+                  Kiraan kalkulator memberi anggaran indikatif awal. Untuk semakan terperinci margin pinjaman bank sebenar dan nilai pasaran bank bagi hartanah anda di Setapak, KL &amp; Selangor, hubungi Pasukan NextProp4U secara terus.
                 </p>
               </div>
               <a

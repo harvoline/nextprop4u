@@ -1,8 +1,21 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getAdminEmails } from "../config";
+import { getAdminEmails, isStagingEnvironment } from "../config";
 
 const PROTECTED_PREFIXES = ["/dashboard", "/api/admin"];
+
+function shouldEmitNoIndexHeader(request: NextRequest): boolean {
+  if (isStagingEnvironment()) return true;
+  const host = (request.headers.get("host") || request.nextUrl.hostname || "").toLowerCase();
+  return host.endsWith(".vercel.app");
+}
+
+function withNoIndexIfStaging(request: NextRequest, response: NextResponse): NextResponse {
+  if (shouldEmitNoIndexHeader(request)) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return response;
+}
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -31,7 +44,7 @@ export async function updateSession(request: NextRequest) {
         status: 503,
       });
     }
-    return supabaseResponse;
+    return withNoIndexIfStaging(request, supabaseResponse);
   }
 
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
@@ -65,7 +78,10 @@ export async function updateSession(request: NextRequest) {
 
   const allowedEmails = getAdminEmails();
   const isAuthorized = Boolean(
-    user?.email && allowedEmails.includes(user.email.toLowerCase())
+    user?.email &&
+      user.email_confirmed_at &&
+      allowedEmails.length > 0 &&
+      allowedEmails.includes(user.email.toLowerCase())
   );
 
   if (isProtectedPath && (!user || !isAuthorized)) {
@@ -91,13 +107,22 @@ export async function updateSession(request: NextRequest) {
       url.search = "";
       return NextResponse.redirect(url);
     }
-    if (isSafeRelative && (rawRedirect.startsWith("/iklan") || rawRedirect.startsWith("/publish"))) {
+    if (
+      isSafeRelative &&
+      (rawRedirect.startsWith("/iklan") ||
+        rawRedirect.startsWith("/publish") ||
+        rawRedirect.startsWith("/akaun"))
+    ) {
       const url = request.nextUrl.clone();
       url.pathname = rawRedirect.split("?")[0];
       url.search = "";
       return NextResponse.redirect(url);
     }
+    const fallbackUrl = request.nextUrl.clone();
+    fallbackUrl.pathname = "/akaun";
+    fallbackUrl.search = "";
+    return NextResponse.redirect(fallbackUrl);
   }
 
-  return supabaseResponse;
+  return withNoIndexIfStaging(request, supabaseResponse);
 }

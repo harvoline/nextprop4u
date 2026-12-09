@@ -172,7 +172,7 @@ export function StampDutyLegalCalculator() {
   }, [priceText, loanPct, isFirstHome, includeLoanDocs]);
 
   const whatsappHref = useMemo(() => {
-    const msg = `Hai Afif, saya membuat semakan Duti Setem & Kos Guaman di NextProp4U:\n- Harga Rumah: ${formatRm(calc.price)}\n- Status: ${isFirstHome ? "Pembeli Rumah Pertama (Pengecualian MOT)" : "Bukan Rumah Pertama"}\n- Anggaran Duti Setem MOT: ${formatRm(calc.motDuty)}\n- Anggaran Kos Guaman (SPA + Loan): ${formatRm(calc.totalLegalFees)}\n- Anggaran Tunai Masuk Diperlukan: ${formatRm(calc.totalInitialCashRequired)}\nBoleh bantu cadangkan peguam panel & semak kelayakan pembelian saya?`;
+    const msg = `Hai Pasukan NextProp4U, saya membuat semakan Duti Setem & Kos Guaman di NextProp4U:\n- Harga Rumah: ${formatRm(calc.price)}\n- Status: ${isFirstHome ? "Pembeli Rumah Pertama (Pengecualian MOT)" : "Bukan Rumah Pertama"}\n- Anggaran Duti Setem MOT: ${formatRm(calc.motDuty)}\n- Anggaran Kos Guaman (SPA + Loan): ${formatRm(calc.totalLegalFees)}\n- Anggaran Tunai Masuk Diperlukan: ${formatRm(calc.totalInitialCashRequired)}\nBoleh bantu cadangkan peguam panel & semak kelayakan pembelian saya?`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }, [calc, isFirstHome]);
 

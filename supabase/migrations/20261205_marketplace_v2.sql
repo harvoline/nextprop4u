@@ -58,10 +58,10 @@ CREATE TABLE IF NOT EXISTS public.listings (
     highlights JSONB NOT NULL DEFAULT '[]'::jsonb,
     cover_image_url TEXT,
     -- LPPEH / BOVAEA Act 242 Mandatory Display Fields
-    agent_name TEXT NOT NULL DEFAULT 'Muhammad Norafif',
+    agent_name TEXT NOT NULL DEFAULT 'Pasukan NextProp4U',
     agent_ren_no TEXT,
     agent_designation TEXT NOT NULL DEFAULT 'Perunding Hartanah Berdaftar',
-    agency_name TEXT NOT NULL DEFAULT 'Maxxan Realty Sdn Bhd',
+    agency_name TEXT NOT NULL DEFAULT 'NextProp4U Platform',
     agency_reg_no TEXT,
     contact_whatsapp TEXT NOT NULL DEFAULT '601158683907',
     owner_consent_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
@@ -190,8 +190,13 @@ CREATE OR REPLACE FUNCTION public.increment_listing_views(p_listing_id UUID)
 RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 BEGIN
+    IF auth.role() IN ('anon', 'authenticated') THEN
+        RAISE EXCEPTION 'Forbidden: service_role required';
+    END IF;
+
     UPDATE public.listings
     SET views_count = views_count + 1
     WHERE id = p_listing_id AND status IN ('published', 'sold', 'rented');
@@ -202,8 +207,13 @@ CREATE OR REPLACE FUNCTION public.increment_listing_whatsapp(p_listing_id UUID)
 RETURNS VOID
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 BEGIN
+    IF auth.role() IN ('anon', 'authenticated') THEN
+        RAISE EXCEPTION 'Forbidden: service_role required';
+    END IF;
+
     UPDATE public.listings
     SET whatsapp_clicks = whatsapp_clicks + 1
     WHERE id = p_listing_id AND status IN ('published', 'sold', 'rented');
@@ -221,10 +231,15 @@ CREATE OR REPLACE FUNCTION public.fulfill_paid_order(
 RETURNS TABLE(fulfilled BOOLEAN, already_paid BOOLEAN)
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
     v_order public.orders%ROWTYPE;
 BEGIN
+    IF auth.role() IN ('anon', 'authenticated') THEN
+        RAISE EXCEPTION 'Forbidden: service_role required';
+    END IF;
+
     SELECT * INTO v_order
     FROM public.orders
     WHERE id = p_order_id
@@ -269,6 +284,15 @@ BEGIN
 END;
 $$;
 
+REVOKE ALL ON FUNCTION public.increment_listing_views(UUID) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.increment_listing_views(UUID) TO service_role;
+
+REVOKE ALL ON FUNCTION public.increment_listing_whatsapp(UUID) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.increment_listing_whatsapp(UUID) TO service_role;
+
+REVOKE ALL ON FUNCTION public.fulfill_paid_order(UUID, INTEGER, TEXT, INTEGER, JSONB) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.fulfill_paid_order(UUID, INTEGER, TEXT, INTEGER, JSONB) TO service_role;
+
 -- ==============================================================================
 -- ROW-LEVEL SECURITY (RLS) POLICIES — STRICT BY DEFAULT
 -- ==============================================================================
@@ -296,9 +320,10 @@ GRANT UPDATE (full_name, whatsapp_e164, updated_at) ON public.profiles TO authen
 CREATE OR REPLACE FUNCTION public.guard_profile_privileged_columns()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SET search_path = pg_catalog, public
 AS $$
 BEGIN
-    IF current_setting('request.jwt.claim.role', true) IS DISTINCT FROM 'service_role' THEN
+    IF auth.role() IN ('anon', 'authenticated') THEN
         IF NEW.role IS DISTINCT FROM OLD.role
            OR NEW.verification_status IS DISTINCT FROM OLD.verification_status
            OR NEW.phone_verified_at IS DISTINCT FROM OLD.phone_verified_at

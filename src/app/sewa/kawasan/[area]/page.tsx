@@ -13,7 +13,7 @@ import {
   getPublishedListings,
   getLiveListingsCountForArea,
 } from "../../../../lib/listings/repository";
-import { SITE_CONFIG, buildDirectWhatsAppUrl } from "../../../../lib/config";
+import { SITE_CONFIG, buildDirectWhatsAppUrl, isStagingEnvironment } from "../../../../lib/config";
 import { KeyRound, Train, Calculator, TrendingUp, ArrowRight } from "lucide-react";
 
 export const revalidate = 300;
@@ -42,7 +42,11 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: canonicalUrl },
-    robots: liveRentCount >= 3 ? { index: true, follow: true } : { index: false, follow: true },
+    robots: isStagingEnvironment()
+      ? { index: false, follow: false }
+      : liveRentCount >= 3
+        ? { index: true, follow: true }
+        : { index: false, follow: true },
     openGraph: {
       title,
       description,
@@ -78,7 +82,7 @@ export default async function RentalCorridorAreaPage({
   );
 
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    `Hai Afif, saya sedang mencari rumah / kondominium sewa di kawasan ${corridor.name}, ${corridor.state}.`
+    `Hai Pasukan NextProp4U, saya sedang mencari rumah / kondominium sewa di kawasan ${corridor.name}, ${corridor.state}.`
   );
 
   return (

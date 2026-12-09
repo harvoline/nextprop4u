@@ -150,10 +150,10 @@ export function AdPackageCheckoutClient() {
   };
 
   const spotlightWaHref = buildDirectWhatsAppUrl(
-    "Hai Afif, saya ingin aktifkan Pas Spotlight (RM29 · bayaran penuh · 14 hari) untuk unit hartanah saya di NextProp4U."
+    "Hai Pasukan NextProp4U, saya ingin aktifkan Pas Spotlight (RM29 · bayaran penuh · 14 hari) untuk unit hartanah saya di NextProp4U."
   );
   const agentProWaHref = buildDirectWhatsAppUrl(
-    "Hai Afif, saya REN berdaftar dan berminat dengan Pas Prabayar Ejen Pro (RM99 · bayaran penuh · 30 hari) di NextProp4U."
+    "Hai Pasukan NextProp4U, saya REN berdaftar dan berminat dengan Pas Prabayar Ejen Pro (RM99 · bayaran penuh · 30 hari) di NextProp4U."
   );
 
   const renderOrderBanner = () => {

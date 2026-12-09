@@ -125,7 +125,7 @@ export function MortgageDsrCalculator() {
   }, [priceText, depositPct, tenureYears, rateText, incomeText, commitText, includeMrtt, includeLoanLegal]);
 
   const whatsappHref = useMemo(() => {
-    const msg = `Hai Afif, saya membuat semakan pinjaman di NextProp4U:\n- Harga Rumah: ${formatRm(calc.price)}\n- Pinjaman (${100 - depositPct}%, ${tenureYears} thn, ${calc.ratePct}%): ${formatRm(calc.loanAmount)}\n- Ansuran Bulanan: ${formatRm(calc.monthlyInstallment)} / bln\n- Pendapatan Bersih: ${formatRm(calc.income)} | Komitmen: ${formatRm(calc.commit)}\n- Skor DSR: ${calc.dsrPct.toFixed(1)}% (${calc.dsrStatus === "ideal" ? "Layak" : "Perlu Nasihat"})\nBoleh bantu semak senarai bank yang sesuai & unit hartanah di Setapak / KL / Selangor?`;
+    const msg = `Hai Pasukan NextProp4U, saya membuat semakan pinjaman di NextProp4U:\n- Harga Rumah: ${formatRm(calc.price)}\n- Pinjaman (${100 - depositPct}%, ${tenureYears} thn, ${calc.ratePct}%): ${formatRm(calc.loanAmount)}\n- Ansuran Bulanan: ${formatRm(calc.monthlyInstallment)} / bln\n- Pendapatan Bersih: ${formatRm(calc.income)} | Komitmen: ${formatRm(calc.commit)}\n- Skor DSR: ${calc.dsrPct.toFixed(1)}% (${calc.dsrStatus === "ideal" ? "Layak" : "Perlu Nasihat"})\nBoleh bantu semak senarai bank yang sesuai & unit hartanah di Setapak / KL / Selangor?`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }, [calc, depositPct, tenureYears]);
 
@@ -392,7 +392,7 @@ export function MortgageDsrCalculator() {
               Ingin semakan kelayakan panel bank secara percuma?
             </h3>
             <p className="text-xs text-[var(--color-ink-2)] mt-0.5 m-0">
-              Hantar kiraan ini terus kepada Muhammad Norafif untuk tapisan CCRIS &amp; CTOS pantas.
+              Hantar kiraan ini terus kepada Pasukan NextProp4U untuk tapisan CCRIS &amp; CTOS pantas.
             </p>
           </div>
           <a

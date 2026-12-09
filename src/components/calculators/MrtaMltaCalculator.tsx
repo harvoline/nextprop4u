@@ -86,7 +86,7 @@ export function MrtaMltaCalculator() {
   }, [loanAmount, tenureYears, age, planType, interestRate]);
 
   const whatsappMessage = encodeURIComponent(
-    `Hai Afif, saya membuat perbandingan ${calc.mrtaName} vs ${calc.mltaName} di NextProp4U:\n` +
+    `Hai Pasukan NextProp4U, saya membuat perbandingan ${calc.mrtaName} vs ${calc.mltaName} di NextProp4U:\n` +
       `- Jumlah Pinjaman: ${formatRm(calc.loan)} (${tenureYears} thn, Umur ${age} thn)\n` +
       `- Anggaran ${calc.mrtaName}: ${formatRm(calc.mrtaSinglePremium)} (Sekali bayar / masuk loan)\n` +
       `- Anggaran ${calc.mltaName}: ${formatRm(calc.mltaMonthlyPremium)} / bln\n` +
@@ -379,7 +379,7 @@ export function MrtaMltaCalculator() {
               Perlukan Nasihat Pinjaman &amp; Perlindungan?
             </div>
             <div className="text-sm text-[var(--color-ink)] font-medium">
-              Semak kelayakan pinjaman bank &amp; pilihan {calc.mrtaName}/{calc.mltaName} terbaik bersama Muhammad Norafif.
+              Semak kelayakan pinjaman bank &amp; pilihan {calc.mrtaName}/{calc.mltaName} terbaik bersama Pasukan NextProp4U.
             </div>
           </div>
           <a
@@ -388,7 +388,7 @@ export function MrtaMltaCalculator() {
             rel="noopener noreferrer"
             className="btn-primary bg-teal-700 hover:bg-teal-800 text-white text-xs px-5 py-2.5 rounded-md flex items-center gap-2 whitespace-nowrap shadow-sm transition-all shrink-0 font-medium"
           >
-            <span>Tanya Afif via WhatsApp</span>
+            <span>Tanya Pasukan NextProp4U via WhatsApp</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>

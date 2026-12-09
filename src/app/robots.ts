@@ -1,7 +1,19 @@
 import type { MetadataRoute } from "next";
+import { SITE_CONFIG } from "../lib/config";
 
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/dashboard", "/login", "/auth/", "/api/"];
+  const isStaging =
+    process.env.VERCEL_ENV === "preview" ||
+    process.env.NEXT_PUBLIC_NOINDEX === "true";
+
+  // Automatically block all crawlers on Vercel Preview / staging domains so staging never competes with production SEO
+  if (isStaging) {
+    return {
+      rules: [{ userAgent: "*", disallow: "/" }],
+    };
+  }
+
+  const disallow = ["/dashboard", "/akaun", "/login", "/auth/", "/api/"];
 
   return {
     rules: [
@@ -16,7 +28,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow,
       },
     ],
-    sitemap: "https://nextprop4u.com/sitemap.xml",
-    host: "https://nextprop4u.com",
+    sitemap: `${SITE_CONFIG.url}/sitemap.xml`,
+    host: SITE_CONFIG.url,
   };
 }

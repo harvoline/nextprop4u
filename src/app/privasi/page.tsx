@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Hai Afif, saya mempunyai pertanyaan mengenai Dasar Privasi / PDPA NextProp4U."
+    "Hai Pasukan NextProp4U, saya mempunyai pertanyaan mengenai Dasar Privasi / PDPA NextProp4U."
   );
 
   return (

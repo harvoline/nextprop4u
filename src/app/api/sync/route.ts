@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  createServerSupabaseClient,
   createServiceSupabaseClient,
   getAuthenticatedAdmin,
   timingSafeCompare,
@@ -44,12 +45,12 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const isFull = searchParams.get("full") === "true";
 
-  const supabase = createServiceSupabaseClient();
+  const supabase = createServiceSupabaseClient() ?? (await createServerSupabaseClient());
   if (!supabase) {
     return NextResponse.json(
       {
         status: "unconfigured",
-        error: "SUPABASE_SERVICE_ROLE_KEY is not configured on the server.",
+        error: "Supabase environment variables are not configured on the server.",
         stats: { total_inquiries: 0, total_inventory: 0, total_matches: 0, total_owners: 0 },
         inventory: [],
         inquiries: [],
@@ -108,10 +109,18 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    // Check header / session auth BEFORE parsing potentially large JSON payload
+    const preAuthorized = await authorizeSyncRequest(request);
     const body = (await request.json()) as Record<string, unknown>;
-    const bodySecret = typeof body.secret === "string" ? body.secret : undefined;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json(
+        { error: "Invalid request payload." },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
+    }
 
-    const authorized = await authorizeSyncRequest(request, bodySecret);
+    const bodySecret = typeof body.secret === "string" ? body.secret : undefined;
+    const authorized = preAuthorized || (await authorizeSyncRequest(request, bodySecret));
     if (!authorized) {
       return NextResponse.json(
         { error: "Unauthorized: Invalid sync secret key or admin session." },
@@ -119,10 +128,23 @@ export async function POST(request: Request) {
       );
     }
 
-    const supabase = createServiceSupabaseClient();
+    // Guard against accidental full wipe from empty {} payload
+    const hasExpectedArray =
+      Array.isArray(body.inventory) ||
+      Array.isArray(body.inquiries) ||
+      Array.isArray(body.matches) ||
+      Array.isArray(body.owner_listings);
+    if (!hasExpectedArray) {
+      return NextResponse.json(
+        { error: "Payload must include at least one CRM array (inventory, inquiries, matches, or owner_listings)." },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
+    }
+
+    const supabase = createServiceSupabaseClient() ?? (await createServerSupabaseClient());
     if (!supabase) {
       return NextResponse.json(
-        { error: "Server misconfiguration: SUPABASE_SERVICE_ROLE_KEY is missing." },
+        { error: "Server misconfiguration: Supabase client is unavailable." },
         { status: 503, headers: NO_STORE_HEADERS }
       );
     }

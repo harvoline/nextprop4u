@@ -19,7 +19,10 @@ import {
   Check,
   Loader2,
   AlertTriangle,
+  Megaphone,
+  Edit3,
 } from "lucide-react";
+import { AdminPlatformAdsTab } from "../../../components/admin/AdminPlatformAdsTab";
 import {
   type PropertyCategory,
   PROPERTY_TYPE_LABELS,
@@ -116,7 +119,12 @@ async function compressImageToWebP(file: File, addWatermark: boolean): Promise<B
 }
 
 export default function AdminListingsPage() {
-  const [tab, setTab] = useState<"listings" | "create" | "leads" | "feeds">("listings");
+  const [tab, setTab] = useState<"listings" | "create" | "ads" | "leads" | "feeds">("listings");
+  const [editingRow, setEditingRow] = useState<AdminListingRow | null>(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editPrice, setEditPrice] = useState("");
+  const [editArea, setEditArea] = useState("");
+  const [savingRowEdit, setSavingRowEdit] = useState(false);
   const [listings, setListings] = useState<AdminListingRow[]>([]);
   const [leads, setLeads] = useState<AdminLeadRow[]>([]);
   const [reports, setReports] = useState<
@@ -320,6 +328,35 @@ export default function AdminListingsPage() {
       setFormError("Ralat sambungan semasa menyimpan hartanah.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleSaveRowEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingRow) return;
+    setSavingRowEdit(true);
+    setFormError(null);
+    try {
+      const res = await fetch(`/api/admin/listings/${editingRow.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: editTitle,
+          price_myr: Number(editPrice),
+          area: editArea,
+        }),
+      });
+      if (!res.ok) {
+        setFormError("Gagal menyimpan perubahan hartanah.");
+        return;
+      }
+      setEditingRow(null);
+      setStatusMsg("Butiran hartanah berjaya dikemas kini!");
+      await loadData();
+    } catch {
+      setFormError("Ralat sambungan semasa menyimpan perubahan.");
+    } finally {
+      setSavingRowEdit(false);
     }
   };
 
@@ -580,6 +617,7 @@ export default function AdminListingsPage() {
           {[
             { id: "listings", label: `Senarai Hartanah (${listings.length})`, icon: Building2 },
             { id: "create", label: "Terbit Unit Baharu", icon: Plus },
+            { id: "ads", label: "Iklan Berbayar Platform", icon: Megaphone },
             { id: "leads", label: `Leads & Atribusi Iklan (${leads.length})`, icon: Users },
             { id: "feeds", label: "Feed Google Ads & Meta", icon: Rss },
           ].map((item) => (
@@ -601,6 +639,67 @@ export default function AdminListingsPage() {
 
         {/* TAB 1: LISTINGS TABLE */}
         {tab === "listings" && (
+          <div className="space-y-4">
+          {editingRow && (
+            <form
+              onSubmit={handleSaveRowEdit}
+              className="sheet p-5 bg-[var(--color-paper-hi)] border-2 border-teal-600 space-y-3 text-xs"
+            >
+              <div className="flex items-center justify-between">
+                <strong className="text-sm">Sunting Unit: {editingRow.title}</strong>
+                <button
+                  type="button"
+                  onClick={() => setEditingRow(null)}
+                  className="underline bg-transparent border-0 cursor-pointer text-xs"
+                >
+                  Batal
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div className="sm:col-span-2">
+                  <label htmlFor="admin-edit-title" className="block font-semibold mb-1">Tajuk</label>
+                  <input
+                    id="admin-edit-title"
+                    type="text"
+                    required
+                    value={editTitle}
+                    onChange={(e) => setEditTitle(e.target.value)}
+                    className="w-full px-3 py-2 rounded bg-[var(--color-paper)] border border-[var(--color-rule)]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="admin-edit-price" className="block font-semibold mb-1">Harga (RM)</label>
+                  <input
+                    id="admin-edit-price"
+                    type="number"
+                    required
+                    min={100}
+                    value={editPrice}
+                    onChange={(e) => setEditPrice(e.target.value)}
+                    className="w-full px-3 py-2 rounded bg-[var(--color-paper)] border border-[var(--color-rule)]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="admin-edit-area" className="block font-semibold mb-1">Kawasan</label>
+                  <input
+                    id="admin-edit-area"
+                    type="text"
+                    required
+                    value={editArea}
+                    onChange={(e) => setEditArea(e.target.value)}
+                    className="w-full px-3 py-2 rounded bg-[var(--color-paper)] border border-[var(--color-rule)]"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                disabled={savingRowEdit}
+                className="px-4 py-2 rounded bg-teal-700 hover:bg-teal-800 text-white font-semibold border-0 cursor-pointer"
+              >
+                {savingRowEdit ? "Menyimpan..." : "Simpan Perubahan"}
+              </button>
+            </form>
+          )}
           <div className="sheet p-5 bg-[var(--color-paper-hi)] border border-[var(--color-rule)] overflow-x-auto">
             {listings.length === 0 ? (
               <div className="py-12 text-center text-sm text-[var(--color-muted)] space-y-3">
@@ -655,6 +754,20 @@ export default function AdminListingsPage() {
                       <td className="py-3 pl-3 text-right whitespace-nowrap space-x-2">
                         <button
                           type="button"
+                          onClick={() => {
+                            setEditingRow(row);
+                            setEditTitle(row.title);
+                            setEditPrice(String(Math.round(row.price_myr)));
+                            setEditArea(row.area);
+                          }}
+                          title="Sunting unit"
+                          aria-label={`Sunting ${row.title}`}
+                          className="p-1.5 rounded border border-[var(--color-rule)] bg-[var(--color-paper)] text-[var(--color-ink)] cursor-pointer"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => void renewListing60Days(row.id)}
                           title="Lanjutkan tempoh aktif +60 hari"
                           className={`px-2 py-1 rounded border text-[11px] font-semibold cursor-pointer ${
@@ -703,6 +816,7 @@ export default function AdminListingsPage() {
                 </tbody>
               </table>
             )}
+          </div>
           </div>
         )}
 
@@ -1087,6 +1201,9 @@ export default function AdminListingsPage() {
             )}
           </div>
         )}
+
+        {/* TAB 3B: PLATFORM PAID ADS MANAGER */}
+        {tab === "ads" && <AdminPlatformAdsTab />}
 
         {/* TAB 4: LIVE PAID AD FEEDS */}
         {tab === "feeds" && (

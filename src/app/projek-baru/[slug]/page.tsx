@@ -77,7 +77,7 @@ export default async function ProjectDetailPage({
   const minSalary = estimateMinSalaryDsr60(estMonthly);
 
   const projectWhatsappUrl = buildDirectWhatsAppUrl(
-    `Hai Afif, saya berminat mendapatkan e-brochure, pelan lantai & semakan kelayakan bagi projek "${project.name}" (${project.area}, bermula RM ${project.priceFromMyr.toLocaleString(
+    `Hai Pasukan NextProp4U, saya berminat mendapatkan e-brochure, pelan lantai & semakan kelayakan bagi projek "${project.name}" (${project.area}, bermula RM ${project.priceFromMyr.toLocaleString(
       "en-MY"
     )}) di NextProp4U.`
   );

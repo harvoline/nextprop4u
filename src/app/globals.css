@@ -1,5 +1,5 @@
-/* Hallmark · shape: Bento Grid · genre: editorial · theme: Studio (deal 3/3, seed personal-portfolio-muhammad-norafif-59c4·2722baf7·2026-11-25·r0) · redesign: full
- * hero: Stage (editorial layout with featured 2K portrait, zoom lightbox, and trust highlights) · nav: banner over a retracting bar · footer: mast · imagery: 6 bespoke architectural & portrait plates via Google Flow, natural · signature: monumental editorial identity for Muhammad Norafif paired with 2K high-definition portrait with interactive lightbox zoom and live DSR workbench
+/* Hallmark · shape: Bento Grid · genre: editorial · theme: Studio (deal 3/3, seed nextprop4u-marketplace-v2·2722baf7·2026-11-25·r0) · redesign: full
+ * hero: Stage (editorial layout with featured 2K portrait, zoom lightbox, and trust highlights) · nav: banner over a retracting bar · footer: mast · imagery: 6 bespoke architectural & portrait plates via Google Flow, natural · signature: NextProp4U Malaysian property marketplace with diverse lifestyle hero mosaic and live financial calculators
  * reworded: stripped template dashes, glued arrows, uppercase eyebrows and middle-dot strings into concise editorial Malay
  * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · dropped {`tel:+${whatsappNumber}`}, {svc.ctaUrl} · replaced raw JSX template expressions with explicit static +601158683907 and per-service WhatsApp links */
@@ -411,7 +411,7 @@
   white-space: nowrap;
 }
 
-/* Right: Grand, Heroic Featured Portrait of Muhammad Norafif */
+/* Right: Hero Mosaic Stage */
 .hero-portrait-stage {
   position: relative;
   display: flex;

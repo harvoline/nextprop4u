@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function NewProjectsPage() {
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Hai Afif, saya berminat untuk mendapatkan senarai & e-brochure projek perumahan baharu (undercon) di KL / Selangor."
+    "Hai Pasukan NextProp4U, saya berminat untuk mendapatkan senarai & e-brochure projek perumahan baharu (undercon) di KL / Selangor."
   );
 
   return (
@@ -199,7 +199,7 @@ export default function NewProjectsPage() {
             </div>
             <a
               href={buildDirectWhatsAppUrl(
-                "Hai Afif, kami ingin membincangkan kerjasama paparan projek pemaju baharu di halaman /projek-baru NextProp4U."
+                "Hai Pasukan NextProp4U, kami ingin membincangkan kerjasama paparan projek pemaju baharu di halaman /projek-baru NextProp4U."
               )}
               target="_blank"
               rel="noopener noreferrer"

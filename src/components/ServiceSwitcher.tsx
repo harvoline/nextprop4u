@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 
 type ServiceId = "jual" | "beli" | "sewa";
 
@@ -18,73 +19,69 @@ const SERVICES: Record<
     height: number;
     alt: string;
     ctaLabel: string;
-    whatsappMessage: string;
+    ctaHref: string;
   }
 > = {
   jual: {
-    label: "Jual Hartanah",
-    title: "Pemasaran & jualan unit pemilik tanpa bayaran iklan pendahuluan",
+    label: "Pemilik & Jualan",
+    title: "Senaraikan hartanah anda terus kepada pembeli yang sudah menyemak kelayakan bank",
     summary:
-      "Pengurusan penuh dari semakan harga pasaran hingga selesai Perjanjian Jual Beli (S&P / SPA) tanpa sebarang caj pemasaran pendahuluan.",
+      "Semak julat nilai pasaran koridor, terbitkan unit secara percuma, atau lonjakkan capaian melalui Pas Spotlight & ruang tajaan NextProp4U.",
     checklist: [
-      "Semakan nilai pasaran JPPH dan penilai bank panel sebelum harga iklan ditetapkan",
-      "Saringan kelayakan DSR pembeli sebelum setiap sesi lawatan tapak dijalankan",
-      "Penyelarasan Perjanjian Jual Beli (S&P / SPA) bersama barisan peguam panel",
-      "Fee agensi standard 3.24% (termasuk SST) hanya layak selepas jualan berjaya",
+      "Semak anggaran julat nilai pasaran JPPH & sewaan koridor secara percuma",
+      "Terbitkan penyenaraian secara terus melalui wizard /publish dan urus dari /akaun",
+      "Unit dipadankan secara automatik kepada pembeli yang menggunakan kalkulator DSR",
+      "Pilihan pengurusan penuh bersama rangkaian Perunding Hartanah Berdaftar",
     ],
     image: "/images/mandate-keys-floorplan.jpg",
-    width: 2400,
-    height: 1792,
+    width: 1600,
+    height: 1194,
     alt: "Pelan lantai kediaman bersama kunci rumah dan dokumen urusan",
-    ctaLabel: "Semak Nilai Hartanah",
-    whatsappMessage:
-      "Hai Afif, saya bercadang untuk menjual hartanah di KL/Selangor dan ingin mendapatkan semakan nilai pasaran JPPH.",
+    ctaLabel: "Semak Nilai & Senaraikan Unit",
+    ctaHref: "/semak-nilai-rumah",
   },
   beli: {
-    label: "Beli Rumah",
-    title: "Carian rumah KL & Selangor secara percuma untuk pembeli sub-sale",
+    label: "Pembeli Rumah",
+    title: "Bandingkan hartanah keluarga, kondominium & projek baharu lengkap kiraan kos",
     summary:
-      "Khidmat carian rumah, semakan kelayakan pinjaman bank dan rundingan S&P / SPA percuma untuk pembeli sub-sale.",
+      "Setiap unit di NextProp4U dilengkapi simulasi ansuran bulanan, gaji minimum DSR 60%, duti setem MOT dan kos guaman SRO 2023.",
     checklist: [
-      "Kiraan had pinjaman bank (DSR 60%) berpandukan slip gaji 3 bulan sebelum viewing",
-      "Tiada sebarang fee ejen kepada pembeli unit sub-sale (komisen ditanggung penjual)",
-      "Akses unit sub-sale, pembiayaan LPPSA atau bank serta semakan duti setem pembeli rumah pertama",
-      "Pengendalian surat tawaran rasmi dan dokumen urusan di bawah agensi Maxxan Realty",
+      "Kira had kelayakan pinjaman (DSR) serta pengecualian 100% MOT rumah pertama ≤ RM500k",
+      "Akses pilihan unit subsale disahkan dan pelancaran projek baharu di KL & Selangor",
+      "Bandingkan MRTA/MRTT vs MLTA/MLTT serta pilihan Zero Moving Cost secara telus",
+      "Hubungi penyenarai unit atau pasukan konsultasi terus melalui WhatsApp",
     ],
     image: "/images/klang-courtyard-living.jpg",
-    width: 2400,
-    height: 1792,
+    width: 1600,
+    height: 1194,
     alt: "Ruang tamu kediaman moden bertanah di kawasan Lembah Klang",
-    ctaLabel: "Cari Unit Pilihan",
-    whatsappMessage:
-      "Hai Afif, saya sedang mencari rumah untuk dibeli di KL/Selangor dan ingin menyemak senarai unit serta kelayakan bank.",
+    ctaLabel: "Terokai Senarai Hartanah",
+    ctaHref: "/hartanah",
   },
   sewa: {
-    label: "Sewa Rumah",
-    title: "Saringan penyewa, dokumen kelayakan & perjanjian rasmi LHDN",
+    label: "Penyewa & Pelabur",
+    title: "Cari rumah sewa berhampiran transit & kira kos masuk 2+1+0.5 dengan tepat",
     summary:
-      "Padanan penyewa berkelayakan untuk pemilik sekitar Setapak, KL dan Selangor lengkap perjanjian bertempoh sah.",
+      "Direktori sewaan koridor LRT/MRT lengkap dengan kalkulator deposit sewa, duti setem LHDN Tenancy Agreement dan kiraan Rental Yield pelaburan.",
     checklist: [
-      "Saringan profil pekerjaan serta penyata 3 bulan slip gaji bakal penyewa",
-      "Penyediaan Tenancy Agreement lengkap berserta urusan stamping rasmi LHDN",
-      "Rekod inventori keadaan unit dan serahan kunci secara bertulis",
-      "Caj standard 1 bulan sewa bagi tempoh penyewaan setahun",
+      "Semak pecahan tepat deposit sekuriti, sewa pendahuluan, utiliti & stamping LHDN",
+      "Bandingkan Gross & Net Rental Yield serta aliran tunai bulanan unit pelaburan",
+      "Terokai unit sewaan terpilih mengikut koridor Setapak, Wangsa Maju, Ampang & Cheras",
+      "Urus penyenaraian unit sewa anda sendiri terus melalui papan pemuka /akaun",
     ],
     image: "/images/shah-alam-condo-interior.jpg",
-    width: 2400,
-    height: 1792,
+    width: 1600,
+    height: 1194,
     alt: "Ruang tamu dan balkoni kondominium moden di Kuala Lumpur dan Selangor",
-    ctaLabel: "Urus Sewaan Sekarang",
-    whatsappMessage:
-      "Hai Afif, saya memerlukan khidmat pengurusan sewa rumah di kawasan KL atau Selangor.",
+    ctaLabel: "Lihat Unit Sewa Tersedia",
+    ctaHref: "/sewa",
   },
 };
 
 export function ServiceSwitcher() {
-  const [active, setActive] = useState<ServiceId>("jual");
+  const [active, setActive] = useState<ServiceId>("beli");
   const tabRefs = useRef<Partial<Record<ServiceId, HTMLButtonElement | null>>>({});
   const current = SERVICES[active];
-  const whatsappUrl = `https://wa.me/601158683907?text=${encodeURIComponent(current.whatsappMessage)}`;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
     let nextIdx: number | null = null;
@@ -109,14 +106,14 @@ export function ServiceSwitcher() {
     >
       <div className="container">
         <div className="section-head-split" data-reveal>
-          <h2 id="heading-khidmat">Jual, Beli &amp; Sewa di Bawah Maxxan Realty</h2>
+          <h2 id="heading-khidmat">Satu Platform Untuk Setiap Peringkat Hartanah</h2>
           <p className="lead">
-            Aliran kerja berdaftar Maxxan Realty untuk pemilik rumah, khidmat percuma pembeli sub-sale serta perjanjian sewaan rasmi.
+            Sama ada anda keluarga muda mencari rumah pertama, eksekutif korporat, pemilik rumah atau pelabur — semua alat &amp; penyenaraian tersedia di satu tempat.
           </p>
         </div>
 
         <div data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-          <div className="seg-bar" role="tablist" aria-label="Pilih skop khidmat hartanah">
+          <div className="seg-bar" role="tablist" aria-label="Pilih skop platform hartanah">
             {SERVICE_KEYS.map((id, idx) => (
               <button
                 key={id}
@@ -146,7 +143,7 @@ export function ServiceSwitcher() {
           >
             <div className="flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-[var(--text-2xl)] text-[var(--color-ink)] leading-[1.12]">
+                <h3 className="font-display text-[var(--text-2xl)] text-[var(--color-ink)] leading-[1.12] max-w-none">
                   {current.title}
                 </h3>
                 <p className="mt-3 text-base text-[var(--color-ink-2)] max-w-[54ch]">
@@ -161,27 +158,25 @@ export function ServiceSwitcher() {
               </div>
 
               <div className="pt-2">
-                <a href={whatsappUrl} className="btn btn--primary w-full sm:w-auto">
+                <Link href={current.ctaHref} className="btn btn--primary w-full sm:w-auto">
                   {current.ctaLabel}
-                </a>
+                </Link>
               </div>
             </div>
 
             <div className="dossier-plate-wrap">
-              <div className="">
-                <figure
-                  className="dossier-plate"
-                  data-slot="service"
-                  data-alt={current.alt}
-                >
-                  <img
-                    src={current.image}
-                    width={current.width}
-                    height={current.height}
-                    alt={current.alt}
-                  />
-                </figure>
-              </div>
+              <figure
+                className="dossier-plate"
+                data-slot="service"
+                data-alt={current.alt}
+              >
+                <img
+                  src={current.image}
+                  width={current.width}
+                  height={current.height}
+                  alt={current.alt}
+                />
+              </figure>
             </div>
           </div>
         </div>

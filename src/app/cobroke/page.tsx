@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function CoBrokePage() {
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Salam Afif, saya REN berdaftar dan ingin membincangkan kerjasama co-broke di KL / Selangor."
+    "Salam Pasukan NextProp4U, saya REN berdaftar dan ingin membincangkan kerjasama co-broke di KL / Selangor."
   );
 
   return (
@@ -70,7 +70,7 @@ export default function CoBrokePage() {
               Rangkaian Co-Broke Perunding Hartanah
             </h1>
             <p className="lead text-[var(--color-ink-2)] text-base sm:text-lg m-0">
-              Terbuka kepada semua REN, PEA dan REA aktif dari Maxxan Realty dan agensi luar yang mempunyai pembeli sedia ada atau unit sah di KL &amp; Selangor.
+              Terbuka kepada semua REN, PEA dan REA aktif dari semua firma agensi hartanah berdaftar di Malaysia yang mempunyai pembeli sedia ada atau unit sah di KL &amp; Selangor.
             </p>
           </div>
 

@@ -200,7 +200,7 @@ export const DEFAULT_LISTING_IMAGE = "/images/shah-alam-condo-interior.jpg";
 export function isAllowedListingImageUrl(raw: unknown): boolean {
   if (typeof raw !== "string") return false;
   const trimmed = raw.trim();
-  if (!trimmed) return false;
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed) || trimmed.includes("\\")) return false;
 
   if (trimmed.startsWith("/images/") && !trimmed.includes("..")) {
     return true;
@@ -210,11 +210,26 @@ export function isAllowedListingImageUrl(raw: unknown): boolean {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== "https:") return false;
     const host = parsed.hostname.toLowerCase();
-    return (
-      host === "img.nextprop4u.com" ||
-      host.endsWith(".r2.dev") ||
-      host.endsWith(".supabase.co")
-    );
+
+    const allowedHosts = new Set<string>(["img.nextprop4u.com"]);
+    const r2Url = process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
+    if (r2Url) {
+      try {
+        allowedHosts.add(new URL(r2Url).hostname.toLowerCase());
+      } catch {
+        // ignore invalid env
+      }
+    }
+    const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (sbUrl) {
+      try {
+        allowedHosts.add(new URL(sbUrl).hostname.toLowerCase());
+      } catch {
+        // ignore invalid env
+      }
+    }
+
+    return allowedHosts.has(host);
   } catch {
     return false;
   }

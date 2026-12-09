@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StudioNavbar } from "../components/StudioNavbar";
 import { PortalHero } from "../components/PortalHero";
+import { PlatformAdSlot } from "../components/ads/PlatformAdSlot";
 import { PropertyCard } from "../components/listings/PropertyCard";
 import { CalculatorNavCards } from "../components/CalculatorNavCards";
 import { LoanWorkbench } from "../components/LoanWorkbench";
@@ -11,6 +12,7 @@ import { FaqIndex } from "../components/FaqIndex";
 import { MastFooter } from "../components/MastFooter";
 import { RevealObserver } from "../components/RevealObserver";
 import { getPublishedListings } from "../lib/listings/repository";
+import { getActiveAdsForSlot } from "../lib/ads/engine";
 import { buildDirectWhatsAppUrl } from "../lib/config";
 import { ArrowRight, Building2, KeyRound } from "lucide-react";
 
@@ -18,13 +20,13 @@ export const revalidate = 120;
 
 export default async function LandingPage() {
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Hai Afif, saya lihat portal NextProp4U. Saya berminat untuk dapatkan konsultasi hartanah di Kuala Lumpur / Selangor."
+    "Hai Pasukan NextProp4U, saya lihat portal NextProp4U dan ingin mendapatkan maklumat lanjut hartanah di KL / Selangor."
   );
 
-  const { listings, isLiveSource } = await getPublishedListings(
-    { limit: 6 },
-    { allowSampleFallback: true }
-  );
+  const [{ listings, isLiveSource }, homeAds] = await Promise.all([
+    getPublishedListings({ limit: 6 }, { allowSampleFallback: true }),
+    getActiveAdsForSlot({ slot: "home_showcase", limit: 3 }, { allowHouseFallback: true }),
+  ]);
 
   return (
     <div id="top">
@@ -76,10 +78,14 @@ export default async function LandingPage() {
       <StudioNavbar whatsappUrl={generalWhatsappUrl} />
 
       <main id="main">
-        {/* 1. Property-First Portal Hero & Search Bar */}
-        <PortalHero
-          generalWhatsappUrl={generalWhatsappUrl}
-          totalListings={listings.length}
+        {/* 1. Property-First Portal Hero & Diverse Malaysian Lifestyle Mosaic */}
+        <PortalHero totalListings={listings.length} />
+
+        {/* 1B. Dedicated Platform Paid Ads & Developer Showcase Section (Separate From Organic Listings) */}
+        <PlatformAdSlot
+          slot="home_showcase"
+          ads={homeAds.ads}
+          isLivePaid={homeAds.isLivePaid}
         />
 
         {/* 2. Featured Property Listings Grid */}

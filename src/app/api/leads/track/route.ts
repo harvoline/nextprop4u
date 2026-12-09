@@ -209,7 +209,7 @@ export async function POST(request: Request) {
 
     const whatsappPromptBase = listingTitle
       ? `Hai, saya berminat dengan hartanah "${listingTitle}" di NextProp4U (${SITE_CONFIG.url}/hartanah/${listingSlug || ""}). Boleh kongsikan maklumat lanjut & jadual viewing?`
-      : "Hai Afif, saya lihat portal NextProp4U dan ingin mendapatkan konsultasi hartanah di KL / Selangor.";
+      : "Hai Pasukan NextProp4U, saya lihat portal NextProp4U dan ingin mendapatkan konsultasi hartanah di KL / Selangor.";
 
     const attributedWhatsappMessage = `${whatsappPromptBase}\n\n[Ref: ${refCode}]`;
     const whatsappUrl = buildDirectWhatsAppUrl(

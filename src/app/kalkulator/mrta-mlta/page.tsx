@@ -5,7 +5,10 @@ import { MastFooter } from "../../../components/MastFooter";
 import { RevealObserver } from "../../../components/RevealObserver";
 import { MrtaMltaCalculator } from "../../../components/calculators/MrtaMltaCalculator";
 import { CalculatorNavCards } from "../../../components/CalculatorNavCards";
+import { CalculatorSponsorSlot } from "../../../components/ads/CalculatorSponsorSlot";
 import { Shield, ShieldCheck, CheckCircle2, HelpCircle } from "lucide-react";
+
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "Kalkulator & Perbandingan MRTA/MRTT vs MLTA/MLTT 2026 | NextProp4U",
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
 export default function MrtaMltaPage() {
   const whatsappNumber = "601158683907";
   const generalWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hai Afif, saya nak semak pilihan perlindungan pinjaman rumah (MRTA/MRTT vs MLTA/MLTT) di KL / Selangor."
+    "Hai Pasukan NextProp4U, saya nak semak pilihan perlindungan pinjaman rumah (MRTA/MRTT vs MLTA/MLTT) di KL / Selangor."
   )}`;
 
   const jsonLd = {
@@ -58,7 +61,7 @@ export default function MrtaMltaPage() {
         offers: { "@type": "Offer", price: "0", priceCurrency: "MYR" },
         description:
           "Kira anggaran kos MRTA/MRTT dan MLTA/MLTT serta bandingkan perbezaan perlindungan menurun, nilai tunai, dan manfaat waris.",
-        author: { "@type": "Person", name: "Muhammad Norafif", url: "https://nextprop4u.com" },
+        author: { "@type": "Organization", name: "NextProp4U", url: "https://nextprop4u.com" },
       },
       {
         "@type": "FAQPage",
@@ -148,6 +151,7 @@ export default function MrtaMltaPage() {
           {/* Interactive Calculator */}
           <section id="kalkulator" className="mb-16 scroll-mt-24" data-reveal>
             <MrtaMltaCalculator />
+          <CalculatorSponsorSlot calculator="mrta-mlta" purpose="sale" />
           </section>
 
           {/* Educational Guide */}

@@ -5,7 +5,10 @@ import { MastFooter } from "../../../components/MastFooter";
 import { RevealObserver } from "../../../components/RevealObserver";
 import { RentalDepositCalculator } from "../../../components/calculators/RentalDepositCalculator";
 import { CalculatorNavCards } from "../../../components/CalculatorNavCards";
+import { CalculatorSponsorSlot } from "../../../components/ads/CalculatorSponsorSlot";
 import { KeyRound, ShieldCheck, CheckCircle2, HelpCircle } from "lucide-react";
+
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "Kalkulator Deposit Sewa Rumah Malaysia 2026 | NextProp4U",
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
 export default function RentalDepositPage() {
   const whatsappNumber = "601158683907";
   const generalWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hai Afif, saya nak semak anggaran deposit dan unit sewa rumah di kawasan Setapak / KL / Selangor."
+    "Hai Pasukan NextProp4U, saya nak semak anggaran deposit dan unit sewa rumah di kawasan Setapak / KL / Selangor."
   )}`;
 
   return (
@@ -85,7 +88,7 @@ export default function RentalDepositPage() {
       "description": "Kira anggaran jumlah deposit sewa rumah (Formula 2+1+0.5, deposit utiliti, kad akses, duti setem LHDN) dan pecahan kos boleh dituntut semula secara percuma.",
       "author": {
         "@type": "Person",
-        "name": "Muhammad Norafif",
+        "name": "NextProp4U",
         "url": "https://nextprop4u.com"
       }
     }
@@ -184,6 +187,7 @@ export default function RentalDepositPage() {
           {/* Interactive Calculator */}
           <div className="mb-16" data-reveal>
             <RentalDepositCalculator />
+          <CalculatorSponsorSlot calculator="deposit-sewa-rumah" purpose="rent" />
           </div>
 
           {/* Educational Formula Guide */}

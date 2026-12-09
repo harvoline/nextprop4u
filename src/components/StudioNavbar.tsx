@@ -86,7 +86,7 @@ const CALCULATORS = [
   },
 ];
 
-export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
+export function StudioNavbar({ whatsappUrl }: StudioNavbarProps) {
   const [retracted, setRetracted] = useState(false);
   const [stuck, setStuck] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -110,7 +110,7 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close dropdown on click outside
+  // Close dropdown & mobile drawer on click outside or Escape; clear timer on unmount
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -120,8 +120,19 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
         setCalcDropdownOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setCalcDropdownOpen(false);
+        setMenuOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+      if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
+    };
   }, []);
 
   const handleMouseEnter = () => {
@@ -130,6 +141,7 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
   };
 
   const handleMouseLeave = () => {
+    if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
     dropdownTimeoutRef.current = setTimeout(() => {
       setCalcDropdownOpen(false);
     }, 150);
@@ -188,8 +200,8 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
             <Link href="/semak-nilai-rumah" className="nav-link">
               Semak Nilai
             </Link>
-            <Link href="/publish" className="nav-link">
-              Senaraikan Unit
+            <Link href="/iklan" className="nav-link">
+              Iklan
             </Link>
 
             {/* Direct Calculator Dropdown Menu */}
@@ -281,12 +293,12 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
               </div>
             </div>
 
-            <Link href="/#soalan" className="nav-link">
-              Soalan Lazim
+            <Link href="/akaun" className="nav-link font-medium">
+              Urus Iklan
             </Link>
-            <a href={whatsappUrl} className="btn btn--quiet btn--sm">
-              WhatsApp Afif
-            </a>
+            <Link href="/publish" className="btn btn--primary btn--sm">
+              + Senaraikan Unit
+            </Link>
           </nav>
 
           <button
@@ -400,6 +412,13 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
             </div>
 
             <Link
+              href="/akaun"
+              className="nav-link font-semibold"
+              onClick={() => setMenuOpen(false)}
+            >
+              Akaun &amp; Urus Iklan Saya
+            </Link>
+            <Link
               href="/#soalan"
               className="nav-link"
               onClick={() => setMenuOpen(false)}
@@ -407,7 +426,7 @@ export function StudioNavbar({ whatsappUrl }: { whatsappUrl: string }) {
               Soalan Lazim
             </Link>
             <a href={whatsappUrl} className="btn btn--primary mt-1">
-              WhatsApp Afif
+              Hubungi Sokongan WhatsApp
             </a>
           </nav>
         )}

@@ -74,13 +74,13 @@ export function LoanWorkbench() {
   }, [priceText, depositPct, tenureYears, incomeText, commitText]);
 
   const loanWhatsappHref = useMemo(() => {
-    const msg = `Hai Afif, saya telah membuat semakan awal di NextProp4U:\n- Harga Sasaran: ${formatRm(calc.safePrice)}\n- Pinjaman (${100 - depositPct}%, ${tenureYears} thn): ${formatRm(calc.loanAmount)}\n- Anggaran Ansuran: ${formatRm(calc.monthlyInstallment)} / bln\n- Pendapatan Bersih: ${formatRm(calc.safeIncome)} (Komitmen ${formatRm(calc.safeCommit)})\nSaya ingin semakan lanjut kelayakan bank & senarai unit di KL/Selangor.`;
+    const msg = `Hai Pasukan NextProp4U, saya telah membuat semakan awal di NextProp4U:\n- Harga Sasaran: ${formatRm(calc.safePrice)}\n- Pinjaman (${100 - depositPct}%, ${tenureYears} thn): ${formatRm(calc.loanAmount)}\n- Anggaran Ansuran: ${formatRm(calc.monthlyInstallment)} / bln\n- Pendapatan Bersih: ${formatRm(calc.safeIncome)} (Komitmen ${formatRm(calc.safeCommit)})\nSaya ingin semakan lanjut kelayakan bank & senarai unit di KL/Selangor.`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }, [calc, depositPct, tenureYears]);
 
   const mandateWhatsappHref = useMemo(() => {
     const cleanVal = targetValue.trim() ? `RM ${targetValue.trim()}` : "Belum ditetapkan";
-    const msg = `Hai Afif, saya ingin berbincang urusan hartanah:\n- Urusan: ${intent}\n- Kawasan: ${area}\n- Jenis: ${propType}\n- Nilai / Bajet Sasaran: ${cleanVal}`;
+    const msg = `Hai Pasukan NextProp4U, saya ingin berbincang urusan hartanah:\n- Urusan: ${intent}\n- Kawasan: ${area}\n- Jenis: ${propType}\n- Nilai / Bajet Sasaran: ${cleanVal}`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }, [intent, area, propType, targetValue]);
 
@@ -452,14 +452,14 @@ export function LoanWorkbench() {
                         {targetValue ? `RM ${targetValue}` : "Perbincangan"}
                       </strong>
                       <p className="text-xs text-[var(--color-ink-2)] m-0">
-                        Maklum balas Muhammad Norafif dalam 24 jam
+                        Maklum balas pantas Pasukan NextProp4U dalam 24 jam
                       </p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <a href={mandateWhatsappHref} className="btn btn--primary w-full sm:w-auto">
-                      Hantar ke WhatsApp Afif
+                      Hantar ke WhatsApp NextProp4U
                     </a>
                     <p className="text-xs text-[var(--color-muted)] max-w-[34ch] m-0">
                       Butiran diisi automatik ke mesej WhatsApp tanpa pendaftaran akaun.

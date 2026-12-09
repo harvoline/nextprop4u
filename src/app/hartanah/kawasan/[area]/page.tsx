@@ -13,7 +13,7 @@ import {
   getPublishedListings,
   getLiveListingsCountForArea,
 } from "../../../../lib/listings/repository";
-import { SITE_CONFIG, buildDirectWhatsAppUrl } from "../../../../lib/config";
+import { SITE_CONFIG, buildDirectWhatsAppUrl, isStagingEnvironment } from "../../../../lib/config";
 import { MapPin, Train, Building2, TrendingUp, ArrowRight } from "lucide-react";
 
 export const revalidate = 300;
@@ -42,8 +42,9 @@ export async function generateMetadata({
       canonical: `${SITE_CONFIG.url}/hartanah/kawasan/${corridor.slug}`,
     },
     // Anti-thin-content guard: only index programmatic corridor pages once live verified inventory >= 3 (always index core Setapak/Wangsa Maju guides)
-    robots:
-      liveCount >= 3 || corridor.slug === "setapak" || corridor.slug === "wangsa-maju"
+    robots: isStagingEnvironment()
+      ? { index: false, follow: false }
+      : liveCount >= 3 || corridor.slug === "setapak" || corridor.slug === "wangsa-maju"
         ? { index: true, follow: true }
         : { index: false, follow: true },
   };
@@ -66,7 +67,7 @@ export default async function CorridorAreaPage({
   );
 
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    `Hai Afif, saya berminat mencari hartanah (beli / sewa) di kawasan ${corridor.name}, ${corridor.state}.`
+    `Hai Pasukan NextProp4U, saya berminat mencari hartanah (beli / sewa) di kawasan ${corridor.name}, ${corridor.state}.`
   );
 
   return (

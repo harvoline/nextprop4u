@@ -118,7 +118,7 @@ export function RentalDepositCalculator() {
   ]);
 
   const whatsappMessage = encodeURIComponent(
-    `Hai Afif, saya nak semak anggaran kos sewa rumah:\n` +
+    `Hai Pasukan NextProp4U, saya nak semak anggaran kos sewa rumah:\n` +
       `- Sewa Bulanan: ${formatRm(calc.monthlyRent)}\n` +
       `- Skim Deposit: ${depositScheme === "standard" ? "2+1+0.5 (Standard)" : depositScheme === "budget" ? "1+1+0.5 (Bajet)" : "Kustom"}\n` +
       `- Anggaran Jumlah Masuk Rumah: ${formatRm(calc.totalMoveInCost)}\n` +
@@ -485,7 +485,7 @@ export function RentalDepositCalculator() {
           <div className="p-3.5 rounded-md mt-6 bg-purple-50 border border-purple-200 text-purple-950 flex items-start gap-2.5 text-xs">
             <ShieldCheck className="w-4 h-4 text-purple-700 shrink-0 mt-0.5" />
             <div>
-              <strong>Nasihat Ejen Hartanah Maxxan Realty:</strong>
+              <strong>Tip Sewaan NextProp4U:</strong>
               <p className="m-0 mt-0.5 opacity-90 leading-relaxed">
                 Pastikan resit rasmi dikeluarkan bagi setiap bayaran deposit dan pastikan klausa pemulangan deposit dalam tempoh 14–30 hari selepas tamat kontrak dinyatakan dengan jelas dalam Tenancy Agreement anda.
               </p>

@@ -5,7 +5,10 @@ import { MastFooter } from "../../../components/MastFooter";
 import { RevealObserver } from "../../../components/RevealObserver";
 import { MortgageDsrCalculator } from "../../../components/calculators/MortgageDsrCalculator";
 import { CalculatorNavCards } from "../../../components/CalculatorNavCards";
+import { CalculatorSponsorSlot } from "../../../components/ads/CalculatorSponsorSlot";
 import { ShieldCheck, HelpCircle, FileCheck, CheckCircle2 } from "lucide-react";
+
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "Kalkulator Pinjaman Perumahan & DSR Malaysia 2026 | NextProp4U",
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
 export default function MortgageDsrPage() {
   const whatsappNumber = "601158683907";
   const generalWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hai Afif, saya ingin bertanyakan tentang kelayakan pinjaman perumahan dan had DSR saya di KL / Selangor."
+    "Hai Pasukan NextProp4U, saya ingin bertanyakan tentang kelayakan pinjaman perumahan dan had DSR saya di KL / Selangor."
   )}`;
 
   return (
@@ -85,7 +88,7 @@ export default function MortgageDsrPage() {
       "description": "Kira ansuran bulanan pinjaman rumah, had Debt Service Ratio (DSR 60%-70%), anggaran faedah bank terkini, dan gaji minimum beli rumah di Malaysia.",
       "author": {
         "@type": "Person",
-        "name": "Muhammad Norafif",
+        "name": "NextProp4U",
         "url": "https://nextprop4u.com"
       }
     }
@@ -184,6 +187,7 @@ export default function MortgageDsrPage() {
           {/* Interactive Calculator Workbench */}
           <div className="mb-16" data-reveal>
             <MortgageDsrCalculator />
+          <CalculatorSponsorSlot calculator="pinjaman-perumahan" purpose="sale" />
           </div>
 
           {/* Educational Guide & Formula Section for SEO */}

@@ -291,3 +291,92 @@ test("Upload checks SHA-256 duplicates and admin PATCH enforces UUID/status allo
   assert.ok(patchCode.includes("ALLOWED_STATUSES"), "Admin PATCH must validate status allowlist");
   assert.ok(patchCode.includes("renew_60_days"), "Admin PATCH must support 60-day listing renewal");
 });
+
+test("Platform Rebrand: zero personal Afif or Maxxan brand strings in core public files", () => {
+  const publicFiles = [
+    "src/app/layout.tsx",
+    "src/app/manifest.ts",
+    "src/app/page.tsx",
+    "src/components/PortalHero.tsx",
+    "src/components/StudioNavbar.tsx",
+    "src/components/MastFooter.tsx",
+    "src/components/AdvisoryBand.tsx",
+    "src/components/ServiceSwitcher.tsx",
+  ];
+  for (const rel of publicFiles) {
+    const content = fs.readFileSync(path.join(process.cwd(), rel), "utf8").toLowerCase();
+    assert.ok(!content.includes("maxxan"), `${rel} must not contain Maxxan references`);
+    assert.ok(!content.includes("norafif"), `${rel} must not contain personal name references`);
+  }
+});
+
+test("Platform Paid Ads Engine: safe URL check, contextual scoring, takeover SOV & fair impression rotation", () => {
+  const engineCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "lib", "ads", "engine.ts"),
+    "utf8"
+  );
+  const clickCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "ads", "click", "[id]", "route.ts"),
+    "utf8"
+  );
+  const userAdsCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "user", "ads", "route.ts"),
+    "utf8"
+  );
+  const userListCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "user", "listings", "[id]", "route.ts"),
+    "utf8"
+  );
+  assert.ok(engineCode.includes("selectAdsForContext"), "Ad engine must export contextual selection logic");
+  assert.ok(engineCode.includes('s.ad.tier === "takeover"'), "Ad engine must honor exclusive takeover tier");
+  assert.ok(engineCode.includes("impressions_count"), "Ad engine must balance fair rotation by impressions");
+  assert.ok(clickCode.includes("isSafeAdTargetUrl"), "Ad click redirect must validate destination URL");
+  assert.ok(userAdsCode.includes('status: "pending_review"'), "User ad creation must force pending_review moderation");
+  assert.ok(userListCode.includes("existing.publisher_id !== authData.user.id"), "User listing edit must enforce publisher ownership");
+});
+
+test("Unit page embeds interactive calculator and photo gallery lightbox", () => {
+  const detailPage = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "hartanah", "[slug]", "page.tsx"),
+    "utf8"
+  );
+  assert.ok(detailPage.includes("UnitFinancialCalculator"), "Unit page must embed interactive UnitFinancialCalculator");
+  assert.ok(detailPage.includes("UnitPhotoGallery"), "Unit page must render interactive UnitPhotoGallery lightbox");
+  assert.ok(detailPage.includes('slot="listing_sidebar"'), "Unit page must support Zone 4 listing_sidebar sponsor slot");
+});
+
+test("Hardening v2.1: service-only RPC grants, zero hardcoded admin email, click prefetch guard, and staging X-Robots-Tag", () => {
+  const adsSql = fs.readFileSync(
+    path.join(process.cwd(), "supabase", "migrations", "20261209_platform_ads_v2.sql"),
+    "utf8"
+  );
+  const configCode = fs.readFileSync(path.join(process.cwd(), "src", "lib", "config.ts"), "utf8");
+  const mwCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "lib", "supabase", "middleware.ts"),
+    "utf8"
+  );
+  const clickCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "ads", "click", "[id]", "route.ts"),
+    "utf8"
+  );
+  const impCode = fs.readFileSync(
+    path.join(process.cwd(), "src", "app", "api", "ads", "impression", "route.ts"),
+    "utf8"
+  );
+  assert.ok(
+    adsSql.includes("REVOKE ALL ON FUNCTION public.increment_ad_impressions(UUID) FROM PUBLIC, anon, authenticated"),
+    "Ad impression RPC must revoke public/anon/authenticated execute"
+  );
+  assert.ok(
+    adsSql.includes("REVOKE INSERT, UPDATE, DELETE ON public.platform_ads FROM anon, authenticated"),
+    "platform_ads must block direct client writes"
+  );
+  assert.ok(
+    !configCode.toLowerCase().includes("norafif"),
+    "config.ts must never hardcode personal admin email"
+  );
+  assert.ok(mwCode.includes("X-Robots-Tag"), "Middleware must emit X-Robots-Tag on staging/vercel.app hosts");
+  assert.ok(clickCode.includes("isPrefetchRequest"), "Ad click handler must ignore prefetch requests");
+  assert.ok(clickCode.includes("export async function HEAD"), "Ad click handler must handle HEAD without counting clicks");
+  assert.ok(impCode.includes("new Set("), "Impression beacon must deduplicate ad_ids per request");
+});

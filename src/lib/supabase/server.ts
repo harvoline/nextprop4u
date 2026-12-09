@@ -69,10 +69,11 @@ export async function getAuthenticatedAdmin(): Promise<{ email: string; id: stri
   const supabase = await createServerSupabaseClient();
   if (!supabase) return null;
   const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user?.email) return null;
+  if (error || !data.user?.email || !data.user.email_confirmed_at) return null;
 
   const email = data.user.email.toLowerCase();
-  if (!getAdminEmails().includes(email)) {
+  const allowed = getAdminEmails();
+  if (allowed.length === 0 || !allowed.includes(email)) {
     return null;
   }
   return { email, id: data.user.id };

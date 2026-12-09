@@ -5,7 +5,10 @@ import { MastFooter } from "../../../components/MastFooter";
 import { RevealObserver } from "../../../components/RevealObserver";
 import { TenancyStampingCalculator } from "../../../components/calculators/TenancyStampingCalculator";
 import { CalculatorNavCards } from "../../../components/CalculatorNavCards";
+import { CalculatorSponsorSlot } from "../../../components/ads/CalculatorSponsorSlot";
 import { ShieldCheck, Receipt, CheckCircle2 } from "lucide-react";
+
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "Kalkulator Duti Setem Perjanjian Sewa LHDN 2026 | NextProp4U",
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
 export default function TenancyAgreementPage() {
   const whatsappNumber = "601158683907";
   const generalWhatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Hai Afif, saya ingin bertanyakan tentang penyediaan dan stamping perjanjian sewa (Tenancy Agreement) di KL / Selangor."
+    "Hai Pasukan NextProp4U, saya ingin bertanyakan tentang penyediaan dan stamping perjanjian sewa (Tenancy Agreement) di KL / Selangor."
   )}`;
 
   return (
@@ -85,7 +88,7 @@ export default function TenancyAgreementPage() {
       "description": "Kira duti setem perjanjian sewa rumah mengikut formula rasmi Lembaga Hasil Dalam Negeri (LHDN) untuk tempoh 1 tahun, 2 tahun, atau 3 tahun ke atas.",
       "author": {
         "@type": "Person",
-        "name": "Muhammad Norafif",
+        "name": "NextProp4U",
         "url": "https://nextprop4u.com"
       }
     }
@@ -184,6 +187,7 @@ export default function TenancyAgreementPage() {
           {/* Interactive Calculator */}
           <div className="mb-16" data-reveal>
             <TenancyStampingCalculator />
+          <CalculatorSponsorSlot calculator="tenancy-agreement" purpose="rent" />
           </div>
 
           {/* Educational Formula Guide for SEO */}

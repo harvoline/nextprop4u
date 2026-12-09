@@ -84,7 +84,7 @@ export function CoBrokeRequestForm() {
 
       const refCode = json.ref_code || "NP-CB";
       const waUrl = buildDirectWhatsAppUrl(
-        `Salam Co-Broke Afif, saya ${agentName.trim()} (${renNo.trim()} · ${agencyName.trim()}).\n- Jenis: ${
+        `Salam Co-Broke NextProp4U, saya ${agentName.trim()} (${renNo.trim()} · ${agencyName.trim()}).\n- Jenis: ${
           requestType === "have_buyer" ? "Saya Ada Pembeli / Penyewa" : "Saya Ada Listing Untuk Co-Broke"
         }\n- Butiran: ${details.trim()}\n\n[Ref: ${refCode}]`
       );
@@ -167,7 +167,7 @@ export function CoBrokeRequestForm() {
             maxLength={100}
             value={agencyName}
             onChange={(e) => setAgencyName(e.target.value)}
-            placeholder="cth: Maxxan Realty / IQI / Chester"
+            placeholder="cth: Nama Firma Agensi Hartanah Berdaftar"
             className="w-full px-3 py-2.5 rounded-md bg-[var(--color-paper)] border border-[var(--color-rule)]"
           />
         </div>

@@ -5,8 +5,9 @@ import { MastFooter } from "../../components/MastFooter";
 import { RevealObserver } from "../../components/RevealObserver";
 import { ListingDirectoryClient } from "../../components/listings/ListingDirectoryClient";
 import { getPublishedListings } from "../../lib/listings/repository";
+import { getActiveAdsForSlot } from "../../lib/ads/engine";
 import { KLANG_VALLEY_CORRIDORS } from "../../lib/listings/corridors";
-import { buildDirectWhatsAppUrl } from "../../lib/config";
+import { buildDirectWhatsAppUrl, isStagingEnvironment } from "../../lib/config";
 import { Building2, MapPin } from "lucide-react";
 
 export const revalidate = 120;
@@ -32,9 +33,11 @@ export async function generateMetadata({
       canonical: "https://nextprop4u.com/hartanah",
     },
     // Prevent Google index bloat on parameterized filter URLs while keeping canonical directory indexed
-    robots: hasFilterParams
-      ? { index: false, follow: true }
-      : { index: true, follow: true },
+    robots: isStagingEnvironment()
+      ? { index: false, follow: false }
+      : hasFilterParams
+        ? { index: false, follow: true }
+        : { index: true, follow: true },
     openGraph: {
       title: "Portal Hartanah KL & Selangor | NextProp4U",
       description:
@@ -60,13 +63,21 @@ export default async function HartanahDirectoryPage({
   const maxPriceParam =
     typeof params.max_price === "string" ? Number(params.max_price) || 0 : 0;
 
-  const { listings, isLiveSource } = await getPublishedListings(
-    {},
-    { allowSampleFallback: true }
-  );
+  const [{ listings, isLiveSource }, infeedAds] = await Promise.all([
+    getPublishedListings({}, { allowSampleFallback: true }),
+    getActiveAdsForSlot(
+      {
+        slot: "directory_infeed",
+        area: areaParam !== "all" ? areaParam : undefined,
+        purpose: purposeParam,
+        limit: 1,
+      },
+      { allowHouseFallback: true }
+    ),
+  ]);
 
   const generalWhatsappUrl = buildDirectWhatsAppUrl(
-    "Hai Afif, saya sedang melayari direktori hartanah di NextProp4U dan ingin bertanya tentang unit terkini di KL / Selangor."
+    "Hai Pasukan NextProp4U, saya sedang melayari direktori hartanah di NextProp4U dan ingin bertanya tentang unit terkini di KL / Selangor."
   );
 
   const jsonLd = {
@@ -162,6 +173,7 @@ export default async function HartanahDirectoryPage({
               defaultQuery={queryParam}
               defaultMaxPrice={maxPriceParam}
               isLiveSource={isLiveSource}
+              infeedAd={infeedAds.ads[0] || null}
             />
           </div>
         </div>

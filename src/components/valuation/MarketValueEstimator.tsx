@@ -163,7 +163,7 @@ export function MarketValueEstimator() {
   };
 
   const waDirectUrl = buildDirectWhatsAppUrl(
-    `Hai Afif, saya pemilik rumah di ${area} (${calc.sqft} kps, ${tenure}). Anggaran indikatif di NextProp4U ialah ${formatRm(
+    `Hai Pasukan NextProp4U, saya pemilik rumah di ${area} (${calc.sqft} kps, ${tenure}). Anggaran indikatif di NextProp4U ialah ${formatRm(
       calc.valLow
     )} – ${formatRm(calc.valHigh)}. Boleh bantu semak nilai pasaran rasmi JPPH & penilai bank secara percuma?`
   );
