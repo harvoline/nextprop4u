@@ -120,7 +120,7 @@ export default async function PropertyDetailPage({
         purpose: listing.purpose,
         limit: 1,
       },
-      { allowHouseFallback: false }
+      { allowHouseFallback: true }
     ),
   ]);
   const psf = listing.purpose === "sale" ? formatPsf(listing.price_myr, listing.sqft) : null;
